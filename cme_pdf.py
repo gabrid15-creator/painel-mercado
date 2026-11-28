@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lê o PDF "Metals Option Products" (Section 64) do boletim diário da CME, enviado pela usuária, e grava
+"""Lê o PDF "Metals Option Products" (Section 64) do boletim diário da CME, enviado pelo usuário, e grava
 cme/opcoes_<pregão>.json no formato do painel (ouro_cadeia + ouro_boletim). Uso: python3 cme_pdf.py <pdf>
 Séries de sexta (OG1–OG5 e OG mensal) vêm separadas em PUT/CALL. As semanais de seg–qui (GMW seg, GWT ter, GWW qua, GWR qui)
 vêm misturadas no PDF (calls, puts e mais de um vencimento no mesmo bloco); delas só se usa a série que vence em até 2 dias úteis,
@@ -143,7 +143,7 @@ if vm:
     else: mensal = []; print("mensal", vm, rot, ": sem par call/put, não gravado")
 if len(sel) < 10: sys.exit(f"poucas linhas ({len(sel)}): confira se é o PDF certo (Section 64)")
 out = {"ouro_cadeia": sel, "ouro_mensal": mensal, "ouro_boletim": [{"data_pregao": pregao.isoformat(), "futuro": F[min(F)], "futuro_vencimento": "",
-       "situacao": situ, "recebido_em": __import__("datetime").datetime.now(__import__("zoneinfo").ZoneInfo("America/Sao_Paulo")).strftime("%Y-%m-%d %H:%M"), "fonte": "CME Daily Bulletin, Section 64 (PDF enviado pela usuária)"}]}
+       "situacao": situ, "recebido_em": __import__("datetime").datetime.now(__import__("zoneinfo").ZoneInfo("America/Sao_Paulo")).strftime("%Y-%m-%d %H:%M"), "fonte": "CME Daily Bulletin, Section 64 (PDF enviado pelo usuário)"}]}
 nome = f"cme/opcoes_{pregao.isoformat()}.json"
 json.dump(out, open(nome, "w"), ensure_ascii=False, separators=(",", ":"))
 print(nome, situ, "futuro", F, "linhas", len(sel))

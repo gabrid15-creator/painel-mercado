@@ -3,7 +3,7 @@
 Duas conversas trabalham neste repositório. Este arquivo evita trabalho em dobro, sobrescrita e tarefa esquecida.
 
 ## Quem faz o quê
-**Padrão: tudo é do CHAT** (Projeto Gabriel no claude.ai).
+**Padrão: tudo é do CHAT** (Projeto dono no claude.ai).
 **O CODE faz só o que o chat não consegue:** o que precisa buscar dados ao vivo nas fontes (Yahoo, FRED, CFTC, Cboe, DTCC, Tesouro). Testado no chat em 26/11: essas fontes são bloqueadas.
 Exemplos do CODE: rodar o `coletor.py`/`dtcc.py` de verdade, incluir ou consertar fonte de dados, teste estatístico que baixa dados.
 O chat faz o resto: PDFs da CME e `confere_cme.py`, robô do PC, textos e visual (Playwright funciona nele, dados pela branch `dados`), documentação e status.
@@ -13,7 +13,7 @@ O chat faz o resto: PDFs da CME e `confere_cme.py`, robô do PC, textos e visual
 2. Só pegar tarefa da própria coluna "Dono". Antes de mexer, marcar `fazendo` com os arquivos, commit e push.
 3. Arquivo listado numa tarefa `fazendo` do outro: não tocar.
 4. Fim: `git pull --rebase`, commit, push; marcar `feito` com o commit e como desfazer; atualizar `PROJETO.md` e `HISTORICO.md`.
-5. Nunca `push --force` na `main`. Conflito: parar e avisar o Gabriel.
+5. Nunca `push --force` na `main`. Conflito: parar e avisar o dono.
 6. Precisa do outro: criar linha `aberto` com o dono certo. Não fazer por conta própria.
 7. O CODE não edita os docs do Projeto no claude.ai. O chat copia o resumo daqui para `claude/painel/STATUS-painel.md`.
 
@@ -23,13 +23,14 @@ O chat faz o resto: PDFs da CME e `confere_cme.py`, robô do PC, textos e visual
 | feito | CHAT | Coleta falhando desde 28/11 00:00: `cleveland_nowcast.json` acima de 100 MB | 28/11: texto bruto inteiro só no último dia; anteriores com os 3 meses mais novos (cerca de 8 MB). Desfazer: `git revert` deste commit (volta a falhar) |
 | feito | CHAT | Varredura 28/11 00h25: aviso de arquivo acima de 40 MB e componentes do GitHub Actions atualizados | 28/11. Desfazer: `git revert` do commit "Varredura 28/11" |
 | feito | CHAT | Pendências 27/11 14h40: ajustes de tela, `mi_niveis_sombra.json`, proteção dos históricos, alarme do boletim, tarefa agendada de 17/05/2027 | 27/11 14h50, coleta e alarme com sucesso. Desfazer: `git revert --no-commit 0929546 676eaa6 && git commit && git push`. Arquivos liberados |
-| feito | CHAT | Pedidos do Gabriel 27/11 13h08 e 13h13: mouse/toque no mapa; abertura pelo MT5; texto das 11h; MT5 em repositório separado; HAR + GVZ em sombra | 27/11 13h24, coleta sem falha. Desfazer: `git revert --no-commit 83936ad e055149 && git commit && git push`. Arquivos liberados |
+| feito | CHAT | Pedidos do dono 27/11 13h08 e 13h13: mouse/toque no mapa; abertura pelo MT5; texto das 11h; MT5 em repositório separado; HAR + GVZ em sombra | 27/11 13h24, coleta sem falha. Desfazer: `git revert --no-commit 83936ad e055149 && git commit && git push`. Arquivos liberados |
 | feito | CHAT | Confirmar o robô da CME no log de 27/11 | rodou 03:00 a 05:30 sem falha; boletim novo não saiu pelo feriado de 26/11 |
 | feito | CHAT | CME 25/11 (ouro e iene) | 26/11 19:20, automático, 0 erro, commit 0bfd6c5. Desfazer: `git revert 0bfd6c5` |
-| aberto | CHAT | CME iene de 24/11 | aguarda PDFs do Gabriel |
+| feito | CHAT | Limpeza de dados pessoais (nomes, e-mail, guias de transferência, importador antigo do Drive) | 28/11. Desfazer: `git revert` do commit "Limpeza de dados pessoais" |
+| aberto | CHAT | CME iene de 24/11 | aguarda PDFs do dono |
 | feito | CHAT | Recados URGENTES de Estratégias 27/11 (opções enxutas, paredes fixas, mapa, faixa única, abertura, mensal, régua em paralelo) | 031368e, 35e9d35, 8e82e55, d6f132c, 44f0d45 (11h28: mensal somado + GLD complementar). Desfazer tudo: `git revert --no-commit 44f0d45 d6f132c 8e82e55 35e9d35 031368e && git commit && git push` (só o 11h28: `git revert --no-commit 44f0d45 d6f132c`). Arquivos liberados |
 | feito | CHAT | Recado de 27/11 12:22: grandes fora da faixa (1σ a 2σ) no mapa, digest, IA e conferidor; retirar a régua automática (xaus.com) | 27/11 12:32, no ar, 0 falha. Desfazer: `git revert 21f337c`. Arquivos liberados |
-| aberto | CHAT | Régua pelo MT5: instalar no servidor previsto para 29/11 | painel já lê (só grava, exige 3 pregões). Falta o Gabriel criar o repositório público `painel-regua`; depois chave só dele, compilar e instalar. Sem senha ou chave no repositório. Desfazer: `git revert --no-commit 83936ad b068249 7d489f4` |
+| aberto | CHAT | Régua pelo MT5: instalar no servidor previsto para 29/11 | painel já lê (só grava, exige 3 pregões). Falta o dono criar o repositório público `painel-regua`; depois chave só dele, compilar e instalar. Sem senha ou chave no repositório. Desfazer: `git revert --no-commit 83936ad b068249 7d489f4` |
 | feito | CHAT | Recado FAIXA DO OURO (27/11 12:34), itens 1 a 3 | 27/11 12:47, no ar, 0 falha. Desfazer: `git revert --no-commit d6b8ae7 bd18942 448c8fe && git commit`. Arquivos liberados |
 | feito | CHAT | Faixa do ouro item 4: HAR + GVZ em sombra | 27/11, rodando (placar 0 de 60). Desfazer: junto do commit 83936ad |
 | aberto | CHAT | Remedir a régua da Vantage 1 vez por semana (próxima até 02/12) e na troca de contrato | candle M1 do MT5 no mesmo minuto; `REGUA` no `coletor.py` e constantes no `confere_opcoes.py` |

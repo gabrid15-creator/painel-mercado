@@ -8,13 +8,12 @@
 
 ---
 
-## 0. A usuária e o objetivo
+## 0. Objetivo
 
-- Opera **XAUUSD na Vantage Markets**, USDJPY, USDCHF, EURUSD (o painel também mostra GBPUSD e Nasdaq em partes).
-- Tem um **robô de grade/DCA** (compra e vende lado a lado): ganha em dia de **ping-pong**, sofre em dia de **tendência**.
-- Quer descobrir com estatística: (1) **dia de ping-pong × tendência** (ligar ou não o robô); (2) **o lado do dia** (mais comprado × vendido), para alongar compras ou vendas e ajustar o stop.
-- Foco: **opções diárias (0DTE)**, sempre **CME junto com GLD**. Exige **extremo rigor**: conferir tudo; nada sem teste entra como sinal.
-- Tom: português, curto, para leigo. Ela é direta e se irrita com rodeio e erro bobo. Pensar como trader: o que importa é onde o dia **fecha** (pode "sambar" um pouco além do nível e voltar).
+- Ativos: XAUUSD, USDJPY, USDCHF, EURUSD (o painel também mostra GBPUSD e Nasdaq em partes).
+- Descobrir com estatística: (1) dia de ping-pong × tendência; (2) o lado do dia.
+- Foco: opções diárias (0DTE), sempre CME junto com GLD. Rigor: nada sem teste entra como sinal.
+- Texto da tela: português, curto, para leigo. Importa onde o dia fecha.
 
 ---
 
@@ -27,7 +26,7 @@
 | Auto-atualização | Dados a cada 2 min; ao voltar para a aba (se > 60 s); confere versão nova a cada 10 min e recarrega; ativo escolhido e estado da ajuda ficam no `localStorage`. |
 | IA | `ia.py`, modelo `claude-haiku-5-5` (variável `IA_MODELO`), segredo `ANTHROPIC_API_KEY`. Leitura geral e por ativo, sem viés. |
 | CME | PDFs → `cme_pdf.py` (ouro) / `cme_pdf_iene.py` (iene) → `confere_cme.py` → `cme/opcoes_<pregão>.json`, `cme/iene_<pregão>.json` → `cme_local.py` carrega na coleta (só se o pregão for ≥ o atual). |
-| CME pelo PC | `pc/` (`baixar_cme.sh`, `painel-cme.service/.timer`, `LEIAME.md`): Ubuntu, seg–sáb 3h30–8h de 30 em 30 min, curl dá 403 até no PC dela (17/11) → baixa abrindo o **Brave dela num perfil separado** (`~/.config/painel-cme/brave`, PDF direto para pasta temporária, fecha depois; precisa sessão logada; testado com Chromium + Xvfb), envia à branch `pdfs` (commit órfão) e dispara `.github/workflows/cme_pdfs.yml` (lê, confere, só grava na main com 0 erro). Token fine-grained em `~/.config/painel-cme/token` (Contents + Actions RW, só este repo). **Instalado no PC dela em 17/11 (Linux Mint): 1º teste ok, leitura automática conferida e publicada.** Roda 3h–8h de 30 em 30 min + 10h e 12h, abre o Brave só até pegar o boletim (estado em `~/.config/painel-cme/estado`). 18/11: confere a DATA do boletim (pdftotext) e só marca o dia como feito se for o último pregão (às 3h a CME ainda servia o de 16/11); o script se auto-atualiza pelo GitHub (raw) a cada execução. 26/11: ao sair (com ou sem erro) manda as últimas 60 linhas do log para a branch `log` (`painel-cme.log`). Falhou em 25 e 26/11 até 12h ("o Brave não baixou"); à mão e pelo systemd funcionou em 26/11 19h20. Suspeita: janela do chaveiro; desde 26/11 o Brave do robô usa `--password-store=basic`. Confirmar pelo log de 27/11. |
+| CME pelo PC | `pc/` (`baixar_cme.sh`, `painel-cme.service/.timer`, `LEIAME.md`): Ubuntu, seg–sáb 3h30–8h de 30 em 30 min, curl dá 403 até no PC do usuário (17/11) → baixa abrindo o **Brave do usuário num perfil separado** (`~/.config/painel-cme/brave`, PDF direto para pasta temporária, fecha depois; precisa sessão logada; testado com Chromium + Xvfb), envia à branch `pdfs` (commit órfão) e dispara `.github/workflows/cme_pdfs.yml` (lê, confere, só grava na main com 0 erro). Token fine-grained em `~/.config/painel-cme/token` (Contents + Actions RW, só este repo). **Instalado em 17/11: 1º teste ok, leitura automática conferida e publicada.** Roda 3h–8h de 30 em 30 min + 10h e 12h, abre o Brave só até pegar o boletim (estado em `~/.config/painel-cme/estado`). 18/11: confere a DATA do boletim (pdftotext) e só marca o dia como feito se for o último pregão (às 3h a CME ainda servia o de 16/11); o script se auto-atualiza pelo GitHub (raw) a cada execução. 26/11: ao sair (com ou sem erro) manda as últimas 60 linhas do log para a branch `log` (`painel-cme.log`). Falhou em 25 e 26/11 até 12h ("o Brave não baixou"); à mão e pelo systemd funcionou em 26/11 19h20. Suspeita: janela do chaveiro; desde 26/11 o Brave do robô usa `--password-store=basic`. Confirmar pelo log de 27/11. |
 | GLD (0DTE) | Cboe `cdn.cboe.com/.../GLD.json` (bloqueou o servidor com 403 Cloudflare em 20–23/11/2026, não driblar) → reserva `gld_yahoo()` (Yahoo options + crumb). Se as duas falharem, o card 0DTE mostra "⚠ sem atualizar". **P6 (26/11, Code):** pela reserva Yahoo, delta por Black-Scholes com a vol. implícita do Yahoo (juro 0), todos os vencimentos (antes ≤ 40 dias) e `fonte_gld` no `mi_pcr_hist` → `gld_skew25` volta a gravar (26/11: +2,87 pts, venc. 24/12). Put/call de contratos em aberto total pelo Yahoo = 0,43 mesmo com todos os vencimentos (Cboe dava 0,29): diferença é do contrato em aberto do Yahoo, não da janela; comparar dias só da mesma fonte. |
 | DTCC | `dtcc.py` (≤ 150 s): balcão de opções de câmbio; estado `dtcc_estado.json` → `mi_otc.json`, `mi_otc_hist.json`. Card escondido. **P7 (26/11, Code):** dia só vira coberto com o arquivo fechado lido (404 recente = tenta de novo; > 4 dias = feriado); dia lido só pelos pacotes fica em `prov` até o arquivo sair; `erros` = só da rodada (`erros_total` acumula); vol. implícita exige 10 negócios, alarga para 48 h/72 h (`janela`), < 5 em 72 h = sem vol. (`testes/min_negocios_dtcc.py`). |
 | Liquidez | `b_liq`: TGA pelo Tesouro (fiscaldata, 25 s); se falhar (27/11: 504/lento), TGA semanal pelo FRED (WTREGEN) com aviso no status; RRP, SOFR e Fed funds (Fed de NY) não caem mais junto. |
@@ -57,7 +56,7 @@
 
 ## 2. Rotina diária da CME — regra de ouro: extremo rigor
 
-1. Seg–sex de manhã ela manda 3 PDFs (https://www.cmegroup.com/daily_bulletin/current/; a versão preliminar sai ~3h BRT): `Section64_Metals_Option_Products.pdf` (ouro), `Section33_Japanese_Yen_Call_Options.pdf`, `Section34_Japanese_Yen_Put_Options.pdf`.
+1. Seg–sex de manhã o usuário manda 3 PDFs (https://www.cmegroup.com/daily_bulletin/current/; a versão preliminar sai ~3h BRT): `Section64_Metals_Option_Products.pdf` (ouro), `Section33_Japanese_Yen_Call_Options.pdf`, `Section34_Japanese_Yen_Put_Options.pdf`.
 2. Comandos:
    - `python3 cme_pdf.py <Section64>`
    - `python3 cme_pdf_iene.py <Section33> <Section34>`
@@ -87,7 +86,7 @@
   - trava de 0,5 a 1,6× a vol. da sexta;
   - paridade ≤ US$ 3;
   - linha duplicada: fica a de menor prêmio.
-- **A CME bloqueia robôs** (servidor, GitHub, Claude). Não driblar. Se o PC dela também tomar 403, volta ao manual.
+- **A CME bloqueia robôs** (servidor, GitHub, Claude). Não driblar. Se o PC do usuário também tomar 403, volta ao manual.
 - **01/01/2027:** a CME reorganiza o boletim → conferir os leitores.
 
 ---
@@ -99,9 +98,9 @@
 - Histórico (substituído): **Ouro no painel = régua da Vantage = GC=F − US$ 6,5.**
   - O fator `f = 1 − 6,5 ÷ GC` vale para TUDO do ouro: série, barras de 1 h do mapa, razão do GLD e régua da CME.
   - No código: `VANTAGE_USD = 6.5` e `CALIB = "16/11/2026"`, em `b_precos()`.
-  - Calibrado com pares simultâneos ditados por ela: GC 3.882 × Vantage 3.875; 3.880 × 3.874.
+  - Calibrado com pares simultâneos ditados pelo usuário: GC 3.882 × Vantage 3.875; 3.880 × 3.874.
   - O à vista teórico (~−US$ 20) **não** bate com a Vantage.
-  - **Troca de contrato feita em 25/11/2026:** o Yahoo passou o GC=F para fev. (~US$ 29 acima do dez.); a Vantage segue o dez. (3.515 com dez. 3.516,8 → dez. − US$ 1,9). Regra automática em `b_precos`: se GC=F ≠ mês mais perto, ajuste = (GC=F − mês mais perto) + 1,9 (hoje ≈ US$ 31). Só 1 par: **reconferir com 2 pares ditados por ela**. Níveis da CME agora usam o preço do contrato que o GC=F é hoje no horário do ajuste (`b_0dte`). **Conferido em 26/11 (Code):** série contínua de 24 para 25/11 (sem salto), régua US$ 29,3, níveis GLD e CME coerentes com o preço. **Série diária ajustada por contrato (P2, 26/11, Code):** o Yahoo só trocou a série DIÁRIA do GC=F em 26/11 (var. do dia saía +1,63% falso); `b_precos` grava cada troca em `mi_rolagem.json` (branch `dados`: data, razão seguinte ÷ perto na véspera) e multiplica tudo antes da troca pela razão (26/11: 1,00815) → var. 1d/5d/20d/ano, ATR, 52s, correlações, valor justo, CTA e score sem salto (var. do dia 26/11: +0,81%). Trocas anteriores a 26/11 seguem com o salto (o Yahoo não guarda contratos vencidos).
+  - **Troca de contrato feita em 25/11/2026:** o Yahoo passou o GC=F para fev. (~US$ 29 acima do dez.); a Vantage segue o dez. (3.515 com dez. 3.516,8 → dez. − US$ 1,9). Regra automática em `b_precos`: se GC=F ≠ mês mais perto, ajuste = (GC=F − mês mais perto) + 1,9 (hoje ≈ US$ 31). Só 1 par: **reconferir com 2 pares ditados pelo usuário**. Níveis da CME agora usam o preço do contrato que o GC=F é hoje no horário do ajuste (`b_0dte`). **Conferido em 26/11 (Code):** série contínua de 24 para 25/11 (sem salto), régua US$ 29,3, níveis GLD e CME coerentes com o preço. **Série diária ajustada por contrato (P2, 26/11, Code):** o Yahoo só trocou a série DIÁRIA do GC=F em 26/11 (var. do dia saía +1,63% falso); `b_precos` grava cada troca em `mi_rolagem.json` (branch `dados`: data, razão seguinte ÷ perto na véspera) e multiplica tudo antes da troca pela razão (26/11: 1,00815) → var. 1d/5d/20d/ano, ATR, 52s, correlações, valor justo, CTA e score sem salto (var. do dia 26/11: +0,81%). Trocas anteriores a 26/11 seguem com o salto (o Yahoo não guarda contratos vencidos).
 - **GLD → ouro:** razão ouro ÷ GLD congelada no `last_trade_time` do GLD (ouro do GC 5 min × fator, naquele horário).
   - GLD fechado ou parado → usa o `close` oficial (a Cboe manda preço de pré-mercado com horário antigo).
   - Gamma (regime e flip) é recalculado com o ouro ao vivo na escala do GLD (`Sv = ouro / r`).
@@ -109,16 +108,16 @@
 - **CME ouro → painel:** nível × (GC=F 5 min às 13h30 NY do pregão ÷ futuro pela paridade) × fator.
 - **CME iene → USDJPY:** strike 1/K (call de iene = put de USDJPY); régua = JPY=X às 15h NY ÷ (1/F).
 - **CME em equivalente GLD:** contratos × ouro ÷ GLD (~10,9 GLD por contrato de ouro).
-- **Moedas, barra diária do Yahoo (P3, 26/11, Code):** abertura e fechamento de cada barra diária `=X` são o preço do INÍCIO dela (≈ 17h–19h NY da véspera); máx./mín. são do dia certo. `b_precos` usa como fechamento do dia D a abertura da barra seguinte (desde 2011; antes o Yahoo é misturado). EURUSD × DXY: +0,21/−0,08 → −0,93 (20 d) / −0,82 (250 d). Corrige var. 1d, correlações, sazonalidade, ATR e valor justo das moedas.
+- **Moedas, barra diária do Yahoo (P3, 26/11, Code):** abertura e fechamento de cada barra diária `=X` são o preço do INÍCIO do usuário (≈ 17h–19h NY da véspera); máx./mín. são do dia certo. `b_precos` usa como fechamento do dia D a abertura da barra seguinte (desde 2011; antes o Yahoo é misturado). EURUSD × DXY: +0,21/−0,08 → −0,93 (20 d) / −0,82 (250 d). Corrige var. 1d, correlações, sazonalidade, ATR e valor justo das moedas.
 - **Testes de toque e de máx./mín.: só FUTUROS da CME (GC, 6J, 6E, 6S, 6B).** O Yahoo FX (`JPY=X` etc.) tem picos falsos nas máximas/mínimas e já inventou uma "defesa" de 70% que era só sujeira. Fechamentos do Yahoo FX servem.
 - **Var. do dia do ouro (26/11):** `b_faixa` regrava `var_1d` do XAUUSD no `mi_ativos` como preço ÷ abertura da sessão (a barra diária do GC=F fecha no ajuste, 13h30 NY, e invertia o sinal).
-- **Sessão do dia:** abre às **18h NY (20h BRT) para todos** (18/11: ela conferiu o candle de abertura da corretora, gráfico em horário de NY; antes as moedas abriam 17h NY). Semana das moedas: Yahoo FX só tem domingo a partir das 19h NY → abertura das 18h estimada pelo futuro da CME × razão à vista/futuro. O σ do mapa congela na 1ª coleta da sessão/semana (`mapa_fixo.json`). **27/11 (Code):** a sessão segue o relógio (18h NY, dia útil), não a última barra do Yahoo; sem barra da sessão nova (26/11: o Yahoo parou o 1 h de todos os futuros da CME em 25/11 23h NY), abertura = preço da 1ª coleta, congelado (`ab_est` no `mapa_fixo`) e `mapa.ab_estimada = true`. Chave da semana = `ativo|sem|segunda` (corrigido 16/11: na segunda o σ da semana saía igual ao do dia).
+- **Sessão do dia:** abre às **18h NY (20h BRT) para todos** (18/11: o usuário conferiu o candle de abertura da corretora, gráfico em horário de NY; antes as moedas abriam 17h NY). Semana das moedas: Yahoo FX só tem domingo a partir das 19h NY → abertura das 18h estimada pelo futuro da CME × razão à vista/futuro. O σ do mapa congela na 1ª coleta da sessão/semana (`mapa_fixo.json`). **27/11 (Code):** a sessão segue o relógio (18h NY, dia útil), não a última barra do Yahoo; sem barra da sessão nova (26/11: o Yahoo parou o 1 h de todos os futuros da CME em 25/11 23h NY), abertura = preço da 1ª coleta, congelado (`ab_est` no `mapa_fixo`) e `mapa.ab_estimada = true`. Chave da semana = `ativo|sem|segunda` (corrigido 16/11: na segunda o σ da semana saía igual ao do dia).
 
 ---
 
 ## 4. O que está no painel (aba Mercado, de cima para baixo)
 
-> **27/11/2026 (decisão do Gabriel, vale sobre o que houver de antigo abaixo ou no §2/§3):** das opções, a tela, o `digest.txt` e a IA mostram **só call wall e put wall da CME** (ouro e iene) e o mapa de barras. Saíram: borboleta, GLD como nível próprio (voltou só como complemento, ver abaixo), flip, max pain, regime, gregas, pin, PCR, faixas por straddle e faixa da CME; a coleta continua gravando em arquivo. Faixa do dia única: GVZ a partir da abertura das 20h (±0,44σ metade; ±1σ 82%, 3.770 dias). Abertura estimada: avisa e não marca toque, máxima, mínima nem rompimento. Voltar exige 60 pregões e passar de 97,5% de níveis sorteados (`claude/quant-opcoes-fica-sai.md`).
+> **27/11/2026 (decisão do dono, vale sobre o que houver de antigo abaixo ou no §2/§3):** das opções, a tela, o `digest.txt` e a IA mostram **só call wall e put wall da CME** (ouro e iene) e o mapa de barras. Saíram: borboleta, GLD como nível próprio (voltou só como complemento, ver abaixo), flip, max pain, regime, gregas, pin, PCR, faixas por straddle e faixa da CME; a coleta continua gravando em arquivo. Faixa do dia única: GVZ a partir da abertura das 20h (±0,44σ metade; ±1σ 82%, 3.770 dias). Abertura estimada: avisa e não marca toque, máxima, mínima nem rompimento. Voltar exige 60 pregões e passar de 97,5% de níveis sorteados (`claude/quant-opcoes-fica-sai.md`).
 
 0. **Cabeçalho "Dados de …"**: mostra também "CME: boletim de dd/mm (preliminar/final), chegou dd/mm hh:mm" (`cmeInfo()`, campo `recebido_em` gravado pelos leitores; 20/11).
 1. **Panorama do dia:** leitura da IA; Fear & Greed, red folder, VIX, DXY.
@@ -127,9 +126,9 @@
    - Dólar e juros: bps no cabeçalho, coluna "Leitura (fechamento)" só com Dólar/Iene e os pares (XAUUSD, EURUSD, USDJPY) com seta, verde = sobe, vermelho = cai (17/11). Resumo diz a data do fechamento dos juros dos EUA (não é "hoje"). Descreve o fechamento, não prevê.
    - Fed Funds usa o contrato fixo do mês (ex.: ZQZ26.CBT).
 3. **Ativo, níveis e opções** (o seletor gruda no topo):
-   - **"O que olhar hoje"** (20/11, pedido dela: painel confuso; `drawRS()`, `.op-card.rs`): σ do dia em pips/US$, dia normal (= grade) e stop (90%), níveis −1σ/normal/abertura/normal/+1σ com ✓, "Agora" (posição em σ + rompimento), resto do dia (Ásia+Londres), hora (ouro), "Direção: nenhum sinal comprovado". O mapa detalhado (tabelas, faixa, rompimento, precisão, conferência) fica em `details.mp-det` recolhido.
-   - **"Quando o mercado fica lateral"** (24/11/2026, pedido dela; `drawLat()`, `.op-card.lat`, `docs/data/lateralidade.json`, igual nos 5 ativos): % de dias estreitos/normais/largos e de corpo pequeno, ontem → hoje, payroll (dia e semana), horas paradas/agitadas (Brasília), mês só onde passou (USDJPY). Dia da semana e semana do mês: **nenhuma diferença comprovada** (o "efeito segunda" das barras diárias do Yahoo era artefato do corte à meia-noite; na sessão real 18h→17h NY não existe). Scripts `testes/lateralidade.py` (15 anos diário, 75 testes, Bonferroni, metades) e `testes/lateralidade2.py` (sessão real 2 anos, persistência, GVZ). Registro diário para medir notícias: `mi_lateral_diario.json` (amplitude em σ, corpo, red folders do dia; 16h–18h NY).
-   - **Padronização (24/11/2026, pedido dela): mesmo cálculo, mesmo roteiro e mesmos números em todos os ativos.** `docs/data/padrao.json` é a fonte única (dia normal, cortes Ásia+Londres, horas do ouro): a tela (`qNormal/cCedo/hOuro`) e o resumo da IA leem dali. A leitura da IA segue o mesmo roteiro para os 5 ativos ([σ], [DIA fixo], [SEMANA fixa], [AGORA], [LATERALIDADE], [RESTO DO DIA], [OPÇÕES]); só a linha de opções muda (ouro e iene = paredes da CME, euro/franco/libra = σ pelas opções de balcão DTCC, sem 0DTE próprio). **Qual σ olhar:** o do DIA fixo na abertura (card "O que olhar hoje", mesmo número do mapa e da IA; testado: ±1σ 78–83%, ±2σ 96–99%); o da SEMANA para posição de vários dias (73–83% / 97%); 0DTE = complemento ainda sem teste (fim de dez.).
+   - **"O que olhar hoje"** (20/11, pedido do dono: painel confuso; `drawRS()`, `.op-card.rs`): σ do dia em pips/US$, dia normal e stop (90%), níveis −1σ/normal/abertura/normal/+1σ com ✓, "Agora" (posição em σ + rompimento), resto do dia (Ásia+Londres), hora (ouro), "Direção: nenhum sinal comprovado". O mapa detalhado (tabelas, faixa, rompimento, precisão, conferência) fica em `details.mp-det` recolhido.
+   - **"Quando o mercado fica lateral"** (24/11/2026, pedido do dono; `drawLat()`, `.op-card.lat`, `docs/data/lateralidade.json`, igual nos 5 ativos): % de dias estreitos/normais/largos e de corpo pequeno, ontem → hoje, payroll (dia e semana), horas paradas/agitadas (Brasília), mês só onde passou (USDJPY). Dia da semana e semana do mês: **nenhuma diferença comprovada** (o "efeito segunda" das barras diárias do Yahoo era artefato do corte à meia-noite; na sessão real 18h→17h NY não existe). Scripts `testes/lateralidade.py` (15 anos diário, 75 testes, Bonferroni, metades) e `testes/lateralidade2.py` (sessão real 2 anos, persistência, GVZ). Registro diário para medir notícias: `mi_lateral_diario.json` (amplitude em σ, corpo, red folders do dia; 16h–18h NY).
+   - **Padronização (24/11/2026, pedido do dono): mesmo cálculo, mesmo roteiro e mesmos números em todos os ativos.** `docs/data/padrao.json` é a fonte única (dia normal, cortes Ásia+Londres, horas do ouro): a tela (`qNormal/cCedo/hOuro`) e o resumo da IA leem dali. A leitura da IA segue o mesmo roteiro para os 5 ativos ([σ], [DIA fixo], [SEMANA fixa], [AGORA], [LATERALIDADE], [RESTO DO DIA], [OPÇÕES]); só a linha de opções muda (ouro e iene = paredes da CME, euro/franco/libra = σ pelas opções de balcão DTCC, sem 0DTE próprio). **Qual σ olhar:** o do DIA fixo na abertura (card "O que olhar hoje", mesmo número do mapa e da IA; testado: ±1σ 78–83%, ±2σ 96–99%); o da SEMANA para posição de vários dias (73–83% / 97%); 0DTE = complemento ainda sem teste (fim de dez.).
    - **Mapa "até onde o preço deve ir":**
      - tabelas Hoje e Semana, níveis ±0,5/1/1,5/2σ a partir da abertura;
      - "chance agora": z = distância log ÷ (σ × √fração restante), com a curva real medida em 2 anos de 1 h (`toque_tabela.json`);
@@ -149,7 +148,7 @@
    - **Vencimento mensal da CME** (`ouro_mensal.json`, só para teste futuro; leitor e `confere_cme.py`).
    - **Balcão (DTCC):** não aparece na tela, só grava.
    - **"Mais sobre o ativo e o mercado"** (`details.mais`, recolhido): Regime, CTA (só ouro), preço/ATR, sazonalidade, COT, correlações, Goldbach, tabela macro.
-4. **Agenda e notícias:** Forex Factory com "Atual" ao vivo (biquote/BLS/FRED); notícias com filtro. **Histórico recolhido (25/11, pedido dela):** Agenda da semana e "Eventos de hoje em diante" (aba Alto impacto) mostram só de HOJE em diante; dias anteriores ficam atrás do botão "▸ Ver N eventos de dias anteriores" (`barraAnt()`, barra ACIMA da tabela). Calendários (Alto impacto e Goldbach): mês atual e seguinte abertos; o anterior em `details.gb-ant` recolhido (Goldbach só mostra o anterior se houver dados dele).
+4. **Agenda e notícias:** Forex Factory com "Atual" ao vivo (biquote/BLS/FRED); notícias com filtro. **Histórico recolhido (25/11, pedido do dono):** Agenda da semana e "Eventos de hoje em diante" (aba Alto impacto) mostram só de HOJE em diante; dias anteriores ficam atrás do botão "▸ Ver N eventos de dias anteriores" (`barraAnt()`, barra ACIMA da tabela). Calendários (Alto impacto e Goldbach): mês atual e seguinte abertos; o anterior em `details.gb-ant` recolhido (Goldbach só mostra o anterior se houver dados dele).
 - **Aba Dias de alto impacto:** calendário EUA + Goldbach/Hopiplaka (`goldbach_gen.py`).
 - **Cores dos níveis:** teto vermelho, piso verde, flip âmbar, max pain roxo, faixa azul, ±1σ verde-água, ±2σ marrom.
 
@@ -185,7 +184,7 @@
 ### Não passou (não usar como sinal)
 | Teste | Resultado |
 |---|---|
-| **σ das opções × formato do dia** (hipótese dela: σ curto = lateral) | Formato igual em qualquer σ: ~1/3 ping-pong, ~1/3 tendência (t = −1,3). O σ diz **quanto** o preço anda, não **como**. |
+| **σ das opções × formato do dia** (hipótese do usuário: σ curto = lateral) | Formato igual em qualquer σ: ~1/3 ping-pong, ~1/3 tendência (t = −1,3). O σ diz **quanto** o preço anda, não **como**. |
 | Ping-pong × tendência (eficiência = \|fech − abert\| ÷ caminho percorrido; ping-pong ≤ 0,12, tendência ≥ 0,30) | Nada antecipa com dado grátis: eficiência da véspera, GVZ (nível, variação, prêmio), gap, dia da semana, Ásia + Londres até 10h BRT → todos ~33%. |
 | σ como ponto de reversão | 40–53% em todos os níveis; o 1σ não é especial. |
 | "Defesa" (passou e voltou) | Nos futuros: 44–52% (acaso = 50%). Os 70% eram sujeira do Yahoo FX. |
@@ -213,7 +212,7 @@
 
 | O quê | Arquivo | Quando testar |
 |---|---|---|
-| **Diário do ouro** (desde 16/11). De manhã (9h30–10h30 NY): regime de gamma GLD/CME, flip, teto/piso, faixa %, PCR 0DTE. Depois das 17h NY: abertura, fechamento, máx., mín., eficiência, se cruzou a abertura, retorno. | `mi_diario_ouro.json` | **~60 dias (meados de fev/2027)**, pré-registrado: gamma +/−, distância ao flip, faixa 0DTE e PCR/skew preveem (1) ping-pong × tendência e (2) o lado do dia? Corte \|t\| ≥ 2,5. Desde 16/11 também grava (sem tela, pedido dela, 1ª contagem com 30 dias ~fim de dez.): **gregas D+0** GLD e CME (GEX por +1%, charm até o vencimento, vanna por −1 ponto de vol., em US$ mi; função `gregas()`; só contratos em aberto do vencimento do dia), strike mais carregado (`pin_*`, para ímã), PCR OI da CME D+0, e preços GC às 9h30, 10h30, 13h, 13h30, 15h30, 16h NY (1ª hora, ajuste CME, fim do GLD). Obs.: `regime` do GLD usa OI+volume; `greg_gld.gex` só OI — podem divergir (16/11: regime + , gex −6,5). Dias até agora: 12/11 negativo (eficiência 0,45), 13/11 negativo (0,02), 16/11 positivo (0,10). |
+| **Diário do ouro** (desde 16/11). De manhã (9h30–10h30 NY): regime de gamma GLD/CME, flip, teto/piso, faixa %, PCR 0DTE. Depois das 17h NY: abertura, fechamento, máx., mín., eficiência, se cruzou a abertura, retorno. | `mi_diario_ouro.json` | **~60 dias (meados de fev/2027)**, pré-registrado: gamma +/−, distância ao flip, faixa 0DTE e PCR/skew preveem (1) ping-pong × tendência e (2) o lado do dia? Corte \|t\| ≥ 2,5. Desde 16/11 também grava (sem tela, pedido do dono, 1ª contagem com 30 dias ~fim de dez.): **gregas D+0** GLD e CME (GEX por +1%, charm até o vencimento, vanna por −1 ponto de vol., em US$ mi; função `gregas()`; só contratos em aberto do vencimento do dia), strike mais carregado (`pin_*`, para ímã), PCR OI da CME D+0, e preços GC às 9h30, 10h30, 13h, 13h30, 15h30, 16h NY (1ª hora, ajuste CME, fim do GLD). Obs.: `regime` do GLD usa OI+volume; `greg_gld.gex` só OI — podem divergir (16/11: regime + , gex −6,5). Dias até agora: 12/11 negativo (eficiência 0,45), 13/11 negativo (0,02), 16/11 positivo (0,10). |
 | 0DTE GLD × CME e iene | `mi_0dte_hist`, `mi_0dte_iene_hist` | ~30 vencimentos (~fim de dez.) |
 | Put/call + skew 25Δ GLD e CME (desde 13/11) | `mi_pcr_hist` | 17/05/2027 (tarefa agendada no Claude, Sonnet) |
 | Candles de 1 min | branch `minutos` | fev/2027, 4 hipóteses de SMT pré-registradas |
@@ -221,7 +220,7 @@
 | DTCC | `mi_otc_hist` (a DTCC guarda ≥ 2 anos) | retestar quando quiser |
 
 - Não há histórico grátis de skew, delta ou curva de vol. → só gravando.
-- **Databento** (pago, CME histórico e ao vivo, a partir de ~US$ 199/mês) daria 1–2 anos de dados na hora. Ela disse que vai assinar "nos próximos dias".
+- **Databento** (pago, CME histórico e ao vivo, a partir de ~US$ 199/mês) daria 1–2 anos de dados na hora. O usuário disse que vai assinar "nos próximos dias".
 - Licença da CME: não exibir dado em tempo real em site público.
 
 ---
@@ -247,14 +246,14 @@
 
 ## 8. Próximos passos
 
-1. Acompanhar a automação dos PDFs nos primeiros dias (log: `~/.local/state/painel-cme.log` no PC dela).
+1. Acompanhar a automação dos PDFs nos primeiros dias (log: `~/.local/state/painel-cme.log` no PC do usuário).
 2. Recalibrar a régua da Vantage na troca do GC (fim de nov.).
 3. Euro e franco na CME: achar as seções no boletim; seguir o molde do iene.
 4. Rodar os testes da §6 nas datas. Ideias anotadas: rompimento por horário (Ásia/Londres/NY), rompimento com × sem red folder, gamma × rompimento, rompimento no σ da semana, grade do robô medida em σ.
 5. Pergunta sem resposta: suavizar o gamma flip do GLD (média de 15 min)?
-6. Conferir os leitores em 01/01/2027. Databento quando ela assinar.
+6. Conferir os leitores em 01/01/2027. Databento quando o usuário assinar.
 
-- **Régua automática (27/11 12:22):** fonte xaus.com reprovada e removida. Vale a régua datada. **Régua pelo MT5 (27/11, aprovado):** `mt5/ReguaPainel.mq5` (só leitura, não compilado) manda o XAUUSD de 1 min ao repositório SEPARADO `gabrid15-creator/painel-regua` (`ultimo.csv`; a chave só desse repositório, nunca com acesso à main). `b_regua_mt5` casa com o GC fev no mesmo minuto e grava `mi_regua_mt5.json` (mediana do pregão; válido com 60+ minutos, dispersão até US$ 1, mudança até US$ 3); `confere_regua.py`. SÓ GRAVA: trocar a régua datada exige 3 pregões válidos e nova decisão. A abertura do ouro usa a barra 18h00 do MT5 quando a régua do último pregão é válida (`mapa.ab_fonte`). Falta: criar o repositório (público, só o Gabriel), a chave e instalar no servidor previsto para 29/11.
+- **Régua automática (27/11 12:22):** fonte xaus.com reprovada e removida. Vale a régua datada. **Régua pelo MT5 (27/11, aprovado):** `mt5/ReguaPainel.mq5` (só leitura, não compilado) manda o XAUUSD de 1 min ao repositório SEPARADO `gabrid15-creator/painel-regua` (`ultimo.csv`; a chave só desse repositório, nunca com acesso à main). `b_regua_mt5` casa com o GC fev no mesmo minuto e grava `mi_regua_mt5.json` (mediana do pregão; válido com 60+ minutos, dispersão até US$ 1, mudança até US$ 3); `confere_regua.py`. SÓ GRAVA: trocar a régua datada exige 3 pregões válidos e nova decisão. A abertura do ouro usa a barra 18h00 do MT5 quando a régua do último pregão é válida (`mapa.ab_fonte`). Falta: criar o repositório (público, só o dono), a chave e instalar no servidor previsto para 29/11.
 - Auditoria de 26/11: resta ver o P1 ao vivo em 30/11. Opções do ouro (27/11) corrigidas, falta a reconferência de Estratégias. Régua: remedir até 02/12.
 
 ---
@@ -264,7 +263,6 @@
 - GitHub: repo, Actions, Pages.
 - cron-job.org: dispara a coleta.
 - Anthropic Console: chave da IA.
-- Google Drive, pasta "painel-mercado-opcoes": fluxo antigo (`opcoes_drive.py`).
 - DTCC (`pddata.dtcc.com`, grátis).
 - Ambiente Claude "painel-mercado". Rede liberada: Yahoo, FRED, CFTC, Cboe, SPDR, CME, DTCC.
 - Repo privado `Jireh-dados`: cadeia do GLD de 31/10 a 12/11, sem uso.

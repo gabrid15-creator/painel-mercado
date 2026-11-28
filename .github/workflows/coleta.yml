@@ -52,8 +52,8 @@ jobs:
           python3 confere_regua.py out || true    # conferente da régua do MT5 (só log)
       - name: Opções de balcão (DTCC, câmbio)
         run: timeout 150 python3 dtcc.py out || true
-      - name: Opções (arquivo da tarefa noturna no Google Drive)
-        run: python3 opcoes_drive.py out || true; python3 cme_local.py out || true
+      - name: Opções da CME (lidas dos PDFs)
+        run: python3 cme_local.py out || true
       - name: Leitura da IA (de hora em hora ou depois de red folder)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

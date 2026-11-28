@@ -667,7 +667,7 @@
   function djLeitura(r) {
     const d = r.d1, s = r.serie; if (d == null) return ['—', 0];
     const lim = r.unid === '% anualizado' ? 0.05 : 2; if (Math.abs(d) < lim) return ['<span class="op-note">neutro</span>', 0];
-    // só pares que ela opera: verde = deve subir, vermelho = deve cair (pedido 17/11)
+    // só pares acompanhados: verde = deve subir, vermelho = deve cair (pedido 17/11)
     const up = d > 0, P = (par, sobe) => `<span style="white-space:nowrap" class="${sobe ? 'mi-pos' : 'mi-neg'}">${par} ${sobe ? '↑' : '↓'}</span>`, J = (...x) => x.join('<br>');
     if (/^EUA|Fed Funds/.test(s)) return [J(P('Dólar', up), P('XAUUSD', !up)), up ? 1 : -1];
     if (/EUA − Japão/.test(s)) return [J(P('USDJPY', up), P('Iene', !up)), 0];
@@ -748,7 +748,7 @@
     lin('<span class="op-note">Dia da semana, semana do mês' + (L.mes_estreito ? '' : ' e mês') + ': nenhuma diferença comprovada em teste. Notícias (FOMC, CPI): em medição, o painel registra todo dia.</span>');
   }
 
-  // "O que olhar hoje": resumo de 1 card só com o que passou em teste (pedido dela 20/11)
+  // "O que olhar hoje": resumo de 1 card só com o que passou em teste (pedido do dono 20/11)
   function drawRS() {
     const bx = $('.rs-corpo'); if (!bx) return; bx.replaceChildren(); $('.rs-nome').textContent = atv + ' · ' + NOME[atv];
     const fr = (D('mi_faixa').data || []).find((r) => r.ativo === atv), m = fr && fr.mapa;

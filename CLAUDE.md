@@ -8,14 +8,13 @@ Leia o resumo do projeto abaixo antes de qualquer tarefa; ele é a memória entr
 
 @TAREFAS.md
 
-Para colar numa conversa nova: `COMECE_AQUI.md` (regras + transferência + estado, tudo em um arquivo). Transferência: `TRANSFERENCIA.md`.
 
 ## Economia de tokens (prioridade)
-- **Formato das respostas (pedido dela, sempre):** só o resumo final. Um item por ponto: funciona ou não + o motivo em 1 linha. Sem tabelas longas, sem detalhe técnico, sem explicar o processo.
-- Objetivo fixo: **gastar o mínimo de tokens**. Respostas curtas, diretas, objetivas; sem rodeio, sem repetir o que ela disse, sem listar opções que não vai seguir.
+- **Formato das respostas (pedido do dono, sempre):** só o resumo final. Um item por ponto: funciona ou não + o motivo em 1 linha. Sem tabelas longas, sem detalhe técnico, sem explicar o processo.
+- Objetivo fixo: **gastar o mínimo de tokens**. Respostas curtas, diretas, objetivas; sem rodeio, sem repetir o que o usuário disse, sem listar opções que não vai seguir.
 - Não reler arquivos que já estão no resumo; ler só o trecho necessário (grep/sed com linhas), não o arquivo inteiro.
-- Não refazer testes ou conferências já registrados no resumo, a não ser que ela peça ou os dados tenham mudado.
-- Agir direto quando a tarefa é clara; perguntar só se a decisão for dela.
+- Não refazer testes ou conferências já registrados no resumo, a não ser que o usuário peça ou os dados tenham mudado.
+- Agir direto quando a tarefa é clara; perguntar só se a decisão for do usuário.
 - Explicar em poucas linhas, para leigo, com o número que importa.
 
 ## Regras de trabalho
@@ -25,4 +24,4 @@ Para colar numa conversa nova: `COMECE_AQUI.md` (regras + transferência + estad
 - Opções: sempre incluir a CME junto com o GLD. IAU descartado.
 - Todo card novo tem "Como ler" direto ao ponto: o que é, como usar, como impacta o preço.
 - Economia de cota: tarefas agendadas no Sonnet quando possível; não ampliar a tarefa noturna além do que o painel usa.
-- A CME bloqueia robôs; dados dela só pelos PDFs que a usuária manda. **Sempre** rodar `confere_cme.py` depois dos leitores: só publica com 0 erro, extremo rigor (pedido dela). Nunca confiar no "FUTURES SETT." do cabeçalho: futuro sempre pela paridade.
+- A CME bloqueia robôs; os os dados da CME só pelos PDFs que o usuário manda. **Sempre** rodar `confere_cme.py` depois dos leitores: só publica com 0 erro, extremo rigor (pedido do dono). Nunca confiar no "FUTURES SETT." do cabeçalho: futuro sempre pela paridade.

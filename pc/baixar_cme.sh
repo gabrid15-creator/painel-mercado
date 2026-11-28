@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Baixa os PDFs do boletim diário da CME (ouro e iene) e envia para a branch "pdfs" do painel.
-# Roda no PC da usuária (internet de casa), pelo timer do systemd, de 30 em 30 min das 3h30 às 8h.
+# Roda no PC do usuário (internet de casa), pelo timer do systemd, de 30 em 30 min das 3h30 às 8h.
 set -u
 # auto-atualização: baixa a versão do GitHub e, se mudou (e for um script válido), troca e roda a nova
 if [ -z "${PAINEL_ATUALIZADO:-}" ]; then
@@ -30,7 +30,7 @@ ARQS="Section64_Metals_Option_Products.pdf Section33_Japanese_Yen_Call_Options.p
 TMP=$(mktemp -d)
 log() { echo "$(date '+%d/%m %H:%M') $*" >> "$LOG"; }
 # A CME recusa programas simples de download (curl → 403) e aceita navegador de verdade.
-# Por isso abre o Brave da própria usuária num PERFIL SEPARADO (não mexe no Brave normal), só para baixar os 3 PDFs, e fecha.
+# Por isso abre o Brave do próprio usuário num PERFIL SEPARADO (não mexe no Brave normal), só para baixar os 3 PDFs, e fecha.
 # PC fraco (i3, HD) rodando o copy: abre o navegador o MÍNIMO de vezes.
 # Já pegou o preliminar hoje → só volta às 10h/12h para o final; já pegou o final → não abre mais hoje.
 EST="$HOME/.config/painel-cme/estado"; HOJE=$(date +%F); H=$(date +%H)

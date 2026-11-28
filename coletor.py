@@ -151,7 +151,7 @@ def goldbach(d):
 # ---------------------------------------------------------------- coleta
 P, F, FR, DE = {}, {}, {}, {}
 
-# ouro: o Yahoo só tem o FUTURO (GC=F). A usuária opera XAUUSD à vista (Vantage) → tudo do ouro vai para o à vista:
+# ouro: o Yahoo só tem o FUTURO (GC=F). O painel usa XAUUSD à vista (Vantage) → tudo do ouro vai para o à vista:
 # fator = à vista ÷ futuro ativo, pelo custo de carregar medido entre o futuro ativo e o seguinte (ln(F2/F1) ÷ prazo).
 SPOT = {"fator": 1.0, "base_usd": 0.0, "como": "sem conversão"}
 def spot_ouro(gc):
@@ -201,7 +201,7 @@ def b_precos():
                 for i, (d, (o, h, l, c)) in enumerate((d, P[k][d]) for d in ds)}
     # ouro → à vista (mesmo fator em toda a série: retornos e % não mudam, só o nível)
     gc = closes(P["XAUUSD"]); gc_ult = gc[max(gc)]
-    # O XAUUSD da usuária não é o à vista teórico (spot_ouro() fica só como referência): usa a régua medida no MT5.
+    # O XAUUSD do usuário não é o à vista teórico (spot_ouro() fica só como referência): usa a régua medida no MT5.
     # RÉGUA MEDIDA (27/11/2026): contrato fev. (GCG27) − XAUUSD Vantage = US$ 27,6 no mesmo minuto (25/11 18:30 UTC). É custo de carregar:
     # encolhe até o vencimento do contrato. Remedir 1 vez por semana e a cada troca (atualizar REGUA aqui e as constantes do confere_opcoes.py).
     hj = NOW.astimezone(ZoneInfo("America/Sao_Paulo")).date()
@@ -648,7 +648,7 @@ def faixa_k(dia):
     v = [x[1] for x in z]; i = bisect.bisect_left(gd, dia) - 1
     return {"gvz": rnd(g[gd[i]], 2), "gvz_data": gd[i].isoformat(), "k": [rnd(quantil(v, p), 3) for p in (0.5, 0.8, 0.95)], "n": len(z), "de": z[0][0].isoformat(), "ate": z[-1][0].isoformat()}
 
-# repositório SEPARADO só de dados (pedido do Gabriel 27/11 13h08): a chave do MT5 não alcança o código do painel
+# repositório SEPARADO só de dados (pedido do dono 27/11 13h08): a chave do MT5 não alcança o código do painel
 URL_REGUA_MT5 = "https://raw.githubusercontent.com/gabrid15-creator/painel-regua/main/ultimo.csv"
 
 def mt5_linhas(txt):
@@ -873,7 +873,7 @@ def b_faixa():
                          "s2": [rnd(px * math.exp(-2 * ivc / 100 * math.sqrt(n / 252)), casas), rnd(px * math.exp(2 * ivc / 100 * math.sqrt(n / 252)), casas)]}
                         for f, n in zip(fx, (1, 5, 21))]}
             except Exception as e: STATUS.append({"bloco": "Faixa CME " + a, "ok": False, "msg": str(e)[:120]})
-        # aberturas do dia (18h NY, todos os ativos: reabertura da CME; pedido dela 18/11, bate com o candle da corretora) e da semana, e máxima/mínima desde então, para o mapa de probabilidades
+        # aberturas do dia (18h NY, todos os ativos: reabertura da CME; pedido do dono 18/11, bate com o candle da corretora) e da semana, e máxima/mínima desde então, para o mapa de probabilidades
         # NAS100: só a faixa do VXN a partir do preço de agora; o mapa (sessão 18h NY, toque, rompimento, dia normal) não foi feito nem testado
         # para o índice à vista (abre 9h30 NY) → fica de fora
         if a != "NAS100":
@@ -902,7 +902,7 @@ def b_faixa():
                 FIXO[kd] = {"sd": iv_d / 100 / math.sqrt(252), "em": NOW.strftime("%d/%m %H:%M"), "gvz": rnd(iv_d, 2)}
             if kw not in FIXO: FIXO[kw] = {"sd": iv / 100 / math.sqrt(252) * math.sqrt(5), "em": NOW.strftime("%d/%m %H:%M")}
             sd = FIXO[kd]["sd"]
-            # ouro: a abertura só é real se a 1ª barra é a das 18h NY. Sem ela, busca em 5 min e no próprio contrato, em toda coleta,
+            # ouro: a abertura só é real se a 1ª barra é a das 18h NY. Sem o usuário, busca em 5 min e no próprio contrato, em toda coleta,
             # até a fonte entregar (27/11/2026). Moedas: o Yahoo FX não tem o domingo 18h (tratado abaixo, na semana).
             if not dia or (a == "XAUUSD" and dia[0][0].hour != 18):
                 for sym_, iv_ in ((ATIVOS[a][0], "5m"),) + (((REGUA["contrato"] + ".CMX", "1h"), (REGUA["contrato"] + ".CMX", "5m")) if a == "XAUUSD" else ()):
@@ -917,7 +917,7 @@ def b_faixa():
                 ab0 = FIXO[kd].setdefault("ab_est", dia[0][1] if dia else px); ab_est = True
                 dia = [(NOW.astimezone(NYz), ab0, max(ab0, px), min(ab0, px))]
                 if not sem or sess(sem[-1][0]) < hoje_s: sem = sem + dia
-            # ouro: abertura pelas barras do MT5 da Vantage (pedido do Gabriel 27/11 13h08). Só com o alinhamento já conferido
+            # ouro: abertura pelas barras do MT5 da Vantage (pedido do dono 27/11 13h08). Só com o alinhamento já conferido
             # (último pregão da régua MT5 com 60+ minutos e dispersão até US$ 1: horário e contrato batem).
             ab_fonte = None
             if a == "XAUUSD":
@@ -1025,7 +1025,7 @@ def b_faixa():
           except Exception as e: STATUS.append({"bloco": "Mapa " + a, "ok": False, "msg": str(e)[:120]})
         rows.append(row)
         hist[(a, NOW.date().isoformat())] = {"ativo": a, "data": NOW.date().isoformat(), "iv": rnd(iv, 2), "preco": rnd(px, casas)}
-    # DIÁRIO DE LATERALIDADE (24/11/2026, pedido dela: acompanhar quando o mercado fica lateral, inclusive em dia de notícia): 1 registro por sessão
+    # DIÁRIO DE LATERALIDADE (24/11/2026, pedido do dono: acompanhar quando o mercado fica lateral, inclusive em dia de notícia): 1 registro por sessão
     # (atualizado a cada coleta entre 16h e 18h NY; o último fica com a sessão completa). Amplitude do dia em σ, corpo e os red folders do dia.
     try:
         nyN = NOW.astimezone(ZoneInfo("America/New_York")); mn = nyN.hour * 60 + nyN.minute
@@ -1408,7 +1408,7 @@ def b_0dte():
         save("mi_niveis_sombra.json", ant_s + fotos_sombra(ant_s, NOW, tp_ if preco_hora else None, ouro, gl, cm))
     except Exception as e: STATUS.append({"bloco": "Níveis em sombra", "ok": False, "msg": str(e)[:120]})
     gld_ok = row["gld_ok"]; faixa_ok = faixa_ok and gld_ok
-    # NÍVEIS FIXOS DO DIA (24/11/2026, pedido dela: teto, piso, flip e faixa mudavam a cada coleta e tiravam a credibilidade).
+    # NÍVEIS FIXOS DO DIA (24/11/2026, pedido do dono: teto, piso, flip e faixa mudavam a cada coleta e tiravam a credibilidade).
     # 9h30–10h NY: calibra (mediana das coletas, que descarta cotação ruim da abertura); a partir das 10h NY fixa até o vencimento.
     # Fora do pregão: valores provisórios (ainda não fixos). O que continua ao vivo: preço, regime de gamma agora, barras e volume.
     try:
@@ -1524,7 +1524,7 @@ def b_0dte():
         ph = {h["data"]: h for h in ler("mi_pcr_hist.json")}
         if gld_pc or "gld_total" not in ph.get(rec["data"], {}): ph[rec["data"]] = rec   # não apaga um registro bom do mesmo dia
         save("mi_pcr_hist.json", sorted(ph.values(), key=lambda x: x["data"])[-2000:])
-    # DIÁRIO DO OURO (16/11/2026, pedido da usuária): para testar se as opções antecipam dia de PING-PONG (lado a lado, bom para
+    # DIÁRIO DO OURO (16/11/2026, pedido do dono): para testar se as opções antecipam dia de PING-PONG (lado a lado, bom para
     # o robô de compra e venda) × dia de TENDÊNCIA, e o LADO do dia. De manhã (1ª coleta com o GLD aberto, 9h30–10h30 NY) grava o
     # estado das opções; depois das 17h NY completa com o que o dia fez (régua da Vantage). Teste pré-registrado com ~60 dias.
     try:
@@ -1669,7 +1669,7 @@ def paredes_gld(r, p, hora, hoje):
 
 @bloco("Paredes das opções (CME)")
 def b_paredes():
-    """CALL WALL e PUT WALL (27/11/2026, decisão do Gabriel; claude/quant-opcoes-fica-sai.md). Referência, SEM TESTE.
+    """CALL WALL e PUT WALL (27/11/2026, decisão do dono; claude/quant-opcoes-fica-sai.md). Referência, SEM TESTE.
     Fixas na chegada do boletim: somam o contrato em aberto dos vencimentos coletados ainda vivos na data do boletim; só strikes a até
     1σ semanal do ajuste; call = mais calls ACIMA do ajuste, put = mais puts ABAIXO. Não andam com o preço. Preço passou = "rompida" e
     mostra a 2ª parede (maior em aberto além do preço, dentro do mesmo limite). Gravadas todo dia em mi_paredes_hist.json para o teste."""
@@ -1816,7 +1816,7 @@ def regua_travas(dias):
 
 @bloco("Régua pelo MT5 (só gravando)")
 def b_regua_mt5():
-    """27/11/2026 (aprovado pelo Gabriel): futuro menos XAUUSD da Vantage no mesmo minuto, mediana do pregão.
+    """27/11/2026 (aprovado pelo dono): futuro menos XAUUSD da Vantage no mesmo minuto, mediana do pregão.
     SÓ GRAVA em mi_regua_mt5.json; o painel segue com a REGUA datada até 3 pregões válidos e nova decisão."""
     try: txt = get(URL_REGUA_MT5, timeout=10)
     except urllib.error.HTTPError as e:
@@ -2104,7 +2104,7 @@ def b_score():
             r = at[x["ativo"]]
             f.write(f"\n{x['ativo']}: preço {r['preco']} (1d {r['var_1d']}%, 5d {r['var_5d']}%, 20d {r['var_20d']}%)\n")
             fx_ = next((y for y in ler("mi_faixa.json") if y["ativo"] == x["ativo"]), None)
-            if fx_:   # MESMO roteiro para todos os ativos (pedido dela 24/11/2026): σ, dia fixo, semana fixa, agora, lateralidade, resto do dia
+            if fx_:   # MESMO roteiro para todos os ativos (pedido do dono 24/11/2026): σ, dia fixo, semana fixa, agora, lateralidade, resto do dia
                 m_ = fx_.get("mapa") or {}; pd_ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "data", "padrao.json")))
                 lt_ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "data", "lateralidade.json"))).get(x["ativo"]) or {}
                 dn_ = (pd_.get("dia_normal") or {}).get(x["ativo"]); ce_ = (pd_.get("cedo") or {}).get(x["ativo"]); cs_ = fx_["preco"]
