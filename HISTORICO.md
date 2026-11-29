@@ -421,3 +421,4 @@ Programa `mt5/ReguaPainel.mq5` (só leitura, não compilado ainda), ramo `regua`
 ## 29/11/2026 20:40: falha "Ouro: intradiário" na coleta de 19:55
 - Causa: antes da abertura de domingo o pedido de 5 min com 1 dia volta sem `timestamp`; a reserva era o fator da série diária, que pode ser de outro contrato.
 - Correção: `barras_5m` (5 dias, 2 tentativas) e `regua_intra` (mediana das 7 últimas barras em comum; reserva = última medida até 4 dias ou régua datada). Teste `testes/regua_intra.py`: Yahoo vazio, sem resposta, outro contrato e barra torta.
+- Faixa do ouro: o k do dia 30/11 foi gravado em 27/11 20h com o GVZ de 25/11 (35,84), enquanto a tela usava 31,78; agora o registro é refeito uma vez depois da abertura da sessão, e a comparação HAR em sombra usa o mesmo valor (linha de 30/11 corrigida antes do fim da sessão).

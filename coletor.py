@@ -732,10 +732,14 @@ def b_faixa_k():
     NY = ZoneInfo("America/New_York"); dia = (NOW.astimezone(NY) + dt.timedelta(hours=6)).date()
     while dia.weekday() >= 5: dia += dt.timedelta(days=1)
     lst = ler("mi_faixa_k.json")
-    if any(x.get("dia") == dia.isoformat() and x.get("gvz") for x in lst): return
+    # 29/11: o k de segunda era gravado na sexta 20h com o GVZ de quarta (o de sexta ainda não tinha saído). Vale o que for calculado
+    # DEPOIS da abertura da sessão (18h NY da véspera); o anterior é refeito uma vez.
+    ini = dt.datetime.combine(dia - dt.timedelta(days=1), dt.time(18), NY).timestamp()
+    x_ = next((x for x in lst if x.get("dia") == dia.isoformat() and x.get("gvz")), None)
+    if x_ and (NOW.timestamp() < ini or x_.get("ts", 0) >= ini): return
     r = faixa_k(dia)
     aprovado = any(x.get("aprovado") for x in lst) or all(abs(a - b) <= 0.10 for a, b in zip(r["k"], K_REF))
-    r.update({"dia": dia.isoformat(), "aprovado": aprovado, "ref": list(K_REF), "calculado": NOW.strftime("%d/%m %H:%M")})
+    r.update({"dia": dia.isoformat(), "aprovado": aprovado, "ref": list(K_REF), "calculado": NOW.strftime("%d/%m %H:%M"), "ts": int(NOW.timestamp())})
     save("mi_faixa_k.json", sorted([x for x in lst if x.get("dia") != r["dia"]] + [r], key=lambda x: x["dia"])[-30:])
     if not aprovado: STATUS.append({"bloco": "Faixa do ouro (k)", "ok": False, "msg": f"k do GC {r['k']} difere mais de 0,10 da referência {list(K_REF)}: avisar Estratégias antes de publicar"})
 b_faixa_k()
@@ -804,7 +808,12 @@ def b_har():
             if v and v[1] > 600:
                 rvs[dia.isoformat()] = {"dia": dia.isoformat(), "rv": v[0], "fonte": "MT5"}
                 save("mi_har_rv.json", [rvs[k] for k in sorted(rvs)])
-    if dia.isoformat() in sombra: return
+    if dia.isoformat() in sombra:
+        r_ = sombra[dia.isoformat()]; k_ = next((x for x in reversed(ler("mi_faixa_k.json")) if x["dia"] == dia.isoformat() and x.get("aprovado")), None)
+        if k_ and r_.get("excursao_pct") is None:   # a comparação em sombra usa o mesmo GVZ e k da faixa publicada
+            d_ = [rnd(x * k_["gvz"] / math.sqrt(252), 4) for x in k_["k"]]
+            if d_ != r_["dist_gvz_pct"]: r_["dist_gvz_pct"] = d_; save("mi_har_sombra.json", [sombra[k] for k in sorted(sombra)])
+        return
     if not any(x["fonte"].startswith("semente") for x in rvs.values()):
         for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dados_fixos", "semente_rv.csv"), encoding="utf-8"):
             if l[:2] == "20": d_, v_ = l.strip().split(","); rvs[d_] = {"dia": d_, "rv": float(v_), "fonte": "semente (Vantage)"}
