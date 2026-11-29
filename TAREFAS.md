@@ -20,7 +20,7 @@ O chat faz o resto: PDFs da CME e `confere_cme.py`, robô do PC, textos e visual
 ## Tarefas
 | Estado | Dono | Tarefa | Arquivos / observação |
 |---|---|---|---|
-| fazendo | CHAT | Recado 29/11: falha "Ouro: intradiário" às 19:55 (mercado fechado) e conferência do site | `coletor.py` |
+| feito | CHAT | Recado 29/11: falha "Ouro: intradiário" às 19:55 (mercado fechado), conferência do site e k da faixa do ouro com GVZ velho | 29/11 20:50, coleta sem falha e `confere_faixa.py` com 0 falha. Desfazer: `git revert --no-commit 3f3a930 2468557 && git commit && git push`. Arquivo liberado |
 | feito | CODE | URGENTE (antes de 29/11 20h ou na 1ª sessão): Yahoo mistura contratos no GC=F. Em 29/11 o fechamento diário é o dez. e a régua da CME no 0DTE saiu US$ -2,5 (esperado 26,1) | 29/11: o GC=F de 5 min é o GCG27 e a barra diária ao vivo é o GCZ26; régua estimada da série (−2,5) ia também ao intradiário e à CME. Agora o intradiário tem régua própria (`base_intra` 26,4) e a CME do 0DTE voltou a 26,4. Desfazer: `git revert` deste commit |
 | feito | CHAT | Var. e série do ouro com a troca de contrato aplicada 2 vezes (`mi_rolagem.json`) | 29/11: uma troca por contrato e nenhuma quando o GC=F volta a ele. Desfazer: `git revert` do commit "Ouro: troca de contrato" |
 | feito | CHAT | Coleta falhando desde 28/11 00:00: `cleveland_nowcast.json` acima de 100 MB | 28/11: texto bruto inteiro só no último dia; anteriores com os 3 meses mais novos (cerca de 8 MB). Desfazer: `git revert` deste commit (volta a falhar) |
