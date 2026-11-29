@@ -411,3 +411,9 @@ Programa `mt5/ReguaPainel.mq5` (só leitura, não compilado ainda), ramo `regua`
 ## 29/11/2026 00h45
 - Falhas de 00:05 a 00:25: jobs sem máquina (GitHub; incidente em Actions noticiado a partir de 03:22 UTC). Voltou sozinho 00:30.
 - `mi_rolagem.json` tinha a mesma troca em 26 e 27/11 (série antiga do ouro multiplicada 2 vezes) e o GC=F diário voltou ao dez. Agora vale uma troca por contrato e nenhuma se o GC=F voltou. Pendente (Code): contrato misturado entre diário e intradiário.
+
+## 29/11/2026 — Code: URGENTE, Yahoo mistura contratos no GC=F
+- Conferido ao vivo (28/11 23h NY): GC=F 5 min = GCG27 (3.668,5 igual) desde 25/11 03:30; GC=F diário: barras até 25/11 = dez., a barra ao vivo (27/11) = GCZ26 3.639,6 (a de 26/11 sumiu); `regularMarketPrice` do GC=F = fev. O mesmo símbolo, dois contratos.
+- Efeito: `b_precos` comparava a barra diária (dez.) com o GCG27 da régua, dava diferença de US$ 28,9 e estimava a régua em −2,5. Essa régua ia também para o mapa (barras de 1 h do fev. × fator do dez.), para a razão ouro ÷ GLD e para os níveis da CME no `b_0dte` (nível = strike + 2,5 em vez de strike − 26,1).
+- Correção: `SPOT["fator_intra"]` e `base_intra` (régua medida + diferença do GC=F de 5 min contra o `GCG27.CMX` no mesmo instante; < US$ 3 = mesmo contrato) usados nos 4 pontos intradiários (mapa, razão do GLD, pontos do fim e `b_0dte`, inclusive a reserva `(fut − V)/fut`). A série diária segue com `base_usd`. Aviso no status se o 5 min não for o contrato da régua.
+- Conferido na coleta com os dados atuais: régua da CME 26,4 (era −2,5; esperado 26,1 do vencimento, dentro de US$ 3), `intra_contrato` GCG27, `confere_opcoes.py` 0 falha (paredes ouro 3773,9 / 3473,9 = strike − 26,1). Fica de fora: a abertura estimada do mapa (3.565,4, de 26/11) e max/min vazios até o mercado abrir.

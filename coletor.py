@@ -251,6 +251,19 @@ def b_precos():
     f_teor, como = spot_ouro(gc_ult); f = 1 - VANTAGE_USD / gc_ult
     SPOT.update({"fator": f, "base_usd": VANTAGE_USD, "calibrado": CALIB, "teorico_base_usd": round(gc_ult * (1 - f_teor), 1), "como": f"régua da Vantage (futuro − US$ {VANTAGE_USD:.1f}); " + como})
     P["XAUUSD"] = {d: tuple(v * f if v is not None else None for v in ohlc) for d, ohlc in P["XAUUSD"].items()}
+    # 29/11/2026: o Yahoo mistura contratos no GC=F: a barra diária ao vivo era o dez. (3.639,6) e o 5 min / 1 h o fev. (3.668,5), e a régua
+    # "estimada" da série diária (−2,5) era aplicada também ao intradiário e às opções da CME (níveis US$ 29 fora). Agora o INTRADIÁRIO tem
+    # fator próprio: régua medida (contrato da REGUA) + a diferença entre o GC=F de 5 min e o contrato da REGUA no mesmo instante.
+    try:
+        def u5(sym):
+            jj = json.loads(get(f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=1d&interval=5m", timeout=10))["chart"]["result"][0]
+            return {t: v for t, v in zip(jj["timestamp"], jj["indicators"]["quote"][0]["close"]) if v}
+        g5, r5 = u5("GC=F"), u5(REGUA["contrato"] + ".CMX"); tc = max(set(g5) & set(r5))
+        dif = g5[tc] - r5[tc]; dif = 0.0 if abs(dif) < 3 else dif   # < US$ 3 = mesmo contrato (ruído de um minuto para outro)
+        bi = round(base_vantage(hj) + dif, 1)
+        SPOT.update({"fator_intra": 1 - bi / g5[tc], "base_intra": bi, "intra_contrato": REGUA["contrato"] if dif == 0 else "outro (dif. US$ %.1f)" % dif})
+        if dif: STATUS.append({"bloco": "Ouro: intradiário", "ok": True, "msg": f"o GC=F de 5 min não é o {REGUA['contrato']} (dif. US$ {dif:.1f}); régua do intradiário US$ {bi}"})
+    except Exception as e: STATUS.append({"bloco": "Ouro: intradiário", "ok": False, "msg": "sem o contrato da régua no 5 min; intradiário usa o fator da série (" + str(e)[:80] + ")"})
     for k, y in FATORES_Y.items():
         try: F[k] = closes(yahoo(y, 5))
         except Exception as e: STATUS.append({"bloco": "Yahoo: " + k, "ok": False, "msg": str(e)[:200]})
@@ -889,7 +902,7 @@ def b_faixa():
           try:
             j = json.loads(get(f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ATIVOS[a][0])}?range=10d&interval=1h"))["chart"]["result"][0]
             q = j["indicators"]["quote"][0]; NYz = ZoneInfo("America/New_York")
-            fz = SPOT["fator"] if a == "XAUUSD" else 1   # ouro no à vista
+            fz = SPOT.get("fator_intra", SPOT["fator"]) if a == "XAUUSD" else 1   # ouro no à vista
             bars = [(dt.datetime.fromtimestamp(t, NYz), o * fz, h * fz, l * fz) for t, o, h, l in zip(j["timestamp"], q["open"], q["high"], q["low"]) if o and h and l]
             sess = lambda d: (d + dt.timedelta(hours=6)).date()   # dia de negociação começa 18h NY (20h BRT; 19h no horário de verão americano)
             hoje_s = sess(bars[-1][0])
@@ -1253,7 +1266,7 @@ def b_0dte():
         tl = dt.datetime.fromisoformat(j.get("last_trade_time")).replace(tzinfo=NY)
         if (ny - tl).total_seconds() > 20 * 60: parado = tl.strftime("%d/%m %H:%M")
         px = [(t, v) for t, v in px5 if t <= tl.timestamp()]
-        if px and tl.timestamp() - px[-1][0] < 3 * 3600: r = px[-1][1] * SPOT["fator"] / S   # ouro do MESMO instante do GLD
+        if px and tl.timestamp() - px[-1][0] < 3 * 3600: r = px[-1][1] * SPOT.get("fator_intra", SPOT["fator"]) / S   # ouro do MESMO instante do GLD
     except Exception as e: STATUS.append({"bloco": "0DTE razão GLD", "ok": False, "msg": str(e)[:120]})
     r_ok = r is not None
     if r is None: r = ouro / S
@@ -1319,7 +1332,7 @@ def b_0dte():
             # (−US$ 20) e os níveis da CME ficavam deslocados em relação ao preço e ao GLD (corrigido 16/11/2026). Também segue certo
             # quando o GC=F troca de contrato (dez → fev).
             base = None
-            V = SPOT["base_usd"]
+            V = SPOT.get("base_intra", SPOT["base_usd"])
             # opção sobre o MESMO contrato do GC=F (preço no ajuste a menos de 0,4%): desconta só a régua medida (a paridade é o preço do ajuste);
             # contrato diferente: soma a diferença entre os dois no ajuste
             base_cme = lambda gc_aj: (fut - V) / fut if abs(gc_aj / fut - 1) < 0.004 else (gc_aj - V) / fut
@@ -1549,7 +1562,7 @@ def b_0dte():
         aberto = [x for x in di.values() if "fim" not in x and x["dia"] < hoje_s or ("fim" not in x and x["dia"] == hoje_s and ny.hour >= 17)]
         if aberto:
             q = json.loads(get("https://query2.finance.yahoo.com/v8/finance/chart/GC%3DF?range=10d&interval=1h"))["chart"]["result"][0]
-            qq = q["indicators"]["quote"][0]; fz = SPOT["fator"]
+            qq = q["indicators"]["quote"][0]; fz = SPOT.get("fator_intra", SPOT["fator"])
             bars = [(dt.datetime.fromtimestamp(t, NY), o * fz, h * fz, l * fz, c * fz) for t, o, h, l, c in zip(q["timestamp"], qq["open"], qq["high"], qq["low"], qq["close"]) if None not in (o, h, l, c)]
             for x in aberto:
                 d = dt.date.fromisoformat(x["dia"]); ini = dt.datetime.combine(d - dt.timedelta(days=3 if d.weekday() == 0 else 1), dt.time(18), NY); fim = dt.datetime.combine(d, dt.time(17), NY)
