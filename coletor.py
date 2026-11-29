@@ -187,6 +187,13 @@ def base_vantage(dia):
     """US$ a descontar do GC=F para chegar no XAUUSD da Vantage: encolhe em linha reta até o vencimento do contrato medido."""
     return round(REGUA["base"] * max((REGUA["vence"] - dia).days, 0) / (REGUA["vence"] - REGUA["medido"]).days, 1)
 
+def trocas_validas(rol, voltou):
+    """Uma troca por contrato (a mais antiga: em 28/11 a mesma foi gravada 2 vezes e o ajuste dobrou) e nenhuma para o contrato
+    ao qual o GC=F voltou (29/11: voltou ao dez.; ajustar criaria um salto falso)."""
+    uma = {}
+    for r in sorted(rol, key=lambda r: r["data"]): uma.setdefault(r["de"], r)
+    return [r for k, r in uma.items() if k != voltou]
+
 @bloco("Preços (Yahoo)")
 def b_precos():
     for k, (y, _) in ATIVOS.items(): P[k] = yahoo(y)
@@ -214,12 +221,14 @@ def b_precos():
     except Exception as e: STATUS.append({"bloco": "Ouro: régua da Vantage", "ok": False, "msg": str(e)[:120]})
     if (hj - REGUA["medido"]).days > 7:
         STATUS.append({"bloco": "Ouro: régua da Vantage", "ok": False, "msg": f"medida há {(hj - REGUA['medido']).days} dias: medir de novo no MT5 (mesmo minuto do GC)"})
+    voltou = None   # contrato antigo, quando o GC=F volta a ser ele
     try:
         hj = dt.date.today(); m = hj.month if hj.month % 2 == 0 and hj.day < 28 else (hj.month + 1 if hj.month % 2 else hj.month + 2)
         y = hj.year + (m - 1) // 12; m = (m - 1) % 12 + 1
         fr = f"GC{['G','J','M','Q','V','Z'][m // 2 - 1]}{str(y)[2:]}.CMX"
         qf = closes(yahoo(fr, 1)); fr_ult = qf[max(qf)]
-        if abs(gc_ult - fr_ult) > 8:
+        if abs(gc_ult - fr_ult) <= 8: voltou = fr
+        else:
             # P2 (26/11/2026): acha o dia em que o GC=F passou do mês perto para o seguinte e guarda a razão seguinte ÷ perto na véspera
             m2 = m + 2; y2 = y + (m2 - 1) // 12; m2 = (m2 - 1) % 12 + 1
             qn = closes(yahoo(f"GC{['G','J','M','Q','V','Z'][m2 // 2 - 1]}{str(y2)[2:]}.CMX", 1))
@@ -228,14 +237,14 @@ def b_precos():
             novo = [d for d in ds if abs(gc[d] - qn[d]) < 0.5 and (not velho or d > velho[-1])]
             if velho and novo:
                 rol = ler("mi_rolagem.json")
-                if not any(r["data"] == novo[0].isoformat() for r in rol):
+                if not any(r["de"] == fr for r in rol):
                     d0 = velho[-1]; rol.append({"data": novo[0].isoformat(), "de": fr, "razao": qn[d0] / qf[d0], "vespera": d0.isoformat(),
                                                 "perto": qf[d0], "seguinte": qn[d0]})
                     save("mi_rolagem.json", rol)
     except Exception as e: STATUS.append({"bloco": "Ouro: contrato da Vantage", "ok": False, "msg": str(e)[:120]})
     # P2: série do ouro ajustada por contrato (sem o salto da troca): tudo antes de cada troca × razão seguinte ÷ perto.
     # Só as trocas desde 26/11/2026 (o Yahoo não guarda contratos vencidos); as antigas seguem com o salto (~0,6% cada 2 meses).
-    for r in ler("mi_rolagem.json"):
+    for r in trocas_validas(ler("mi_rolagem.json"), voltou):
         dr = dt.date.fromisoformat(r["data"])
         P["XAUUSD"] = {d: tuple(v * r["razao"] if v is not None and d < dr else v for v in ohlc) for d, ohlc in P["XAUUSD"].items()}
     gc = closes(P["XAUUSD"])

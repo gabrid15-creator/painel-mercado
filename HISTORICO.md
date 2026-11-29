@@ -407,3 +407,7 @@ Programa `mt5/ReguaPainel.mq5` (só leitura, não compilado ainda), ramo `regua`
 
 ## 28/11/2026: limpeza de dados pessoais
 - Removidos nomes, e-mail, menções pessoais, guias de transferência e o importador antigo do Drive (sem uso). Cálculos e telas não mudaram. O histórico antigo do git ainda guarda os textos.
+
+## 29/11/2026 00h45
+- Falhas de 00:05 a 00:25: jobs sem máquina (GitHub; incidente em Actions noticiado a partir de 03:22 UTC). Voltou sozinho 00:30.
+- `mi_rolagem.json` tinha a mesma troca em 26 e 27/11 (série antiga do ouro multiplicada 2 vezes) e o GC=F diário voltou ao dez. Agora vale uma troca por contrato e nenhuma se o GC=F voltou. Pendente (Code): contrato misturado entre diário e intradiário.

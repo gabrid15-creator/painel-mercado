@@ -20,6 +20,8 @@ O chat faz o resto: PDFs da CME e `confere_cme.py`, robô do PC, textos e visual
 ## Tarefas
 | Estado | Dono | Tarefa | Arquivos / observação |
 |---|---|---|---|
+| aberto | CODE | URGENTE (antes de 29/11 20h ou na 1ª sessão): Yahoo mistura contratos no GC=F. Em 29/11 o fechamento diário é o dez. e a régua da CME no 0DTE saiu US$ -2,5 (esperado 26,1) | conferir ao vivo GC=F diário e 5 min contra GCZ26 e GCG27; propor fixar o intradiário no contrato da `REGUA`; rever a reserva `base = (fut - V) / fut` em `b_0dte`. Tela e paredes conferem (nível = strike - 26,1) |
+| feito | CHAT | Var. e série do ouro com a troca de contrato aplicada 2 vezes (`mi_rolagem.json`) | 29/11: uma troca por contrato e nenhuma quando o GC=F volta a ele. Desfazer: `git revert` do commit "Ouro: troca de contrato" |
 | feito | CHAT | Coleta falhando desde 28/11 00:00: `cleveland_nowcast.json` acima de 100 MB | 28/11: texto bruto inteiro só no último dia; anteriores com os 3 meses mais novos (cerca de 8 MB). Desfazer: `git revert` deste commit (volta a falhar) |
 | feito | CHAT | Varredura 28/11 00h25: aviso de arquivo acima de 40 MB e componentes do GitHub Actions atualizados | 28/11. Desfazer: `git revert` do commit "Varredura 28/11" |
 | feito | CHAT | Pendências 27/11 14h40: ajustes de tela, `mi_niveis_sombra.json`, proteção dos históricos, alarme do boletim, tarefa agendada de 17/05/2027 | 27/11 14h50, coleta e alarme com sucesso. Desfazer: `git revert --no-commit 0929546 676eaa6 && git commit && git push`. Arquivos liberados |
