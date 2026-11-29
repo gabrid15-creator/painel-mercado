@@ -194,6 +194,40 @@ def trocas_validas(rol, voltou):
     for r in sorted(rol, key=lambda r: r["data"]): uma.setdefault(r["de"], r)
     return [r for k, r in uma.items() if k != voltou]
 
+def barras_5m(sym):
+    """Barras de 5 min dos últimos 5 dias {epoch: fechamento}. 5 dias porque com 1 dia o Yahoo vem VAZIO (sem "timestamp") com o
+    mercado fechado: no domingo 29/11 19:55 isso derrubou a régua do intradiário. Tenta 2 vezes."""
+    for vez in (1, 2):
+        try:
+            r = json.loads(get(f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=5d&interval=5m", timeout=10))["chart"]["result"][0]
+            b = {t: v for t, v in zip(r.get("timestamp") or [], r["indicators"]["quote"][0].get("close") or []) if v}
+            if b: return b
+            raise ValueError(sym + " sem barras de 5 min")
+        except Exception:
+            if vez == 2: raise
+
+def regua_intra(hj, gc_ult, antes):
+    """Régua do INTRADIÁRIO = régua medida + diferença entre o GC=F de 5 min e o contrato da REGUA (mediana das 7 últimas barras em comum).
+    Se a fonte falhar, repete a última diferença medida (até 4 dias, cobre o fim de semana) ou usa 0. NUNCA o fator da série diária,
+    que pode ser de outro contrato (erro de cerca de US$ 29)."""
+    try:
+        g5, r5 = barras_5m("GC=F"), barras_5m(REGUA["contrato"] + ".CMX")
+        comuns = sorted(set(g5) & set(r5))[-7:]
+        if not comuns: raise ValueError("sem barras em comum")
+        dif = st.median(g5[t] - r5[t] for t in comuns); dif = 0.0 if abs(dif) < 3 else dif   # < US$ 3 = mesmo contrato
+        ref, em, msg = g5[comuns[-1]], NOW.strftime("%Y-%m-%d %H:%M"), None
+    except Exception as e:
+        try: velho = (NOW.replace(tzinfo=None) - dt.datetime.strptime(antes["intra_em"], "%Y-%m-%d %H:%M")).days >= 4
+        except Exception: velho = True
+        dif = 0.0 if velho else antes.get("intra_dif", 0.0)
+        ref, em = gc_ult, None if velho else antes["intra_em"]
+        msg = ("fonte falhou (" + str(e)[:80] + "); " + ("sem medida recente, usando a régua datada" if velho else "mantida a medida de " + em))
+    bi = round(base_vantage(hj) + dif, 1)
+    SPOT.update({"fator_intra": 1 - bi / ref, "base_intra": bi, "intra_dif": round(dif, 2), "intra_em": em,
+                 "intra_contrato": REGUA["contrato"] if dif == 0 else "outro (dif. US$ %.1f)" % dif})
+    if msg: STATUS.append({"bloco": "Ouro: intradiário", "ok": em is not None, "msg": msg})   # falha só aparece sem medida recente
+    elif dif: STATUS.append({"bloco": "Ouro: intradiário", "ok": True, "msg": f"o GC=F de 5 min não é o {REGUA['contrato']} (dif. US$ {dif:.1f}); régua do intradiário US$ {bi}"})
+
 @bloco("Preços (Yahoo)")
 def b_precos():
     for k, (y, _) in ATIVOS.items(): P[k] = yahoo(y)
@@ -254,16 +288,8 @@ def b_precos():
     # 29/11/2026: o Yahoo mistura contratos no GC=F: a barra diária ao vivo era o dez. (3.639,6) e o 5 min / 1 h o fev. (3.668,5), e a régua
     # "estimada" da série diária (−2,5) era aplicada também ao intradiário e às opções da CME (níveis US$ 29 fora). Agora o INTRADIÁRIO tem
     # fator próprio: régua medida (contrato da REGUA) + a diferença entre o GC=F de 5 min e o contrato da REGUA no mesmo instante.
-    try:
-        def u5(sym):
-            jj = json.loads(get(f"https://query2.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=1d&interval=5m", timeout=10))["chart"]["result"][0]
-            return {t: v for t, v in zip(jj["timestamp"], jj["indicators"]["quote"][0]["close"]) if v}
-        g5, r5 = u5("GC=F"), u5(REGUA["contrato"] + ".CMX"); tc = max(set(g5) & set(r5))
-        dif = g5[tc] - r5[tc]; dif = 0.0 if abs(dif) < 3 else dif   # < US$ 3 = mesmo contrato (ruído de um minuto para outro)
-        bi = round(base_vantage(hj) + dif, 1)
-        SPOT.update({"fator_intra": 1 - bi / g5[tc], "base_intra": bi, "intra_contrato": REGUA["contrato"] if dif == 0 else "outro (dif. US$ %.1f)" % dif})
-        if dif: STATUS.append({"bloco": "Ouro: intradiário", "ok": True, "msg": f"o GC=F de 5 min não é o {REGUA['contrato']} (dif. US$ {dif:.1f}); régua do intradiário US$ {bi}"})
-    except Exception as e: STATUS.append({"bloco": "Ouro: intradiário", "ok": False, "msg": "sem o contrato da régua no 5 min; intradiário usa o fator da série (" + str(e)[:80] + ")"})
+    antes = ler("mi_geral.json")
+    regua_intra(hj, gc_ult, antes[0].get("ouro_spot", {}) if antes else {})
     for k, y in FATORES_Y.items():
         try: F[k] = closes(yahoo(y, 5))
         except Exception as e: STATUS.append({"bloco": "Yahoo: " + k, "ok": False, "msg": str(e)[:200]})

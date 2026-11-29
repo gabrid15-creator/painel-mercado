@@ -417,3 +417,7 @@ Programa `mt5/ReguaPainel.mq5` (só leitura, não compilado ainda), ramo `regua`
 - Efeito: `b_precos` comparava a barra diária (dez.) com o GCG27 da régua, dava diferença de US$ 28,9 e estimava a régua em −2,5. Essa régua ia também para o mapa (barras de 1 h do fev. × fator do dez.), para a razão ouro ÷ GLD e para os níveis da CME no `b_0dte` (nível = strike + 2,5 em vez de strike − 26,1).
 - Correção: `SPOT["fator_intra"]` e `base_intra` (régua medida + diferença do GC=F de 5 min contra o `GCG27.CMX` no mesmo instante; < US$ 3 = mesmo contrato) usados nos 4 pontos intradiários (mapa, razão do GLD, pontos do fim e `b_0dte`, inclusive a reserva `(fut − V)/fut`). A série diária segue com `base_usd`. Aviso no status se o 5 min não for o contrato da régua.
 - Conferido na coleta com os dados atuais: régua da CME 26,4 (era −2,5; esperado 26,1 do vencimento, dentro de US$ 3), `intra_contrato` GCG27, `confere_opcoes.py` 0 falha (paredes ouro 3773,9 / 3473,9 = strike − 26,1). Fica de fora: a abertura estimada do mapa (3.565,4, de 26/11) e max/min vazios até o mercado abrir.
+
+## 29/11/2026 20:40: falha "Ouro: intradiário" na coleta de 19:55
+- Causa: antes da abertura de domingo o pedido de 5 min com 1 dia volta sem `timestamp`; a reserva era o fator da série diária, que pode ser de outro contrato.
+- Correção: `barras_5m` (5 dias, 2 tentativas) e `regua_intra` (mediana das 7 últimas barras em comum; reserva = última medida até 4 dias ou régua datada). Teste `testes/regua_intra.py`: Yahoo vazio, sem resposta, outro contrato e barra torta.
