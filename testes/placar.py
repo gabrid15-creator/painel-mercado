@@ -16,11 +16,12 @@ assert P.avalia(100, [b(0, 110, 111, 105, 106)]) is None
 ag = dt.datetime(2026, 11, 30, 14, 0, tzinfo=P.BRT); d, ini, fim = P.sessao(ag); assert d == dt.date(2026, 11, 30)
 w = {"preco": 3620.0, "fixado_em": "28/11 12:45", "call": {"nivel": 3700.0, "oi": 10}, "put": {"nivel": 3550.0, "oi": 9},
      "barras": [[3600.0, 1, 50], [3650.0, 40, 2]], "gld": {"hora": "30/11 12:00", "call": {"nivel": 3674.0, "oi": 5}, "barras": [[3608.5, 30, 60]]}}
-bars = [(int(ini) + 300 * i, 3620, 3621, 3607, 3612) for i in range(3)]
+bars = [(int(ag.timestamp()) + 300 * i, 3620, 3621, 3607, 3612) for i in range(-3, 3)]
 regs = P.atualiza([], w, bars, ag); reais = [x for x in regs if x["grupo"] in P.GRUPOS]
 assert len(reais) == 6, reais
-assert [x for x in reais if x["grupo"] == "gld_grande"][0]["desde"] == int(P.quando("30/11 12:00", ag))   # não olha antes de existir
-assert [x for x in reais if x["grupo"] == "cme_parede"][0]["desde"] == int(ini)
+assert all(x["desde"] == int(ag.timestamp()) for x in regs)   # nunca olha para antes do registro
+assert all(x["res"] is None or x["res"]["toque"] >= x["desde"] for x in regs)
+assert P.atualiza([{"sessao": "2026-11-30", "grupo": "cme_grande", "nivel": 1.0}], None, [], ag) == []   # versão antiga sai
 assert all(abs(s["nivel"] - r["nivel"]) > 4 for s in regs if s["grupo"] == "sorteado" for r in reais)
 n = len(regs); assert len(P.atualiza(regs, w, bars, ag)) == n   # rodar de novo não duplica
 assert P.resumo(regs, ag)[0]["grupos"][-1]["grupo"] == "sorteado"

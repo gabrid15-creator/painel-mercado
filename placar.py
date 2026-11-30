@@ -8,6 +8,7 @@ import datetime as dt, math, random
 from zoneinfo import ZoneInfo
 
 NY, BRT = ZoneInfo("America/New_York"), ZoneInfo("America/Sao_Paulo")
+VERSAO = 2
 REGRAS = (("r5", 5.0, 3.0), ("r10", 10.0, 5.0))
 GRUPOS = ("cme_parede", "cme_grande", "gld_parede", "gld_grande")
 
@@ -17,32 +18,24 @@ def sessao(agora):
     ini = dt.datetime.combine(d - dt.timedelta(days=1), dt.time(18), NY).timestamp()
     return d, ini, dt.datetime.combine(d, dt.time(17), NY).timestamp()
 
-def quando(txt, agora):
-    """"dd/mm HH:MM" (Brasília) em epoch; sem leitura, devolve agora (nunca antecipa)."""
-    try:
-        d = dt.datetime.strptime(f"{txt} {agora.year}", "%d/%m %H:%M %Y").replace(tzinfo=BRT)
-        if d > agora + dt.timedelta(days=1): d = d.replace(year=d.year - 1)
-        return d.timestamp()
-    except Exception: return agora.timestamp()
-
 def candidatos(w, preco, n_grandes=4, alcance=150.0):
     """Níveis reais de uma linha do mi_paredes: paredes (inclui 2ª e grandes fora da faixa) e as maiores barras de cada lado."""
     out = []
-    def poe(grupo, nivel, contratos, desde):
+    def poe(grupo, nivel, contratos):
         if abs(nivel - preco) <= alcance and not any(x["grupo"] == grupo and abs(x["nivel"] - nivel) <= 3 for x in out):
-            out.append({"grupo": grupo, "nivel": round(nivel, 1), "contratos": int(contratos), "conhecido": desde})
+            out.append({"grupo": grupo, "nivel": round(nivel, 1), "contratos": int(contratos)})
     g = w.get("gld") or {}
-    for fonte, o, desde in (("cme", w, w.get("fixado_em")), ("gld", {} if g.get("sem_dado") else g, g.get("hora"))):
+    for fonte, o in (("cme", w), ("gld", {} if g.get("sem_dado") else g)):
         for k in ("call", "put", "call2", "put2"):
-            if o.get(k): poe(fonte + "_parede", o[k]["nivel"], o[k]["oi"], desde)
+            if o.get(k): poe(fonte + "_parede", o[k]["nivel"], o[k]["oi"])
         for k in ("fora_call", "fora_put"):
-            for x in o.get(k) or []: poe(fonte + "_parede", x["nivel"], x["oi"], desde)
+            for x in o.get(k) or []: poe(fonte + "_parede", x["nivel"], x["oi"])
         barras = o.get("barras") or []
         for lado in (1, -1):
             top = sorted((b for b in barras if (b[0] - preco) * lado > 0), key=lambda b: -(b[1] + b[2]))[:n_grandes]
             for b in top:
                 if not any(x["grupo"] == fonte + "_parede" and abs(x["nivel"] - b[0]) <= 3 for x in out):
-                    poe(fonte + "_grande", b[0], b[1] + b[2], desde)
+                    poe(fonte + "_grande", b[0], b[1] + b[2])
     return out
 
 def sorteados(real, ref, todos, semente, n=10):
@@ -84,16 +77,16 @@ def avalia(nivel, barras):
 def atualiza(regs, w, barras, agora):
     """Registra os níveis da sessão atual e reavalia tudo o que as barras cobrem. Devolve a lista nova."""
     d, ini, fim = sessao(agora); dia = d.isoformat()
+    regs = [r for r in regs if r.get("v") == VERSAO]
     if w and not w.get("sem_dado") and d.weekday() < 5 and w.get("preco"):
         cand = candidatos(w, w["preco"])
         todos = [x["nivel"] for x in cand] + [x["nivel"] for x in regs if x["sessao"] == dia and x["grupo"] in GRUPOS]
         for c in cand:
             if any(x["sessao"] == dia and x["grupo"] == c["grupo"] and abs(x["nivel"] - c["nivel"]) <= 3 for x in regs): continue
-            desde = int(max(ini, quando(c["conhecido"], agora)))
-            ref = next((b[1] for b in barras if desde <= b[0] <= fim), w["preco"])
-            regs.append({"sessao": dia, "desde": desde, "grupo": c["grupo"], "nivel": c["nivel"], "contratos": c["contratos"], "res": None})
+            desde = int(max(ini, agora.timestamp())); ref = w["preco"]   # vale só para o preço DEPOIS do registro (nunca olha para trás)
+            regs.append({"v": VERSAO, "sessao": dia, "desde": desde, "grupo": c["grupo"], "nivel": c["nivel"], "contratos": c["contratos"], "res": None})
             for x in sorteados(c["nivel"], ref, todos, f"{dia}|{c['grupo']}|{round(c['nivel'])}"):
-                regs.append({"sessao": dia, "desde": desde, "grupo": "sorteado", "de": c["grupo"], "nivel": x, "res": None})
+                regs.append({"v": VERSAO, "sessao": dia, "desde": desde, "grupo": "sorteado", "de": c["grupo"], "nivel": x, "res": None})
     for r in regs:
         f = dt.datetime.combine(dt.date.fromisoformat(r["sessao"]), dt.time(17), NY).timestamp()
         if not barras or barras[0][0] > r["desde"] + 3600 * 12: continue   # sessão antiga, fora das barras: fica como está

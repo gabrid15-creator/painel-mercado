@@ -422,3 +422,9 @@ Programa `mt5/ReguaPainel.mq5` (só leitura, não compilado ainda), ramo `regua`
 - Causa: antes da abertura de domingo o pedido de 5 min com 1 dia volta sem `timestamp`; a reserva era o fator da série diária, que pode ser de outro contrato.
 - Correção: `barras_5m` (5 dias, 2 tentativas) e `regua_intra` (mediana das 7 últimas barras em comum; reserva = última medida até 4 dias ou régua datada). Teste `testes/regua_intra.py`: Yahoo vazio, sem resposta, outro contrato e barra torta.
 - Faixa do ouro: o k do dia 30/11 foi gravado em 27/11 20h com o GVZ de 25/11 (35,84), enquanto a tela usava 31,78; agora o registro é refeito uma vez depois da abertura da sessão, e a comparação HAR em sombra usa o mesmo valor (linha de 30/11 corrigida antes do fim da sessão).
+
+## 30/11/2026: mapa, razão do GLD e placar
+- Toque no mapa: as paredes tinham prioridade num raio de 14 pontos e roubavam as barras vizinhas. Agora vale o nível mais perto; 128 de 128 barras respondem (mouse e toque, 1200/390/340 px).
+- Conversão do GLD: a razão saía de um único instante (cotação do GLD contra barra de 5 min) e variava de 10,904 a 10,938. Foto de 27/11 10,93499; foto de 30/11 pela mediana 10,91428 (teórico perto de 10,92).
+- CME: nível = strike menos 26,1 (régua medida em 25/11, uma amostra; conferida no MT5 em 29/11 23h dentro da barra).
+- Placar: versão 2 só conta preço depois do registro (a 1ª, no ar por minutos, olhava desde a abertura da sessão).

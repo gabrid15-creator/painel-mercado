@@ -103,6 +103,7 @@
   - O à vista teórico (~−US$ 20) **não** bate com a Vantage.
   - **Troca de contrato feita em 25/11/2026:** o Yahoo passou o GC=F para fev. (~US$ 29 acima do dez.); a Vantage segue o dez. (3.515 com dez. 3.516,8 → dez. − US$ 1,9). Regra automática em `b_precos`: se GC=F ≠ mês mais perto, ajuste = (GC=F − mês mais perto) + 1,9 (hoje ≈ US$ 31). Só 1 par: **reconferir com 2 pares ditados pelo usuário**. Níveis da CME agora usam o preço do contrato que o GC=F é hoje no horário do ajuste (`b_0dte`). **Conferido em 26/11 (Code):** série contínua de 24 para 25/11 (sem salto), régua US$ 29,3, níveis GLD e CME coerentes com o preço. **Série diária ajustada por contrato (P2, 26/11, Code):** o Yahoo só trocou a série DIÁRIA do GC=F em 26/11 (var. do dia saía +1,63% falso); `b_precos` grava cada troca em `mi_rolagem.json` (branch `dados`: data, razão seguinte ÷ perto na véspera) e multiplica tudo antes da troca pela razão (26/11: 1,00815) → var. 1d/5d/20d/ano, ATR, 52s, correlações, valor justo, CTA e score sem salto (var. do dia 26/11: +0,81%). Trocas anteriores a 26/11 seguem com o salto (o Yahoo não guarda contratos vencidos).
 - **GLD → ouro:** razão ouro ÷ GLD congelada no `last_trade_time` do GLD (ouro do GC 5 min × fator, naquele horário).
+  - **30/11:** a razão é a **mediana das últimas 78 barras de 5 min** (GLD × contrato da régua menos o desconto; `razao_gld`), não mais um instante (oscilava ±US$ 5; 27/11 deixou os níveis do GLD ~US$ 7 acima: o strike 330 saía 3608,5 e o certo era perto de 3602). Reserva com menos de 24 barras: um instante.
   - GLD fechado ou parado → usa o `close` oficial (a Cboe manda preço de pré-mercado com horário antigo).
   - Gamma (regime e flip) é recalculado com o ouro ao vivo na escala do GLD (`Sv = ouro / r`).
   - Bug antigo: esse cálculo deslocava ~US$ 38 à noite.
@@ -227,6 +228,8 @@
 ---
 
 - **Níveis em sombra** (27/11, Estratégias): `mi_niveis_sombra.json`, 1 foto na 1ª coleta de cada hora com o ouro negociando (1σ GLD, 1σ CME, flip CME), só acrescenta; nada na tela, digest ou IA. Critério de medição: `claude/quant-niveis-sombra.md` (leitura semanal, conclusão com 40 sessões). A 1ª foto (27/11 14h47) tem `original` errado nas 2 linhas do GLD (o nível está certo; valor certo = nível ÷ razão).
+- **Mapa (30/11):** abre em "Perto do preço" (±3%) ou "Mapa inteiro"; o ponteiro pega o nível mais perto (parede não puxa); lista "maiores acima/abaixo" (5 por lado, CME + GLD a até US$ 6 juntos, calls + puts), toque na linha mostra no mapa.
+- **Placar "onde o preço segurou"** (30/11, `placar.py`, `testes/placar.py`; `mi_placar.json`, `mi_placar_resumo.json`): paredes e 4 maiores barras por lado (CME e GLD, até US$ 150), valem só depois do registro; 1º toque (±US$ 1, vindo de US$ 2); segurou = voltar 5 antes de passar 3 (2ª medida 10/5); comparação com 10 preços sorteados por nível. Card na tela como "em teste, não é sinal"; conclusão só com 40 sessões; modelo de aprendizado só depois de ~200 toques reais.
 
 ---
 
