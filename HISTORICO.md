@@ -441,3 +441,6 @@ Programa `mt5/ReguaPainel.mq5` (só leitura, não compilado ainda), ramo `regua`
 
 ## 30/11/2026 12:50: conferência das cotações e abertura do ouro
 Pedido do dono. TradingView (XAUUSD, GCG2027, GLD, moedas; 5 min e 1 h) contra a branch `dados`. Conversões ok (< US$ 1 em NY). Abertura do ouro 3666,47 × 3657,98 na Vantage: a fonte começava às 18h10 NY e o código aceitava (só olhava a hora). Correção: `ABERTURA_CONFERIDA` para 30/11, aviso no status quando a 1ª barra não é 18h00; `confere_faixa.py` só exige MT5 quando a fonte é MT5. Moedas (2 a 10 pips; segunda até 14) sem mudança.
+
+## 30/11/2026 13:04: cone do dia e flips no placar
+Pedido do dono (importante para saber quanto o preço anda). Em 30/11 o cone hora a hora furou na 1ª meia hora (alta de 3658 a 3699); a faixa do dia não foi furada. O dia fica fora da conta (o desenho foi montado nele).

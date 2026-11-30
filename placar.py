@@ -12,7 +12,8 @@ NY, BRT = ZoneInfo("America/New_York"), ZoneInfo("America/Sao_Paulo")
 VERSAO = 3
 ZONA = 3.0   # US$ para cada lado do nível
 REGRAS = (("r5", ZONA + 5.0, ZONA), ("r10", 10.0, 5.0))   # (nome, distância do nível para segurar, quanto além para passar)
-GRUPOS = ("cme_parede", "cme_grande", "gld_parede", "gld_grande")
+GRUPOS = ("cme_parede", "cme_grande", "gld_parede", "gld_grande", "cme_flip", "gld_flip")
+UM_POR_SESSAO = ("cme_flip", "gld_flip")   # o flip anda durante o dia: vale o primeiro registrado
 
 def sessao(agora):
     """(dia, início, fim) da sessão do ouro em andamento: 18h NY da véspera às 17h NY."""
@@ -38,6 +39,8 @@ def candidatos(w, preco, n_grandes=4, alcance=150.0):
             for b in top:
                 if not any(x["grupo"] == fonte + "_parede" and abs(x["nivel"] - b[0]) <= 3 for x in out):
                     poe(fonte + "_grande", b[0], b[1] + b[2])
+    for fonte, nivel in (w.get("flips") or {}).items():
+        if nivel: poe(fonte + "_flip", nivel, 0)
     return out
 
 def sorteados(real, ref, todos, semente, n=10):
@@ -84,7 +87,7 @@ def atualiza(regs, w, barras, agora):
         cand = candidatos(w, w["preco"])
         todos = [x["nivel"] for x in cand] + [x["nivel"] for x in regs if x["sessao"] == dia and x["grupo"] in GRUPOS]
         for c in cand:
-            if any(x["sessao"] == dia and x["grupo"] == c["grupo"] and abs(x["nivel"] - c["nivel"]) <= 3 for x in regs): continue
+            if any(x["sessao"] == dia and x["grupo"] == c["grupo"] and (c["grupo"] in UM_POR_SESSAO or abs(x["nivel"] - c["nivel"]) <= 3) for x in regs): continue
             desde = int(max(ini, agora.timestamp())); ref = w["preco"]   # vale só para o preço DEPOIS do registro (nunca olha para trás)
             regs.append({"v": VERSAO, "sessao": dia, "desde": desde, "grupo": c["grupo"], "nivel": c["nivel"], "contratos": c["contratos"], "res": None})
             for x in sorteados(c["nivel"], ref, todos, f"{dia}|{c['grupo']}|{round(c['nivel'])}"):

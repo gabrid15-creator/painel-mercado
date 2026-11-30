@@ -413,6 +413,7 @@
   .mp-romp-agora { margin: 2px 0 6px; font-size: 14px; line-height: 1.55; }
   .romp-t th { text-transform: none; letter-spacing: 0; font-size: 12px; } .romp-t td, .romp-t th { padding-left: 4px; padding-right: 4px; } .romp-t td:nth-child(2), .romp-t td:nth-child(3) { white-space: nowrap; } .op-table.romp-t thead th { text-transform: none; letter-spacing: 0; }
   .guia > p { margin: 0 0 2px; } .guia ul { margin-top: 4px !important; } .guia li { padding: 5px 0; } .guia li b { color: var(--color-fg); }
+.cone th.num { text-align: right; }
 </style>
 </head>
 <body>
@@ -502,6 +503,22 @@
 <li><b>Níveis:</b> calculados na abertura das 20h de Brasília e fixos até a próxima. ✓ = já tocado hoje.</li>
 <li><b>Agora:</b> onde o preço está em relação aos níveis e o que costuma acontecer a partir daí (rompimento medido em anos de dados).</li>
 <li><b>Direção:</b> nenhum sinal de compra ou venda passou nos testes até hoje; os níveis dizem até onde vai, não para que lado.</li></ul></div>
+    </section>
+
+    <section class="op-card cone" hidden><div class="ag-top"><h2>Cone do dia · até onde o ouro tende a andar</h2><span class="tl-chip cone-chip"></span></div>
+      <div class="op-note ajuda guia"><p><b>Como ler.</b> O cone abre com as horas e mostra o <b>tamanho</b> do movimento que as opções fazem esperar. É <b>referência</b>: não indica direção nem entrada.</p><ul>
+<li><b>Cone âmbar:</b> sai da abertura das 20h. A linha forte é a de 80%, a fina é a de 50%.</li>
+<li><b>Cone azul:</b> sai do preço mais recente e vai até o fim do dia.</li>
+<li><b>O que já foi testado:</b> o tamanho no fim do dia, em 250 sessões. O formato hora a hora é uma estimativa, anotada aqui para ver se acerta.</li>
+<li><b>Como usar:</b> para medir stop, alvo e grade. Preço fora do cone de 80% quer dizer dia fora do comum, não volta.</li>
+<li><b>Anotação:</b> todo dia guarda quanto o preço andou e se ficou dentro. A conta vale a partir de 01/12 e a conclusão sai com 40 sessões. O esperado é perto de 50% e de 80%.</li>
+<li><b>Gamma flip:</b> anotado em teste no placar. Não está comprovado.</li></ul></div>
+      <div class="cone-hoje op-note"></div>
+      <div class="cone-g"></div>
+      <div class="sec-t">Acerto acumulado</div>
+      <div class="tbl-x"><table class="op-table cone-ac"><thead><tr><th>Medida</th><th class="num">Dentro do 50%</th><th class="num">Dentro do 80%</th></tr></thead><tbody></tbody></table></div>
+      <div class="sec-t">Quanto andou, dia a dia (US$)</div>
+      <div class="tbl-x"><table class="op-table cone-dias"><thead><tr><th>Dia</th><th class="num">Andou</th><th class="num">Acima / abaixo</th><th class="num">Normal</th><th>Saiu</th></tr></thead><tbody></tbody></table></div>
     </section>
 
     <section class="op-card lat">

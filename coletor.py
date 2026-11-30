@@ -5,7 +5,7 @@ import bisect, sys, os, json, csv, io, math, time, statistics as st, urllib.requ
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import placar
+import placar, cone
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "saida"
 os.makedirs(OUT, exist_ok=True)
@@ -1876,8 +1876,18 @@ def b_placar():
         if None in (a, h, l, c): continue
         b_ = base_vantage(dt.datetime.fromtimestamp(t, BRT).date()); barras.append((t, a - b_, h - b_, l - b_, c - b_))
     if not barras: raise ValueError("sem barras de 5 min do ouro")
+    # gamma flips do dia (30/11, pedido do dono): CME = ajuste anterior; GLD só depois de fixado (10h de NY). Em teste, não é sinal.
+    d_ = placar.sessao(NOW)[0].isoformat(); z = next(iter(ler("mi_0dte.json")), {}); flips = {}
+    if z.get("vencimento") == d_:
+        flips["cme"] = (z.get("cme") or {}).get("gamma_flip")
+        if z.get("gld_ok") and str(z.get("fixacao", "")).startswith("fixo"): flips["gld"] = z.get("gamma_flip")
+    if w: w = dict(w, flips=flips)
     regs = placar.atualiza(ler("mi_placar.json"), w, barras, NOW)[-40000:]
     save("mi_placar.json", regs); save("mi_placar_resumo.json", placar.resumo(regs, NOW))
+    # CONE DO DIA (30/11, pedido do dono): quanto andou e se ficou dentro, dia a dia
+    pad = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "data", "padrao.json"), encoding="utf-8"))
+    cr = cone.atualiza(ler("mi_cone.json"), ler("mi_faixa_ouro.json"), barras, pad["hora_ouro_sigma_dia"], NOW)
+    save("mi_cone.json", cr); save("mi_cone_resumo.json", cone.resumo(cr))
 b_placar()
 
 def regua_dias(csv_txt, gc):

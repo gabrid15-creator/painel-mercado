@@ -1,6 +1,6 @@
 (() => {
   // ---------------------------------------------------------------- dados
-  const IDS = ['mi_geral', 'mi_ativos', 'mi_sazon', 'mi_corr', 'mi_cot', 'mi_macro', 'mi_hist', 'mi_agenda', 'mi_noticias', 'mi_status', 'mi_ia', 'mi_eua', 'mi_dolar', 'mi_cta', 'mi_regime', 'mi_faixa', 'mi_paredes', 'mi_placar_resumo', 'mi_faixa_ouro', 'goldbach_dias', 'toque_tabela', 'mi_validacao', 'faixa_backtest', 'rompimento', 'ouro_boletim', 'iene_boletim', 'lateralidade', 'padrao'];
+  const IDS = ['mi_geral', 'mi_ativos', 'mi_sazon', 'mi_corr', 'mi_cot', 'mi_macro', 'mi_hist', 'mi_agenda', 'mi_noticias', 'mi_status', 'mi_ia', 'mi_eua', 'mi_dolar', 'mi_cta', 'mi_regime', 'mi_faixa', 'mi_paredes', 'mi_placar_resumo', 'mi_cone_resumo', 'mi_faixa_ouro', 'goldbach_dias', 'toque_tabela', 'mi_validacao', 'faixa_backtest', 'rompimento', 'ouro_boletim', 'iene_boletim', 'lateralidade', 'padrao'];
   const store = {};
   const D = (id) => store[id] || { status: 'loading', data: [] };
   const COLORS = ['#3b7dd8', '#e07b39', '#2a9d8f', '#d64f8f', '#8e6bd1', '#b58a1b', '#5b8c3a', '#7a7a7a'];
@@ -982,12 +982,51 @@
       drawMapaOp($('.pw-mapa'), w, cs);
     }
     drawPlacar(atv);
+    drawCone(atv);
+  }
+
+  // cone do dia (só ouro): abertura, preço por cima e anotação de quanto andou
+  function drawCone(atv) {
+    const card = $('.op-card.cone'); if (!card) return; const r = (D('mi_cone_resumo').data || [])[0]; card.hidden = atv !== 'XAUUSD' || !r; if (card.hidden) return;
+    const H = r.hoje, O = H.abertura, S = H.sigma_pct / 100, [k50, k80] = H.k, w = H.w, cam = H.caminho, ult = cam[cam.length - 1];
+    const peso = (h) => { const i = Math.min(Math.max(Math.floor(h), 0), w.length - 2); return w[i] + (w[i + 1] - w[i]) * Math.min(Math.max(h - i, 0), 1); };
+    const lim = (c, k, f, sinal) => c * Math.exp(sinal * k * S * Math.sqrt(Math.max(f, 0)));
+    const hora = (h) => new Date((H.ini + h * 3600) * 1000).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+    const dm = (d) => d.slice(8, 10) + '/' + d.slice(5, 7), fim = w.length - 1, hAg = Math.min(ult[0], fim), P = ult[3], resto = 1 - peso(hAg);
+    $('.cone-chip').textContent = 'sessão de ' + dm(H.dia) + (H.encerrada ? ' (encerrada)' : '') + ' · referência';
+    const z = (D('mi_placar_resumo').data || [])[0];
+    $('.cone-hoje').textContent = 'Andou US$ ' + nf(H.andou, 0) + ' (' + nf(H.acima, 0) + ' acima e ' + nf(H.abaixo, 0) + ' abaixo da abertura ' + nf(O, 1) + '). Dia normal: perto de US$ ' + nf(H.normal, 0) + '.' +
+      (H.encerrada ? '' : ' Do preço de ' + hora(hAg) + ' (' + nf(P, 1) + ') até o fim: 80% entre ' + nf(lim(P, k80, resto, -1), 0) + ' e ' + nf(lim(P, k80, resto, 1), 0) + ', 50% entre ' + nf(lim(P, k50, resto, -1), 0) + ' e ' + nf(lim(P, k50, resto, 1), 0) + '.') +
+      (H.completa ? '' : ' Faltam barras nesta sessão.') +
+      (r.dias.some((d) => d.encerrada && !(d.conta && d.completa)) ? ' Dia com * fica fora da conta.' : '');
+    const el = $('.cone-g'); el.replaceChildren();
+    const W = Math.max(260, el.clientWidth || 320), Ht = 360, m = { l: 44, r: 40, t: 10, b: 22 };
+    const xs = d3.range(0, fim + 0.001, 0.25), fx = [hAg, ...xs.filter((h) => h > hAg)];
+    const lo = Math.min(lim(O, k80, 1, -1), d3.min(cam, (c) => c[2])), hi = Math.max(lim(O, k80, 1, 1), d3.max(cam, (c) => c[1]));
+    const x = d3.scaleLinear([0, fim], [m.l, W - m.r]), y = d3.scaleLinear([lo - (hi - lo) * 0.03, hi + (hi - lo) * 0.03], [Ht - m.b, m.t]);
+    const sv = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Ht}`).attr('width', '100%').style('display', 'block').style('font-size', '11px');
+    y.ticks(7).forEach((v) => { sv.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)).attr('stroke', 'currentColor').attr('opacity', 0.1);
+      sv.append('text').attr('x', m.l - 4).attr('y', y(v) + 4).attr('text-anchor', 'end').attr('fill', 'currentColor').attr('opacity', 0.7).text(nf(v, 0)); });
+    d3.range(0, fim, W < 480 ? 6 : 3).forEach((h) => sv.append('text').attr('x', x(h)).attr('y', Ht - 6).attr('text-anchor', h ? 'middle' : 'start').attr('fill', 'currentColor').attr('opacity', 0.7).text(hora(h).slice(0, 2) + 'h'));
+    const linha = (pts, cor, larg, traco) => sv.append('path').attr('d', d3.line((d) => x(d[0]), (d) => y(d[1]))(pts)).attr('fill', 'none').attr('stroke', cor).attr('stroke-width', larg).attr('stroke-dasharray', traco || null);
+    if (!H.encerrada) [[k80, 0.14], [k50, 0.2]].forEach(([k, op]) => sv.append('path').attr('d', d3.area((h) => x(h), (h) => y(lim(P, k, peso(h) - peso(hAg), -1)), (h) => y(lim(P, k, peso(h) - peso(hAg), 1)))(fx)).attr('fill', '#2a78d6').attr('opacity', op));
+    [[k80, 1.8, '7 4'], [k50, 1, '2 3']].forEach(([k, l, t]) => [1, -1].forEach((sn) => linha(xs.map((h) => [h, lim(O, k, peso(h), sn)]), 'var(--color-warn)', l, t)));
+    cam.forEach((c) => sv.append('line').attr('x1', x(c[0] - 0.25)).attr('x2', x(c[0] - 0.25)).attr('y1', y(c[1])).attr('y2', y(c[2])).attr('stroke', 'currentColor').attr('opacity', 0.4).attr('stroke-width', 2)
+      .append('title').text(hora(c[0] - 0.5) + ' a ' + hora(c[0]) + ' · máxima ' + nf(c[1], 1) + ' · mínima ' + nf(c[2], 1)));
+    linha([[0, O], ...cam.map((c) => [Math.min(c[0], fim), c[3]])], 'currentColor', 2);
+    [[lim(O, k80, 1, 1), 'var(--color-warn)'], [lim(O, k80, 1, -1), 'var(--color-warn)']].forEach(([v, cor]) => sv.append('text').attr('x', W - m.r + 3).attr('y', y(v) + 4).attr('fill', cor).style('font-weight', 700).text(nf(v, 0)));
+    const A = r.acerto, tx = (v) => (v.n ? v.pct + '% (' + v.dentro + ' de ' + v.n + ')' : 'ainda sem dia');
+    const t = $('.cone-ac tbody'); t.replaceChildren();
+    [['Dia inteiro (faixa testada)', A.dia], ['Cone hora a hora', A.cone], ...Object.entries(A.marcos).map(([n, v]) => ['Cone desde as ' + n, v])].forEach(([n, v]) => { const tr = document.createElement('tr'); td(tr, n); td(tr, tx(v['50']), 'num'); td(tr, tx(v['80']), 'num'); t.appendChild(tr); });
+    const b = $('.cone-dias tbody'); b.replaceChildren();
+    r.dias.forEach((d) => { const tr = document.createElement('tr'); td(tr, dm(d.dia) + (!d.encerrada ? ' (hoje)' : d.conta && d.completa ? '' : ' *')); [nf(d.andou, 0), nf(d.acima, 0) + ' / ' + nf(d.abaixo, 0), nf(d.normal, 0)].forEach((v) => td(tr, v, 'num'));
+      td(tr, d.fora_dia['80'] ? 'do 80%' : d.fora_dia['50'] ? 'do 50%' : 'não'); b.appendChild(tr); });
   }
 
   // mapa das opções (CME): barras de calls (direita) e puts (esquerda) por nível, paredes e preço
   function drawPlacar(atv) {
     const card = $('.op-card.plc'); if (!card) return; const r = (D('mi_placar_resumo').data || [])[0]; card.hidden = atv !== 'XAUUSD' || !r; if (card.hidden) return;
-    const NG = { cme_parede: 'Parede CME', cme_grande: 'Grande CME', gld_parede: 'Parede GLD', gld_grande: 'Grande GLD', sorteado: 'Preço sorteado (comparação)' };
+    const NG = { cme_parede: 'Parede CME', cme_grande: 'Grande CME', gld_parede: 'Parede GLD', gld_grande: 'Grande GLD', cme_flip: 'Gamma flip CME', gld_flip: 'Gamma flip GLD', sorteado: 'Preço sorteado (comparação)' };
     $('.plc-chip').textContent = r.sessoes + ' de ' + r.minimo + ' sessões · em teste, não é sinal';
     const h = $('.plc-hoje tbody'); h.replaceChildren();
     const nomeR = { segurou: 'segurou', passou: 'passou', aberto: 'em aberto' };
