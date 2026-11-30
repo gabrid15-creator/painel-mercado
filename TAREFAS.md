@@ -20,6 +20,7 @@ O chat faz o resto: PDFs da CME e `confere_cme.py`, robô do PC, textos e visual
 ## Tarefas
 | Estado | Dono | Tarefa | Arquivos / observação |
 |---|---|---|---|
+| fazendo | CHAT | Dono 30/11 13:04: cone do dia no painel, anotação diária de quanto andou e se ficou dentro, flips no placar | `cone.py`, `placar.py`, `coletor.py`, `docs/` |
 | feito | CHAT | Dono 30/11 12:50: conferir cotações e conversões; corrigir a abertura do ouro de 30/11 | 30/11. Desfazer: `git revert` do commit "Ouro: abertura conferida". Arquivos liberados |
 | feito | CHAT | Dono 30/11 12:43: botões do mapa legíveis e linha pontilhada da faixa de 80% no mapa | 30/11. Desfazer: `git revert` do commit "Mapa: faixa de 80%". Arquivos liberados |
 | feito | CHAT | Dono 30/11 12:36: placar com zona de US$ 3 para mais e para menos | 30/11. Desfazer: `git revert` do commit "Placar: zona de US$ 3". Arquivos liberados |
