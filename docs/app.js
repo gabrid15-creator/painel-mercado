@@ -1049,6 +1049,21 @@
       .append('title').text(hora(c[0] - 0.5) + ' a ' + hora(c[0]) + ' · máxima ' + nf(c[1], 1) + ' · mínima ' + nf(c[2], 1)));
     linha([[0, O], ...cam.map((c) => [Math.min(c[0], fim), c[3]])], 'currentColor', 2);
     [[lim(O, k80, 1, 1), 'var(--color-warn)'], [lim(O, k80, 1, -1), 'var(--color-warn)']].forEach(([v, cor]) => sv.append('text').attr('x', W - m.r + 3).attr('y', y(v) + 4).attr('fill', cor).style('font-weight', 700).text(nf(v, 0)));
+    // preços na hora apontada (mouse ou toque), numa linha fixa acima do desenho
+    const info = d3.select(el).insert('div', 'svg').attr('class', 'cone-info'), PADRAO = 'Passe o mouse ou toque no desenho para ver os preços de cada hora.';
+    const guia = sv.append('line').attr('class', 'cone-guia').attr('y1', m.t).attr('y2', Ht - m.b).attr('stroke', 'currentColor').attr('opacity', 0.6).style('display', 'none');
+    const faixas = (c, f) => '80% ' + nf(lim(c, k80, f, -1), 0) + ' a ' + nf(lim(c, k80, f, 1), 0) + ' · 50% ' + nf(lim(c, k50, f, -1), 0) + ' a ' + nf(lim(c, k50, f, 1), 0);
+    const aponta = (ev) => {
+      const h = Math.min(Math.max(Math.round(x.invert(d3.pointer(ev, sv.node())[0]) * 2) / 2, 0), fim), c = cam.find((q) => Math.abs(q[0] - h) < 0.01);
+      guia.attr('x1', x(h)).attr('x2', x(h)).style('display', null); info.html('');
+      info.append('b').text(hora(h)); if (h) info.append('span').text(' · cone do dia: ' + faixas(O, peso(h)));
+      if (c) info.append('div').text('Ouro: ' + nf(c[3], 1) + ' (máxima ' + nf(c[1], 1) + ', mínima ' + nf(c[2], 1) + ' na meia hora)');
+      else if (!H.encerrada && h > hAg) info.append('div').text('Do preço de ' + hora(hAg) + ': ' + faixas(P, peso(h) - peso(hAg)));
+      else info.append('div').text(h ? 'Sem preço nessa hora.' : 'Abertura: ' + nf(O, 1));
+    };
+    info.text(PADRAO);
+    sv.style('touch-action', 'pan-y').style('cursor', 'crosshair').on('pointermove pointerdown', aponta)
+      .on('pointerleave', (ev) => { if (ev.pointerType !== 'mouse') return; guia.style('display', 'none'); info.text(PADRAO); });
     const A = r.acerto, tx = (v) => (v.n ? v.pct + '% (' + v.dentro + ' de ' + v.n + ')' : 'ainda sem dia');
     const t = $('.cone-ac tbody'); t.replaceChildren();
     [['Dia inteiro (faixa testada)', A.dia], ['Cone hora a hora', A.cone], ...Object.entries(A.marcos).map(([n, v]) => ['Cone desde as ' + n, v])].forEach(([n, v]) => { const tr = document.createElement('tr'); td(tr, n); td(tr, tx(v['50']), 'num'); td(tr, tx(v['80']), 'num'); t.appendChild(tr); });

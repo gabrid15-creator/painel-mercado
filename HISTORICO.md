@@ -459,3 +459,6 @@ A cópia somava CME com GLD (mudava preço e contratos). Agora vão todas as bar
 
 ## 30/11/2026 15h: gravação dos toques nas paredes
 Checklist de Estratégias virou gravação automática (mi_toques.json): itens antes do toque, gatilho com hora, resultado desde a linha e sorteados para comparar. O placar não mudou. Começa nos níveis registrados em 30/11.
+
+## 30/11/2026 15h10: preços no cone
+Mouse ou toque no cone mostra hora, faixas de 80% e 50% e o preço daquela meia hora (ou o cone desde o preço atual).
