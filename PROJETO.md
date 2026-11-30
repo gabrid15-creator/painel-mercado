@@ -229,6 +229,7 @@
 
 - **Níveis em sombra** (27/11, Estratégias): `mi_niveis_sombra.json`, 1 foto na 1ª coleta de cada hora com o ouro negociando (1σ GLD, 1σ CME, flip CME), só acrescenta; nada na tela, digest ou IA. Critério de medição: `claude/quant-niveis-sombra.md` (leitura semanal, conclusão com 40 sessões). A 1ª foto (27/11 14h47) tem `original` errado nas 2 linhas do GLD (o nível está certo; valor certo = nível ÷ razão).
 - **Mapa (30/11):** abre em "Perto do preço" (±3%) ou "Mapa inteiro"; o ponteiro pega o nível mais perto (parede não puxa); lista "maiores acima/abaixo" (5 por lado, CME + GLD a até US$ 6 juntos, calls + puts), toque na linha mostra no mapa.
+  - 30/11 12:43: linha pontilhada âmbar da **faixa de 80% do dia** no mapa do ouro (`mi_faixa_ouro`); botão selecionado com fundo âmbar claro (o preto não se lia).
 - **Placar "onde o preço segurou"** (30/11, `placar.py`, `testes/placar.py`; `mi_placar.json`, `mi_placar_resumo.json`): paredes e 4 maiores barras por lado (CME e GLD, até US$ 150), valem só depois do registro; **zona de ±US$ 3** (pedido do dono 30/11 12:36; não aumentar sem ele); 1º toque vindo de mais de 4; segurou = sair 5 da zona (8 do nível) sem passar 3 (2ª medida 10/5); comparação com 10 preços sorteados por nível. Card na tela como "em teste, não é sinal"; conclusão só com 40 sessões; modelo de aprendizado só depois de ~200 toques reais.
 
 ---

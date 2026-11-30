@@ -50,7 +50,7 @@
   .op-btn[aria-pressed="true"] { border-color: var(--color-fg); font-weight: 600; }
   .mapa-zoom { display: flex; gap: 6px; margin: 8px 0; }
   .mapa-zoom button { font: inherit; font-size: 13px; padding: 6px 12px; border: 1px solid var(--cds-border); border-radius: 999px; background: transparent; color: inherit; cursor: pointer; }
-  .mapa-zoom button[aria-pressed="true"] { background: var(--cds-text-primary, #222); color: var(--color-panel, #fff); font-weight: 700; }
+  .mapa-zoom button[aria-pressed="true"] { background: color-mix(in srgb, var(--color-warn) 22%, var(--color-panel)); border: 2px solid var(--color-warn); color: var(--color-fg); font-weight: 700; padding: 5px 11px; }
   .maiores { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 10px; }
   .maiores h3 { margin: 0 0 6px; font-size: 13px; }
   .mai { display: grid; grid-template-columns: auto 1fr; gap: 0 10px; width: 100%; text-align: left; padding: 8px 10px; margin-bottom: 6px; background: transparent; color: inherit; border: 1px solid var(--cds-border); border-left: 4px solid; border-radius: 8px; cursor: pointer; font: inherit; }
@@ -567,6 +567,7 @@
 <li><b>Como usar:</b> como marcação no gráfico. Para tamanho de grade e stop, use a faixa do card "O que olhar hoje", que tem teste. Não indica direção.</li>
 <li><b>Mapa:</b> cada barra é um preço; à direita as calls em aberto, à esquerda as puts. Linha cheia é a parede, tracejada é a 2ª, preta é o preço com o horário. Passe o mouse (no computador) ou toque (no celular) numa linha ou barra para ver o preço, o strike e os contratos.</li>
 <li><b>Maiores acima e abaixo:</b> os preços com mais contratos de cada lado, CME e GLD juntos quando caem perto um do outro. O número soma calls e puts; o GLD entra em contratos equivalentes. Toque numa linha para vê-la no mapa.</li>
+<li><b>Faixa 80% (pontilhada, só no ouro):</b> os dois extremos que o preço não ultrapassa em cerca de 8 de cada 10 dias. Vem da volatilidade, não das opções do mapa. Passou dela, o dia é fora do comum; não indica volta.</li>
 <li><b>Régua:</b> ouro na régua do XAUUSD da Vantage; iene convertido para o dólar/iene à vista.</li></ul></div>
       <div class="tbl-x"><table class="op-table pw-t"><tbody></tbody></table></div>
       <div class="pw-mapa"></div>

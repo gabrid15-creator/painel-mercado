@@ -435,3 +435,6 @@ Programa `mt5/ReguaPainel.mq5` (só leitura, não compilado ainda), ramo `regua`
 
 ## 30/11/2026 12:36: placar com zona de US$ 3
 - Antes: toque a até US$ 1. Agora ±US$ 3 (VERSAO 3 recomeça a contagem). Fundo de 30/11 (3.608,59) ficou a 6,7 do GLD 330 e a 9,7 do CME 3625: não conta.
+
+## 30/11/2026 12:43: faixa de 80% no mapa e botões
+- 128/126 barras ainda respondem; varredura PC e celular sem sobreposição.

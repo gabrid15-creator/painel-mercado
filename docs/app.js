@@ -1,6 +1,6 @@
 (() => {
   // ---------------------------------------------------------------- dados
-  const IDS = ['mi_geral', 'mi_ativos', 'mi_sazon', 'mi_corr', 'mi_cot', 'mi_macro', 'mi_hist', 'mi_agenda', 'mi_noticias', 'mi_status', 'mi_ia', 'mi_eua', 'mi_dolar', 'mi_cta', 'mi_regime', 'mi_faixa', 'mi_paredes', 'mi_placar_resumo', 'goldbach_dias', 'toque_tabela', 'mi_validacao', 'faixa_backtest', 'rompimento', 'ouro_boletim', 'iene_boletim', 'lateralidade', 'padrao'];
+  const IDS = ['mi_geral', 'mi_ativos', 'mi_sazon', 'mi_corr', 'mi_cot', 'mi_macro', 'mi_hist', 'mi_agenda', 'mi_noticias', 'mi_status', 'mi_ia', 'mi_eua', 'mi_dolar', 'mi_cta', 'mi_regime', 'mi_faixa', 'mi_paredes', 'mi_placar_resumo', 'mi_faixa_ouro', 'goldbach_dias', 'toque_tabela', 'mi_validacao', 'faixa_backtest', 'rompimento', 'ouro_boletim', 'iene_boletim', 'lateralidade', 'padrao'];
   const store = {};
   const D = (id) => store[id] || { status: 'loading', data: [] };
   const COLORS = ['#3b7dd8', '#e07b39', '#2a9d8f', '#d64f8f', '#8e6bd1', '#b58a1b', '#5b8c3a', '#7a7a7a'];
@@ -1013,7 +1013,10 @@
     const soGld = g ? ['call', 'put', 'call2', 'put2'].filter((k) => g[k] && !Object.values(coin).includes(g[k].nivel) && dentro(g[k].nivel)) : [];
     const fora = [['call', 'var(--color-bad)'], ['put', 'var(--color-ok)']].flatMap(([l, cor]) => (w['fora_' + l] || []).map((v) => ({ ...v, l, cor }))).filter((v) => dentro(v.nivel));
     for (let i = marc.length - 1; i >= 0; i--) if (!dentro(w[marc[i][0]].nivel)) marc.splice(i, 1);
-    const ys = [...fora.map((v) => v.nivel), ...rows.map((r) => r[0]), ...gb.map((r) => r[0]), ...soGld.map((k) => g[k].nivel), w.preco, ...marc.map(([k]) => w[k].nivel)], lo = d3.min(ys), hi = d3.max(ys), folga = (hi - lo) * 0.03;
+    // faixa de 80% do dia (só ouro): extremos pontilhados; é a faixa testada, não nível de opção
+    const fx = cs === 0 ? (D('mi_faixa_ouro').data || []).slice(-1)[0] : null, f80 = fx && !fx.encerrada && (fx.faixas || []).find((f) => f.p === 80);
+    const ext = f80 ? [f80.cima, f80.baixo] : [];
+    const ys = [...ext, ...fora.map((v) => v.nivel), ...rows.map((r) => r[0]), ...gb.map((r) => r[0]), ...soGld.map((k) => g[k].nivel), w.preco, ...marc.map(([k]) => w[k].nivel)], lo = d3.min(ys), hi = d3.max(ys), folga = (hi - lo) * 0.03;
     const y = d3.scaleLinear([lo - folga, hi + folga], [H - m.b, m.t]), M = d3.max([...rows, ...gb], (r) => Math.max(r[1], r[2])) || 1, x = d3.scaleLinear([-M, M], [m.l, W - m.r]);
     const sv = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').style('display', 'block').style('font-size', '11px');
     const passo = d3.min(d3.pairs(rows.map((r) => y(r[0]))), ([a, b]) => Math.abs(a - b)) || 6, h = Math.max(1.5, Math.min(8, passo * 0.85));
@@ -1038,6 +1041,8 @@
     soGld.forEach((k) => { const v = g[k].nivel;
       gl.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)).attr('stroke', '#7b5cc4').attr('stroke-width', 1).attr('stroke-dasharray', '2 3');
       rot.push({ y: y(v) - 7, x: W - m.r - 2, a: 'end', c: '#7b5cc4', t: (k.endsWith('2') ? '2ª ' : '') + 'GLD ' + k.replace('2', '').toUpperCase() + ' ' + nf(v, cs) + (g['rompida_' + k] ? ' (rompida)' : '') }); });
+    ext.forEach((v) => { gl.append('line').attr('class', 'f80').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v)).attr('stroke', 'var(--color-warn)').attr('stroke-width', 2).attr('stroke-dasharray', '2 4');
+      rot.push({ y: y(v) - 7, x: m.l + 3, a: 'start', c: 'var(--color-warn)', t: 'FAIXA 80% ' + nf(v, cs) }); });
     gl.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(w.preco)).attr('y2', y(w.preco)).attr('stroke', 'currentColor').attr('stroke-width', 2);
     rot.push({ y: y(w.preco) - 7, x: W - m.r - 2, a: 'end', c: 'currentColor', t: 'PREÇO ' + nf(w.preco, cs) + ' (' + String(w.preco_hora || '').slice(-5) + ')' });
     rot.sort((a, b) => a.y - b.y).forEach((r, i) => { r.y = Math.max(r.y, i ? rot[i - 1].y + 14 : 12);
@@ -1054,7 +1059,7 @@
     // rótulo das barras não pode cobrir o das paredes
     const caixas = [...sv.node().querySelectorAll('text:not(.n-barra)')].map((t) => t.getBBox());
     sv.node().querySelectorAll('text.n-barra').forEach((t) => { const a = t.getBBox(); if (caixas.some((b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height)) t.remove(); else caixas.push(a); });
-    const apontar = toqueMapa(el, sv, { w, cs, y, m, W, marc, fora, soGld, g, coin, rows, gb });
+    const apontar = toqueMapa(el, sv, { w, cs, y, m, W, marc, fora, soGld, g, coin, rows, gb, ext });
     maiores(el, { w, cs, todas, gbT, dentro, apontar, redesenha: (v) => { try { localStorage.setItem('zoomMapa', 'tudo'); } catch (e) {} zoomMem = 'tudo'; drawMapaOp(el, w, cs, v); } });
     if (alvo != null) { apontar(alvo); el.querySelector('svg').scrollIntoView({ block: 'nearest' }); }
   }
@@ -1093,7 +1098,7 @@
 
   // mouse (PC) ou toque (celular) no mapa: mostra o preço e os dados da linha ou barra mais perto
   function toqueMapa(el, sv, o) {
-    const { w, cs, y, m, W, marc, fora, soGld, g, coin, rows, gb } = o;
+    const { w, cs, y, m, W, marc, fora, soGld, g, coin, rows, gb, ext } = o;
     const dist = (v) => { const d = v - w.preco; return 'preço agora ' + nf(w.preco, cs) + ': ' + nf(Math.abs(d), cs) + (d >= 0 ? ' abaixo deste nível' : ' acima deste nível'); };
     const strike = (x) => 'strike ' + (cs === 0 ? nf(x.strike, 0) : nf(x.strike * 1e6, 0) + ' (iene)') + ' · ' + nf(x.oi, 0) + ' contratos';
     const itens = [];
@@ -1101,6 +1106,7 @@
       itens.push({ v: x.nivel, linhas: [nome + ': ' + nf(x.nivel, cs), strike(x), dist(x.nivel), ...(r ? ['ROMPIDA em ' + r.hora + ' (preço ' + nf(r.preco, cs) + ')'] : []), ...(coin[k] ? ['coincide com o GLD (' + nf(coin[k], cs) + ')'] : [])] }); });
     fora.forEach((x) => itens.push({ v: x.nivel, linhas: [x.l.toUpperCase() + ' grande fora da faixa: ' + nf(x.nivel, cs), strike(x), dist(x.nivel)] }));
     soGld.forEach((k) => { const x = g[k]; itens.push({ v: x.nivel, linhas: [(k.endsWith('2') ? '2ª ' : '') + 'GLD ' + k.replace('2', '').toUpperCase() + ': ' + nf(x.nivel, cs), 'strike ' + nf(x.strike_gld, 0) + ' do GLD · ' + nf(x.oi, 0) + ' contratos equivalentes', dist(x.nivel)] }); });
+    (ext || []).forEach((v) => itens.push({ v, linhas: ['FAIXA 80% do dia: ' + nf(v, cs), 'em 8 de 10 dias o preço não sai da faixa', dist(v)] }));
     itens.push({ v: w.preco, linhas: ['PREÇO agora: ' + nf(w.preco, cs), 'horário ' + String(w.preco_hora || '').slice(-5)] });
     const barras = [...rows.map((r) => ({ v: r[0], linhas: ['Nível ' + nf(r[0], cs), 'CME: ' + nf(r[1], 0) + ' calls · ' + nf(r[2], 0) + ' puts', dist(r[0])] })),
       ...gb.map((r) => ({ v: r[0], linhas: ['Nível GLD ' + nf(r[0], cs), nf(r[1], 0) + ' calls · ' + nf(r[2], 0) + ' puts (equivalentes)', dist(r[0])] }))];
