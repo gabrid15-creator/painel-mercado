@@ -432,3 +432,6 @@ Programa `mt5/ReguaPainel.mq5` (só leitura, não compilado ainda), ramo `regua`
 ## 30/11/2026 12:20: conversão do GLD conferida no TradingView (conta do dono)
 - Candle de 5 min das 09:20 NY: GLD (pré-mercado) mínima 330,60; XAUUSD Vantage mínima 3.608,59; razão 10,915. Painel (mediana) 10,9143: erro de US$ 0,2. Mínima do painel 3.608,7: erro de US$ 0,1.
 - O GLD não chegou a 330,00 (strike no ouro ≈ 3.602); virou US$ 6,5 acima.
+
+## 30/11/2026 12:36: placar com zona de US$ 3
+- Antes: toque a até US$ 1. Agora ±US$ 3 (VERSAO 3 recomeça a contagem). Fundo de 30/11 (3.608,59) ficou a 6,7 do GLD 330 e a 9,7 do CME 3625: não conta.

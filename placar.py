@@ -2,14 +2,16 @@
 chegar, confere com as barras de 5 min e compara com níveis SORTEADOS (mesmo lado, distância parecida). Só gravação e conferência:
 não é sinal. Funções puras; quem baixa os dados é o coletor.
 
-Regra: o preço precisa vir de pelo menos US$ 2 de distância e chegar a até US$ 1 do nível. "Segurou" = voltou US$ 5 do nível antes de
-passar US$ 3 dele (2ª medida: voltou 10 antes de passar 5, critério de Estratégias). Empate na mesma barra conta como passou."""
+Regra (dono, 30/11): cada nível é uma ZONA de US$ 3 para mais e para menos. O preço precisa vir de fora (mais de US$ 4) e entrar nela.
+"Segurou" = voltou US$ 5 para fora da zona (8 do nível) sem passar mais de 3 do nível (2ª medida: voltou 10 do nível sem passar 5).
+Empate na mesma barra conta como passou."""
 import datetime as dt, math, random
 from zoneinfo import ZoneInfo
 
 NY, BRT = ZoneInfo("America/New_York"), ZoneInfo("America/Sao_Paulo")
-VERSAO = 2
-REGRAS = (("r5", 5.0, 3.0), ("r10", 10.0, 5.0))
+VERSAO = 3
+ZONA = 3.0   # US$ para cada lado do nível
+REGRAS = (("r5", ZONA + 5.0, ZONA), ("r10", 10.0, 5.0))   # (nome, distância do nível para segurar, quanto além para passar)
 GRUPOS = ("cme_parede", "cme_grande", "gld_parede", "gld_grande")
 
 def sessao(agora):
@@ -39,11 +41,11 @@ def candidatos(w, preco, n_grandes=4, alcance=150.0):
     return out
 
 def sorteados(real, ref, todos, semente, n=10):
-    """Níveis de comparação: mesmo lado do preço e distância parecida, a mais de US$ 4 de qualquer nível real."""
+    """Níveis de comparação: mesmo lado do preço e distância parecida, a mais de duas zonas de qualquer nível real."""
     rnd = random.Random(semente); d = abs(real - ref); lado = 1 if real >= ref else -1; out = []
     for _ in range(400):
-        x = ref + lado * rnd.uniform(max(3.0, 0.7 * d - 8), 1.3 * d + 8)
-        if all(abs(x - y) > 4 for y in todos): out.append(round(x, 1))
+        x = round(ref + lado * rnd.uniform(max(3.0, 0.7 * d - 8), 1.3 * d + 8), 1)
+        if all(abs(x - y) > 2 * ZONA for y in todos): out.append(x)
         if len(out) == n: break
     return out
 
@@ -52,11 +54,11 @@ def avalia(nivel, barras):
     s = 0; toque = None
     for i, (t, a, h, l, c) in enumerate(barras):
         if s == 0:
-            if abs(a - nivel) > 2: s = 1 if a > nivel else -1
+            if abs(a - nivel) > ZONA + 1: s = 1 if a > nivel else -1
             else:
-                if abs(c - nivel) > 2: s = 1 if c > nivel else -1
+                if abs(c - nivel) > ZONA + 1: s = 1 if c > nivel else -1
                 continue
-        if (s > 0 and l <= nivel + 1) or (s < 0 and h >= nivel - 1): toque = i; break
+        if (s > 0 and l <= nivel + ZONA) or (s < 0 and h >= nivel - ZONA): toque = i; break
         if (c - nivel) * s < 0: s = -s   # pulou o nível sem barra encostando (buraco de preço): volta a vigiar do outro lado
     if toque is None: return None
     res = {"toque": int(barras[toque][0]), "lado": "piso" if s > 0 else "teto"}
@@ -65,11 +67,11 @@ def avalia(nivel, barras):
         for j, (t, a, h, l, c) in enumerate(barras[toque:]):
             contra = nivel - l if s > 0 else h - nivel
             favor = (c - nivel) * s if j == 0 else (h - nivel if s > 0 else nivel - l)   # na barra do toque só o fechamento vem depois
-            if contra >= passa: res[nome] = "passou"; break
+            if contra > passa: res[nome] = "passou"; break
             if favor >= volta: res[nome] = "segurou"; break
     melhor = 0.0
     for j, (t, a, h, l, c) in enumerate(barras[toque:]):
-        if (nivel - l if s > 0 else h - nivel) >= REGRAS[0][2]: break
+        if (nivel - l if s > 0 else h - nivel) > ZONA: break
         melhor = max(melhor, (c - nivel) * s if j == 0 else (h - nivel if s > 0 else nivel - l))
     res["reacao"] = round(melhor, 1)
     return res
