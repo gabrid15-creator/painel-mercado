@@ -20,7 +20,7 @@ O chat faz o resto: PDFs da CME e `confere_cme.py`, robô do PC, textos e visual
 ## Tarefas
 | Estado | Dono | Tarefa | Arquivos / observação |
 |---|---|---|---|
-| fazendo | CHAT | Dono 30/11 13:46: todas as barreiras com mínimo de contratos e espessura pela força no TradingView | `docs/app.js`, `docs/index.html` |
+| feito | CHAT | Dono 30/11 13:46: todas as barreiras com mínimo de contratos e espessura pela força no TradingView | 30/11. Desfazer: `git revert` do commit "TradingView: barreiras por força". Arquivos liberados |
 | feito | CHAT | Dono 30/11 13:35: cópia para o TradingView com as maiores barreiras perto do preço | 30/11. Desfazer: `git revert` do commit "TradingView: barreiras perto do preço". Arquivos liberados |
 | feito | CHAT | Dono 30/11 13:22: copiar as paredes do mapa para um indicador no TradingView | 30/11. Indicador no projeto: `claude/painel/Jireh_Paredes.pine`. Desfazer: `git revert` do commit "Botão copiar níveis". Arquivos liberados |
 | feito | CHAT | Dono 30/11 13:04: cone do dia no painel, anotação diária de quanto andou e se ficou dentro, flips no placar | 30/11. Desfazer: `git revert` do commit "Cone do dia". Arquivos liberados |

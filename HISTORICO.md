@@ -450,3 +450,6 @@ Botão no card das paredes copia call/put wall, 2ª, grandes fora, GLD e faixa d
 
 ## 30/11/2026 13h40: TradingView com barreiras perto do preço
 Print do dono: só paredes a ~US$ 145 do preço e o rótulo da faixa de 80% tampando a call wall. A cópia passou a levar as maiores barreiras acima e abaixo; rótulos colados viram um só.
+
+## 30/11/2026 13h50: TradingView com todas as barreiras
+Pedido do dono: faltavam 3623,9, 3598,9 e 3656 (GLD). A cópia leva tudo com 300+ contratos perto do preço; mínimo e espessura no indicador.
