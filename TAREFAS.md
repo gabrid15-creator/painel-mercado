@@ -20,6 +20,7 @@ O chat faz o resto: PDFs da CME e `confere_cme.py`, robô do PC, textos e visual
 ## Tarefas
 | Estado | Dono | Tarefa | Arquivos / observação |
 |---|---|---|---|
+| fazendo | CHAT | Dono 30/11 14:41: gravar cada toque nas paredes com os itens do checklist de Estratégias | `toques.py`, `testes/toques.py`, `coletor.py` |
 | feito | CHAT | Dono 30/11 13:55: cópia do TradingView igual ao painel (sem somar CME com GLD) | 30/11. Desfazer: `git revert` do commit "TradingView: barras dos 3%". Arquivos liberados |
 | feito | CHAT | Dono 30/11 13:46: todas as barreiras com mínimo de contratos e espessura pela força no TradingView | 30/11. Desfazer: `git revert` do commit "TradingView: barreiras por força". Arquivos liberados |
 | feito | CHAT | Dono 30/11 13:35: cópia para o TradingView com as maiores barreiras perto do preço | 30/11. Desfazer: `git revert` do commit "TradingView: barreiras perto do preço". Arquivos liberados |
