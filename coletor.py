@@ -5,7 +5,7 @@ import bisect, sys, os, json, csv, io, math, time, statistics as st, urllib.requ
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import placar, cone
+import placar, cone, toques
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "saida"
 os.makedirs(OUT, exist_ok=True)
@@ -1889,6 +1889,29 @@ def b_placar():
     cr = cone.atualiza(ler("mi_cone.json"), ler("mi_faixa_ouro.json"), barras, pad["hora_ouro_sigma_dia"], NOW)
     save("mi_cone.json", cr); save("mi_cone_resumo.json", cone.resumo(cr))
 b_placar()
+
+@bloco("Toques nas paredes")
+def b_toques():
+    """30/11/2026: grava cada toque nos níveis do placar com os itens do checklist de Estratégias. Só gravação."""
+    reg = ler("mi_placar.json")
+    if not reg: return
+    def velas(sym, faixa, passo, seg, desconta=True):
+        q = json.loads(get(f"https://query2.finance.yahoo.com/v8/finance/chart/{sym}?range={faixa}&interval={passo}", timeout=15))["chart"]["result"][0]
+        i = q["indicators"]["quote"][0]; out = []
+        for t, a, h, l, c, v in zip(q.get("timestamp") or [], i["open"], i["high"], i["low"], i["close"], i["volume"]):
+            if None in (a, h, l, c) or t + seg > NOW.timestamp(): continue   # só vela fechada
+            b_ = base_vantage(dt.datetime.fromtimestamp(t, BRT).date()) if desconta else 0
+            out.append((t, a - b_, h - b_, l - b_, c - b_, v or 0))
+        return out
+    m5 = velas(REGUA["contrato"] + ".CMX", "5d", "5m", 300)
+    if not m5: raise ValueError("sem barras de 5 min do ouro")
+    h1, dxy = [], []
+    try: h1 = velas(REGUA["contrato"] + ".CMX", "60d", "1h", 3600)
+    except Exception as e: print("toques: sem 1 h", e)
+    try: dxy = [(b[0], b[4]) for b in velas("DX-Y.NYB", "5d", "5m", 300, False)]
+    except Exception as e: print("toques: sem DXY", e)
+    save("mi_toques.json", toques.atualiza(ler("mi_toques.json"), reg, m5, h1, dxy, NOW)[-30000:])
+b_toques()
 
 def regua_dias(csv_txt, gc):
     """Casa o XAUUSD do MT5 (candles de 1 min em UTC) com o futuro no MESMO minuto. Devolve {pregão: resumo}.

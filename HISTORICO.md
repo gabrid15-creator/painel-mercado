@@ -456,3 +456,6 @@ Pedido do dono: faltavam 3623,9, 3598,9 e 3656 (GLD). A cópia leva tudo com 300
 
 ## 30/11/2026 14h: TradingView igual ao mapa
 A cópia somava CME com GLD (mudava preço e contratos). Agora vão todas as barras dos ±3% do preço, CME e GLD separadas; o filtro de mínimo de contratos fica no indicador (padrão 500). Paredes e faixa 80% sempre vão. Conferido: 70 itens, 1.156 caracteres no ouro, 17 barreiras com 500+.
+
+## 30/11/2026 15h: gravação dos toques nas paredes
+Checklist de Estratégias virou gravação automática (mi_toques.json): itens antes do toque, gatilho com hora, resultado desde a linha e sorteados para comparar. O placar não mudou. Começa nos níveis registrados em 30/11.
