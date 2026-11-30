@@ -996,6 +996,11 @@
     if (g) { add('GCW', g.call, g.rompida_call); add('GPW', g.put, g.rompida_put); if (g.rompida_call) add('GCW2', g.call2); if (g.rompida_put) add('GPW2', g.put2); }
     const fx = ouro ? (D('mi_faixa_ouro').data || []).slice(-1)[0] : null, f80 = fx && !fx.encerrada && (fx.faixas || []).find((f) => f.p === 80);
     if (f80) { add('F80', { nivel: f80.cima }); add('F80', { nivel: f80.baixo }); }
+    // maiores barreiras perto do preço (a mesma lista do mapa), sem repetir o que já foi acima
+    const ja = it.map((s) => +s.split(',')[1]), junto = ouro ? 6 : w.preco * 0.0004;
+    [[1, 'A'], [-1, 'B']].forEach(([lado, l]) => topoNiveis(w, w.barras || [], (g && g.barras) || [], lado, junto).forEach((n) => {
+      if (!ja.some((v) => Math.abs(v - n.v) < (ouro ? 0.5 : 0.005))) add((n.CME == null ? 'G' : n.GLD == null ? 'M' : 'X') + l, { nivel: n.v, oi: n.tot });
+    }));
     return ['JIREH1', atv, Math.floor(Date.now() / 1000), br(w.pregao).slice(0, 5), ...it].join(';');
   }
 
@@ -1133,16 +1138,21 @@
   let zoomMem = null;
   function zoomMapa() { try { return zoomMem || localStorage.getItem('zoomMapa') || 'perto'; } catch (e) { return zoomMem || 'perto'; } }
 
+  // os 5 maiores de um lado do preço (calls + puts), CME e GLD juntos quando caem perto; do maior para o menor
+  function topoNiveis(w, todas, gbT, lado, junto) {
+    const niveis = [];
+    [['CME', todas], ['GLD', gbT]].forEach(([fonte, lst]) => lst.filter((r) => (r[0] - w.preco) * lado > 0).sort((a, b) => (b[1] + b[2]) - (a[1] + a[2])).slice(0, 5).forEach((r) => {
+      const j = niveis.find((n) => Math.abs(n.v - r[0]) <= junto && n[fonte] == null);
+      if (j) { j[fonte] = r[1] + r[2]; j['v' + fonte] = r[0]; } else niveis.push({ v: r[0], [fonte]: r[1] + r[2], ['v' + fonte]: r[0] }); }));
+    return niveis.map((n) => ({ ...n, tot: (n.CME || 0) + (n.GLD || 0) })).sort((a, b) => b.tot - a.tot).slice(0, 5);
+  }
+
   // lista das maiores barreiras acima (teto) e abaixo (piso) do preço, CME e GLD juntos quando caem a até US$ 6 (iene: 0,04%)
   function maiores(el, o) {
     const { w, cs, todas, gbT, apontar } = o, junto = cs === 0 ? 6 : w.preco * 0.0004;
     const caixa = d3.select(el).append('div').attr('class', 'maiores');
     [[1, 'Maiores acima do preço (teto)', '#d9645a'], [-1, 'Maiores abaixo do preço (piso)', '#3fa76a']].forEach(([lado, titulo, cor]) => {
-      const niveis = [];
-      [['CME', todas], ['GLD', gbT]].forEach(([fonte, lst]) => lst.filter((r) => (r[0] - w.preco) * lado > 0).sort((a, b) => (b[1] + b[2]) - (a[1] + a[2])).slice(0, 5).forEach((r) => {
-        const j = niveis.find((n) => Math.abs(n.v - r[0]) <= junto && n[fonte] == null);
-        if (j) { j[fonte] = r[1] + r[2]; j['v' + fonte] = r[0]; } else niveis.push({ v: r[0], [fonte]: r[1] + r[2], ['v' + fonte]: r[0] }); }));
-      const top = niveis.map((n) => ({ ...n, tot: (n.CME || 0) + (n.GLD || 0) })).sort((a, b) => b.tot - a.tot).slice(0, 5), maior = top[0] && top[0].tot;
+      const top = topoNiveis(w, todas, gbT, lado, junto), maior = top[0] && top[0].tot;
       top.sort((a, b) => Math.abs(a.v - w.preco) - Math.abs(b.v - w.preco));
       if (lado > 0) top.reverse();
       const bloco = caixa.append('div'); bloco.append('h3').style('color', cor).text(titulo);

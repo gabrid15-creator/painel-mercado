@@ -447,3 +447,6 @@ Pedido do dono (importante para saber quanto o preço anda). Em 30/11 o cone hor
 
 ## 30/11/2026 13h: níveis para o TradingView
 Botão no card das paredes copia call/put wall, 2ª, grandes fora, GLD e faixa de 80%. Indicador Pine v6 "Jireh Paredes" recebe o texto colado (Pine não busca dado externo). Testado: varredura visual, cópia nos 2 ativos com e sem permissão, compilação pelo próprio TradingView sem erro (nada salvo na conta). Falta o dono instalar e conferir no gráfico.
+
+## 30/11/2026 13h40: TradingView com barreiras perto do preço
+Print do dono: só paredes a ~US$ 145 do preço e o rótulo da faixa de 80% tampando a call wall. A cópia passou a levar as maiores barreiras acima e abaixo; rótulos colados viram um só.
