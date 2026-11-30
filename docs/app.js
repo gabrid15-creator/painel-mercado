@@ -996,15 +996,12 @@
     if (g) { add('GCW', g.call, g.rompida_call); add('GPW', g.put, g.rompida_put); if (g.rompida_call) add('GCW2', g.call2); if (g.rompida_put) add('GPW2', g.put2); }
     const fx = ouro ? (D('mi_faixa_ouro').data || []).slice(-1)[0] : null, f80 = fx && !fx.encerrada && (fx.faixas || []).find((f) => f.p === 80);
     if (f80) { add('F80', { nivel: f80.cima }); add('F80', { nivel: f80.baixo }); }
-    // todas as barreiras perto do preço com 300 contratos ou mais (CME e GLD somados quando caem perto); o mínimo se escolhe no indicador
-    const ja = it.map((s) => +s.split(',')[1]), junto = ouro ? 6 : w.preco * 0.0004, tot = (r) => r[1] + r[2];
-    const niveis = (w.barras || []).map((r) => ({ v: r[0], cme: tot(r), gld: 0 }));
-    [...((g && g.barras) || [])].sort((a, b) => tot(b) - tot(a)).forEach((r) => {
-      const perto = niveis.filter((n) => n.cme && !n.gld && Math.abs(n.v - r[0]) <= junto).sort((a, b) => Math.abs(a.v - r[0]) - Math.abs(b.v - r[0]))[0];
-      if (perto) perto.gld = tot(r); else niveis.push({ v: r[0], cme: 0, gld: tot(r) });
+    // as mesmas barras do mapa, cada fonte no próprio preço e com os próprios contratos (calls + puts), sem somar CME com GLD
+    [['M', w.barras || [], ['CW', 'PW', 'CW2', 'PW2', 'FC', 'FP']], ['G', (g && g.barras) || [], ['GCW', 'GPW', 'GCW2', 'GPW2']]].forEach(([fonte, barras, linhas]) => {
+      const ja = it.map((s) => s.split(',')).filter((q) => linhas.includes(q[0])).map((q) => +q[1]);
+      barras.filter((r) => r[1] + r[2] > 0 && Math.abs(r[0] - w.preco) <= w.preco * 0.03 && !ja.some((v) => Math.abs(v - r[0]) < (ouro ? 0.5 : 0.005)))
+        .sort((a, b) => b[0] - a[0]).forEach((r) => add(fonte + (r[0] > w.preco ? 'A' : 'B'), { nivel: r[0], oi: r[1] + r[2] }));
     });
-    niveis.filter((n) => n.cme + n.gld >= 300 && Math.abs(n.v - w.preco) <= w.preco * (ouro ? 0.055 : 0.015) && !ja.some((v) => Math.abs(v - n.v) < (ouro ? 0.5 : 0.005)))
-      .sort((a, b) => b.v - a.v).forEach((n) => add((!n.cme ? 'G' : n.gld ? 'X' : 'M') + (n.v > w.preco ? 'A' : 'B'), { nivel: n.v, oi: n.cme + n.gld }));
     return ['JIREH1', atv, Math.floor(Date.now() / 1000), br(w.pregao).slice(0, 5), ...it].join(';');
   }
 

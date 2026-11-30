@@ -453,3 +453,6 @@ Print do dono: só paredes a ~US$ 145 do preço e o rótulo da faixa de 80% tamp
 
 ## 30/11/2026 13h50: TradingView com todas as barreiras
 Pedido do dono: faltavam 3623,9, 3598,9 e 3656 (GLD). A cópia leva tudo com 300+ contratos perto do preço; mínimo e espessura no indicador.
+
+## 30/11/2026 14h: TradingView igual ao mapa
+A cópia somava CME com GLD (mudava preço e contratos). Agora vão todas as barras dos ±3% do preço, CME e GLD separadas; o filtro de mínimo de contratos fica no indicador (padrão 500). Paredes e faixa 80% sempre vão. Conferido: 70 itens, 1.156 caracteres no ouro, 17 barreiras com 500+.
