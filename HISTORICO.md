@@ -428,3 +428,7 @@ Programa `mt5/ReguaPainel.mq5` (só leitura, não compilado ainda), ramo `regua`
 - Conversão do GLD: a razão saía de um único instante (cotação do GLD contra barra de 5 min) e variava de 10,904 a 10,938. Foto de 27/11 10,93499; foto de 30/11 pela mediana 10,91428 (teórico perto de 10,92).
 - CME: nível = strike menos 26,1 (régua medida em 25/11, uma amostra; conferida no MT5 em 29/11 23h dentro da barra).
 - Placar: versão 2 só conta preço depois do registro (a 1ª, no ar por minutos, olhava desde a abertura da sessão).
+
+## 30/11/2026 12:20: conversão do GLD conferida no TradingView (conta do dono)
+- Candle de 5 min das 09:20 NY: GLD (pré-mercado) mínima 330,60; XAUUSD Vantage mínima 3.608,59; razão 10,915. Painel (mediana) 10,9143: erro de US$ 0,2. Mínima do painel 3.608,7: erro de US$ 0,1.
+- O GLD não chegou a 330,00 (strike no ouro ≈ 3.602); virou US$ 6,5 acima.
