@@ -57,6 +57,10 @@
   .mai.mai-maior { border-width: 2px; border-left-width: 8px; }
   .mai-n { font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
   .mai-d { align-self: center; justify-self: end; font-size: 13px; color: var(--cds-text-secondary); }
+  .pw-tv { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 10px; }
+  .tv-bt { font: inherit; font-weight: 700; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--color-warn); background: color-mix(in srgb, var(--color-warn) 16%, transparent); color: inherit; cursor: pointer; }
+  .tv-nota { font-size: 12px; color: var(--cds-text-secondary); }
+  .tv-tx { flex-basis: 100%; min-width: 0; font: inherit; font-size: 12px; padding: 6px; }
   .mai-f { grid-column: 1 / -1; font-size: 12px; color: var(--cds-text-secondary); }
   .op-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: 8px; box-shadow: var(--cds-shadow-popover); padding: 4px 8px; font-size: 12px; white-space: nowrap; z-index: 5; }
   .op-tip .t { color: var(--cds-text-secondary); }
@@ -585,8 +589,10 @@
 <li><b>Mapa:</b> cada barra é um preço; à direita as calls em aberto, à esquerda as puts. Linha cheia é a parede, tracejada é a 2ª, preta é o preço com o horário. Passe o mouse (no computador) ou toque (no celular) numa linha ou barra para ver o preço, o strike e os contratos.</li>
 <li><b>Maiores acima e abaixo:</b> os preços com mais contratos de cada lado, CME e GLD juntos quando caem perto um do outro. O número soma calls e puts; o GLD entra em contratos equivalentes. Toque numa linha para vê-la no mapa.</li>
 <li><b>Faixa 80% (pontilhada, só no ouro):</b> os dois extremos que o preço não ultrapassa em cerca de 8 de cada 10 dias. Vem da volatilidade, não das opções do mapa. Passou dela, o dia é fora do comum; não indica volta.</li>
-<li><b>Régua:</b> ouro na régua do XAUUSD da Vantage; iene convertido para o dólar/iene à vista.</li></ul></div>
+<li><b>Régua:</b> ouro na régua do XAUUSD da Vantage; iene convertido para o dólar/iene à vista.</li>
+<li><b>TradingView:</b> o botão copia os níveis deste momento. Cole no indicador Jireh Paredes, no mesmo ativo. Copie uma vez por dia, de manhã, e de novo depois das 12h para incluir o GLD no ouro. O indicador não atualiza sozinho.</li></ul></div>
       <div class="tbl-x"><table class="op-table pw-t"><tbody></tbody></table></div>
+      <div class="pw-tv"></div>
       <div class="pw-mapa"></div>
     </section>
 

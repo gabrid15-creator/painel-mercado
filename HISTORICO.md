@@ -444,3 +444,6 @@ Pedido do dono. TradingView (XAUUSD, GCG2027, GLD, moedas; 5 min e 1 h) contra a
 
 ## 30/11/2026 13:04: cone do dia e flips no placar
 Pedido do dono (importante para saber quanto o preço anda). Em 30/11 o cone hora a hora furou na 1ª meia hora (alta de 3658 a 3699); a faixa do dia não foi furada. O dia fica fora da conta (o desenho foi montado nele).
+
+## 30/11/2026 13h: níveis para o TradingView
+Botão no card das paredes copia call/put wall, 2ª, grandes fora, GLD e faixa de 80%. Indicador Pine v6 "Jireh Paredes" recebe o texto colado (Pine não busca dado externo). Testado: varredura visual, cópia nos 2 ativos com e sem permissão, compilação pelo próprio TradingView sem erro (nada salvo na conta). Falta o dono instalar e conferir no gráfico.

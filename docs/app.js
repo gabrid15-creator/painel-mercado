@@ -980,9 +980,37 @@
         if (atv === 'XAUUSD') { const tr = document.createElement('tr'), c_ = td(tr, g ? 'GLD: foto de ' + g.hora + ' (pregão aberto, fonte ' + g.fonte + '), vencimentos até ' + dm(g.ate) + '.' : 'GLD sem dado' + (w.gld && w.gld.sem_dado ? ': ' + w.gld.sem_dado : '') + '.'); c_.colSpan = 3; t.appendChild(tr); }
       }
       drawMapaOp($('.pw-mapa'), w, cs);
+      copiaTv($('.pw-tv'), w, atv);
     }
     drawPlacar(atv);
     drawCone(atv);
+  }
+
+  // texto das paredes para colar no indicador "Jireh Paredes" do TradingView (o indicador não busca dados sozinho)
+  function textoTv(w, atv) {
+    const ouro = atv === 'XAUUSD', it = [], add = (c, x, r) => { if (x && x.nivel != null) it.push([c, x.nivel, x.oi || 0, r ? 1 : 0].join(',')); };
+    add('CW', w.call, w.rompida_call); add('PW', w.put, w.rompida_put);
+    if (w.rompida_call) add('CW2', w.call2); if (w.rompida_put) add('PW2', w.put2);
+    (w.fora_call || []).forEach((x) => add('FC', x)); (w.fora_put || []).forEach((x) => add('FP', x));
+    const g = w.gld && !w.gld.sem_dado ? w.gld : null;
+    if (g) { add('GCW', g.call, g.rompida_call); add('GPW', g.put, g.rompida_put); if (g.rompida_call) add('GCW2', g.call2); if (g.rompida_put) add('GPW2', g.put2); }
+    const fx = ouro ? (D('mi_faixa_ouro').data || []).slice(-1)[0] : null, f80 = fx && !fx.encerrada && (fx.faixas || []).find((f) => f.p === 80);
+    if (f80) { add('F80', { nivel: f80.cima }); add('F80', { nivel: f80.baixo }); }
+    return ['JIREH1', atv, Math.floor(Date.now() / 1000), br(w.pregao).slice(0, 5), ...it].join(';');
+  }
+
+  function copiaTv(el, w, atv) {
+    if (!el) return; el.replaceChildren(); if (w.sem_dado) return;
+    const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'tv-bt'; bt.textContent = 'Copiar níveis para o TradingView';
+    const nota = document.createElement('span'); nota.className = 'tv-nota';
+    nota.textContent = atv === 'XAUUSD' && !(w.gld && !w.gld.sem_dado) ? 'só CME por enquanto; o GLD entra depois das 12h' : '';
+    const cx = document.createElement('input'); cx.type = 'text'; cx.readOnly = true; cx.className = 'tv-tx'; cx.hidden = true;
+    bt.addEventListener('click', async () => {
+      const s = textoTv(w, atv); cx.value = s;
+      try { await navigator.clipboard.writeText(s); nota.textContent = 'Copiado. Cole no indicador Jireh Paredes.'; }
+      catch (e) { cx.hidden = false; cx.select(); nota.textContent = 'Copie o texto abaixo.'; }
+    });
+    el.append(bt, nota, cx);
   }
 
   // cone do dia (só ouro): abertura, preço por cima e anotação de quanto andou
