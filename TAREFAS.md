@@ -20,7 +20,7 @@ O chat faz o resto: PDFs da CME e `confere_cme.py`, robô do PC, textos e visual
 ## Tarefas
 | Estado | Dono | Tarefa | Arquivos / observação |
 |---|---|---|---|
-| fazendo | CHAT | Dono 30/11 12:50: conferir cotações e conversões; corrigir a abertura do ouro de 30/11 | `coletor.py` |
+| feito | CHAT | Dono 30/11 12:50: conferir cotações e conversões; corrigir a abertura do ouro de 30/11 | 30/11. Desfazer: `git revert` do commit "Ouro: abertura conferida". Arquivos liberados |
 | feito | CHAT | Dono 30/11 12:43: botões do mapa legíveis e linha pontilhada da faixa de 80% no mapa | 30/11. Desfazer: `git revert` do commit "Mapa: faixa de 80%". Arquivos liberados |
 | feito | CHAT | Dono 30/11 12:36: placar com zona de US$ 3 para mais e para menos | 30/11. Desfazer: `git revert` do commit "Placar: zona de US$ 3". Arquivos liberados |
 | feito | CHAT | Pedido do dono 30/11 11:52: toque no mapa, maiores níveis em destaque, razão do GLD pela mediana, placar diário de onde o preço segurou | 30/11. Desfazer: `git revert` dos commits "Mapa sem pulo" e "Placar: vale só depois" (o segundo primeiro). Arquivos liberados |

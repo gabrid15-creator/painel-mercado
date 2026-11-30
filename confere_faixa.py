@@ -38,7 +38,7 @@ else:
     e(bool(hoje.get("ab_estimada")) and hoje.get("saiu") is not None, "abertura estimada com toque marcado")
     print("faixa do ouro " + " | ".join(f"{f['p']}% {f['baixo']}–{f['cima']}" for f in T["faixas"]) + f" | k {T['k_dia']} | sessões no acerto: {A['sessoes']}")
 # abertura pelo MT5: tem de ser a congelada
-if m.get("ab_fonte"):
+if str(m.get("ab_fonte")).startswith("MT5"):
     fx_ = (ler("mapa_fixo.json") or [{}])[0]; ab_ = [v.get("ab_mt5") for k_, v in fx_.items() if k_.startswith("XAUUSD|") and "|sem|" not in k_ and v.get("ab_mt5")]
     e(not any(abs(m["ab_dia"] - v) < 0.06 for v in ab_), f"abertura {m['ab_dia']} diz ser do MT5 e não está congelada como tal")
 # HAR + GVZ em sombra: refaz a conta da última previsão por outro caminho (mínimos quadrados por Gram-Schmidt) e o placar

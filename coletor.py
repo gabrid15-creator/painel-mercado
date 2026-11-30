@@ -189,6 +189,7 @@ def base_vantage(dia):
     """US$ a descontar do GC=F para chegar no XAUUSD da Vantage: encolhe em linha reta até o vencimento do contrato medido."""
     return round(REGUA["base"] * max((REGUA["vence"] - dia).days, 0) / (REGUA["vence"] - REGUA["medido"]).days, 1)
 
+ABERTURA_CONFERIDA = {("XAUUSD", dt.date(2026, 11, 30)): 3657.98}   # dia da sessão: abertura 18h00 NY lida no XAUUSD da Vantage
 def trocas_validas(rol, voltou):
     """Uma troca por contrato (a mais antiga: em 28/11 a mesma foi gravada 2 vezes e o ajuste dobrou) e nenhuma para o contrato
     ao qual o GC=F voltou (29/11: voltou ao dez.; ajustar criaria um salto falso)."""
@@ -1002,6 +1003,15 @@ def b_faixa():
                             n_ = len(dia); primeiro = (dia[0][0], o5, max(dia[0][2], o5), min(dia[0][3], o5))
                             sem = [b for b in sem if sess(b[0]) < hoje_s] + [primeiro] + dia[1:]; dia = [primeiro] + dia[1:]; ab_fonte = "MT5 da Vantage"
                 except Exception as e: STATUS.append({"bloco": "Abertura pelo MT5", "ok": False, "msg": str(e)[:120]})
+            # abertura conferida no gráfico da Vantage quando a fonte não trouxe a barra das 18h00 (30/11: o Yahoo só tinha a das 18h10)
+            conf_ = ABERTURA_CONFERIDA.get((a, hoje_s))
+            if conf_ and not ab_fonte and dia:
+                dia = [(dia[0][0], conf_, max(dia[0][2], conf_), min(dia[0][3], conf_))] + dia[1:]; ab_est = False; ab_fonte = "conferida no gráfico da Vantage"
+            if sem:
+                cs_ = ABERTURA_CONFERIDA.get((a, sess(sem[0][0])))
+                if cs_: sem = [(sem[0][0], cs_, max(sem[0][2], cs_), min(sem[0][3], cs_))] + sem[1:]
+            if a == "XAUUSD" and not ab_fonte and not ab_est and dia and dia[0][0].minute:
+                STATUS.append({"bloco": "Ouro: abertura", "ok": False, "msg": f"a fonte não trouxe a barra das 18h00: abertura pela das 18h{dia[0][0].minute:02d} (NY), pode diferir da corretora"})
             ab_sem = sem[0][1] if sem else None
             if a != "XAUUSD" and sem and sem[0][0].hour != 18:   # Yahoo FX sem o domingo 18h–19h NY: abertura pelo futuro × razão à vista/futuro na 1ª hora comum
                 try:
