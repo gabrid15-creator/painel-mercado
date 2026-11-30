@@ -4,6 +4,8 @@ Só biblioteca padrão. Cada bloco é independente: se uma fonte falhar, os outr
 import bisect, sys, os, json, csv, io, math, time, statistics as st, urllib.request, datetime as dt, traceback
 import xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import placar
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "saida"
 os.makedirs(OUT, exist_ok=True)
@@ -205,6 +207,14 @@ def barras_5m(sym):
             raise ValueError(sym + " sem barras de 5 min")
         except Exception:
             if vez == 2: raise
+
+def razao_gld(gld5, fut5, ate, n=78):
+    """Razão ouro (Vantage) ÷ GLD pela mediana das últimas n barras de 5 min em comum (≈ 1 pregão). Devolve (razão, barras, oscilação)
+    ou None com menos de 24 barras."""
+    com = sorted(t for t in set(gld5) & set(fut5) if t <= ate)[-n:]
+    if len(com) < 24: return None
+    v = sorted((fut5[t] - base_vantage(dt.datetime.fromtimestamp(t, BRT).date())) / gld5[t] for t in com); m = st.median(v)
+    return m, len(v), (v[3 * len(v) // 4] - v[len(v) // 4]) / m
 
 def regua_intra(hj, gc_ult, antes):
     """Régua do INTRADIÁRIO = régua medida + diferença entre o GC=F de 5 min e o contrato da REGUA (mediana das 7 últimas barras em comum).
@@ -1219,7 +1229,7 @@ def fotos_sombra(ant, agora, preco_ts, ouro, gld, cme):
         out.append(base | {"tipo": tipo, "lado": lado, "nivel": rnd(nivel, 2), "original": rnd(original, 3), "conversao": conversao,
                            "vencimento": venc, "pregao_dado": pregao, "contratos_abertos": oi, "gld_parado": parado, "valido": bool(valido)})
     for lado, n, o in zip(("baixo", "cima"), gld["s1"] or (None, None), gld["original"]):
-        poe("1s_gld", lado, n, o, {"razao": rnd(gld["r"], 5)}, gld["venc"], gld["pregao"], gld["abertos"], gld["parado"], gld["valido"])
+        poe("1s_gld", lado, n, o, {"razao": rnd(gld["r"], 5), "metodo": gld.get("metodo")}, gld["venc"], gld["pregao"], gld["abertos"], gld["parado"], gld["valido"])
     if cme:
         d = cme["desconto"]
         for lado, n in zip(("baixo", "cima"), cme["s1"] or (None, None)):
@@ -1290,7 +1300,7 @@ def b_0dte():
     # conversão GLD → ouro: razão do MOMENTO do último negócio do GLD. Fora do pregão do GLD (noite/fim de semana) o ouro segue andando;
     # usar o ouro de agora deslocava todos os níveis (ex.: dom 16/11: ~US$ 38). Com a razão travada, os níveis ficam fixos no preço do ouro
     # e o gamma (regime e flip) é recalculado com o ouro ao vivo levado para a escala do GLD.
-    c = closes(P["XAUUSD"]); ouro = c[max(c)]; parado = False; r = None; px5 = []; preco_hora = None
+    c = closes(P["XAUUSD"]); ouro = c[max(c)]; parado = False; r = None; px5 = []; preco_hora = None; metodo = "um instante"
     try:
         res = json.loads(get("https://query2.finance.yahoo.com/v8/finance/chart/GC%3DF?range=5d&interval=5m"))["chart"]["result"][0]
         px5 = [(t, v) for t, v in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]) if v is not None]
@@ -1302,6 +1312,13 @@ def b_0dte():
         if (ny - tl).total_seconds() > 20 * 60: parado = tl.strftime("%d/%m %H:%M")
         px = [(t, v) for t, v in px5 if t <= tl.timestamp()]
         if px and tl.timestamp() - px[-1][0] < 3 * 3600: r = px[-1][1] * SPOT.get("fator_intra", SPOT["fator"]) / S   # ouro do MESMO instante do GLD
+        if r is not None:   # um instante só oscila ±US$ 5 (barra de 5 min contra cotação atrasada): usa a mediana do último pregão
+            try:
+                m_ = razao_gld(barras_5m("GLD"), barras_5m(REGUA["contrato"] + ".CMX"), tl.timestamp())
+                if m_:
+                    r, metodo = m_[0], f"mediana de {m_[1]} barras"
+                    if m_[2] > 0.0015: STATUS.append({"bloco": "0DTE razão GLD", "ok": True, "msg": f"razão do GLD oscilando {m_[2] * 100:.2f}% no pregão"})
+            except Exception as e: STATUS.append({"bloco": "0DTE razão GLD", "ok": True, "msg": "sem a mediana, usando o instante: " + str(e)[:80]})
     except Exception as e: STATUS.append({"bloco": "0DTE razão GLD", "ok": False, "msg": str(e)[:120]})
     r_ok = r is not None
     if r is None: r = ouro / S
@@ -1309,13 +1326,13 @@ def b_0dte():
     try:   # GLD complementar das paredes (27/11 11h28): 1 foto por dia, só com pregão aberto (10h às 16h NY), contratos em aberto e GLD não parado
         if ny.weekday() < 5 and 10 <= ny.hour < 16 and r_ok and not parado:
             ant_ = ler("mi_gld_oi.json"); mens = ler("ouro_mensal.json")
-            if mens and (not ant_ or ant_[0].get("dia") != ny.date().isoformat()):
+            if mens and (not ant_ or ant_[0].get("dia") != ny.date().isoformat() or (metodo != "um instante" and not ant_[0].get("metodo"))):
                 lim = dt.date.fromisoformat(mens[0]["venc"]); tot = {}; vs = set()
                 for o in ops:
                     if ny.date() <= o["venc"] <= lim and o["oi"] > 0:
                         tot.setdefault(o["k"], [0, 0])[0 if o["tipo"] == "C" else 1] += int(o["oi"]); vs.add(o["venc"])
                 if tot: save("mi_gld_oi.json", [{"dia": ny.date().isoformat(), "hora_ny": ny.strftime("%H:%M"), "hora": NOW.astimezone(ZoneInfo("America/Sao_Paulo")).strftime("%d/%m %H:%M"),
-                                                   "r": rnd(r, 5), "gld": rnd(S, 2), "ate": lim.isoformat(), "vencimentos": len(vs), "fonte": j.get("_fonte", "Cboe"),
+                                                   "r": rnd(r, 5), "metodo": None if metodo == "um instante" else metodo, "gld": rnd(S, 2), "ate": lim.isoformat(), "vencimentos": len(vs), "fonte": j.get("_fonte", "Cboe"),
                                                    "linhas": [[k, c_, p_] for k, (c_, p_) in sorted(tot.items())]}])
     except Exception as e: STATUS.append({"bloco": "Paredes: foto do GLD", "ok": False, "msg": str(e)[:120]})
     grade = [Sv * (1 + i / 1000) for i in range(-40, 41)]; g = [gex(x) for x in grade]
@@ -1458,7 +1475,7 @@ def b_0dte():
                   "valido": cb["abertos"] > 0 and abs(cb["base"] - base_vantage(venc)) <= 3}
         s1g = bruto["s1"] if bruto["s1"] and None not in bruto["s1"] and bruto["s1"][0] < bruto["s1"][1] else None
         # preço no GLD tirado do próprio nível: a conta da CME reaproveita a variável do straddle (1ª foto de 27/11 14h47 saiu com "original" errado)
-        gl = {"s1": s1g, "original": [v / r for v in s1g] if s1g else (None, None), "r": r, "venc": venc.isoformat(),
+        gl = {"s1": s1g, "original": [v / r for v in s1g] if s1g else (None, None), "r": r, "metodo": metodo, "venc": venc.isoformat(),
               "pregao": str(j.get("last_trade_time"))[:10], "abertos": bruto["abertos"], "parado": parado,
               "valido": r_ok and not parado and bruto["abertos"] > 0 and faixa_ok}
         ant_s = ler("mi_niveis_sombra.json")   # arquivo de teste: só acrescenta, nunca reescreve nem corta linha
@@ -1838,6 +1855,20 @@ def b_paredes():
     save("mi_paredes.json", saida)
     save("mi_paredes_hist.json", sorted(hist.values(), key=lambda h: (h["dia"], h["ativo"]))[-2000:])
 b_paredes()
+
+@bloco("Placar: onde o preço segurou")
+def b_placar():
+    """30/11/2026: registra os maiores níveis antes do preço chegar, confere com barras de 5 min e compara com níveis sorteados."""
+    w = next((x for x in ler("mi_paredes.json") if x.get("ativo") == "XAUUSD"), None)
+    q = json.loads(get(f"https://query2.finance.yahoo.com/v8/finance/chart/{REGUA['contrato']}.CMX?range=5d&interval=5m"))["chart"]["result"][0]
+    i = q["indicators"]["quote"][0]; barras = []
+    for t, a, h, l, c in zip(q.get("timestamp") or [], i["open"], i["high"], i["low"], i["close"]):
+        if None in (a, h, l, c): continue
+        b_ = base_vantage(dt.datetime.fromtimestamp(t, BRT).date()); barras.append((t, a - b_, h - b_, l - b_, c - b_))
+    if not barras: raise ValueError("sem barras de 5 min do ouro")
+    regs = placar.atualiza(ler("mi_placar.json"), w, barras, NOW)[-40000:]
+    save("mi_placar.json", regs); save("mi_placar_resumo.json", placar.resumo(regs, NOW))
+b_placar()
 
 def regua_dias(csv_txt, gc):
     """Casa o XAUUSD do MT5 (candles de 1 min em UTC) com o futuro no MESMO minuto. Devolve {pregão: resumo}.

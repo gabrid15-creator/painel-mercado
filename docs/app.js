@@ -1,6 +1,6 @@
 (() => {
   // ---------------------------------------------------------------- dados
-  const IDS = ['mi_geral', 'mi_ativos', 'mi_sazon', 'mi_corr', 'mi_cot', 'mi_macro', 'mi_hist', 'mi_agenda', 'mi_noticias', 'mi_status', 'mi_ia', 'mi_eua', 'mi_dolar', 'mi_cta', 'mi_regime', 'mi_faixa', 'mi_paredes', 'goldbach_dias', 'toque_tabela', 'mi_validacao', 'faixa_backtest', 'rompimento', 'ouro_boletim', 'iene_boletim', 'lateralidade', 'padrao'];
+  const IDS = ['mi_geral', 'mi_ativos', 'mi_sazon', 'mi_corr', 'mi_cot', 'mi_macro', 'mi_hist', 'mi_agenda', 'mi_noticias', 'mi_status', 'mi_ia', 'mi_eua', 'mi_dolar', 'mi_cta', 'mi_regime', 'mi_faixa', 'mi_paredes', 'mi_placar_resumo', 'goldbach_dias', 'toque_tabela', 'mi_validacao', 'faixa_backtest', 'rompimento', 'ouro_boletim', 'iene_boletim', 'lateralidade', 'padrao'];
   const store = {};
   const D = (id) => store[id] || { status: 'loading', data: [] };
   const COLORS = ['#3b7dd8', '#e07b39', '#2a9d8f', '#d64f8f', '#8e6bd1', '#b58a1b', '#5b8c3a', '#7a7a7a'];
@@ -981,16 +981,38 @@
       }
       drawMapaOp($('.pw-mapa'), w, cs);
     }
+    drawPlacar(atv);
   }
 
   // mapa das opções (CME): barras de calls (direita) e puts (esquerda) por nível, paredes e preço
-  function drawMapaOp(el, w, cs) {
-    el.replaceChildren(); const rows = w.barras || []; if (w.sem_dado || !rows.length) return;
-    const W = Math.max(260, el.clientWidth || 320), H = 480, m = { l: cs ? 52 : 46, r: 6, t: 22, b: 36 }, meio = (m.l + W - m.r) / 2;
+  function drawPlacar(atv) {
+    const card = $('.op-card.plc'); if (!card) return; const r = (D('mi_placar_resumo').data || [])[0]; card.hidden = atv !== 'XAUUSD' || !r; if (card.hidden) return;
+    const NG = { cme_parede: 'Parede CME', cme_grande: 'Grande CME', gld_parede: 'Parede GLD', gld_grande: 'Grande GLD', sorteado: 'Preço sorteado (comparação)' };
+    $('.plc-chip').textContent = r.sessoes + ' de ' + r.minimo + ' sessões · em teste, não é sinal';
+    const h = $('.plc-hoje tbody'); h.replaceChildren();
+    const nomeR = { segurou: 'segurou', passou: 'passou', aberto: 'em aberto' };
+    r.hoje.forEach((x) => { const tr = document.createElement('tr'); td(tr, x.hora); const c = td(tr, nf(x.nivel, 0), 'num'); c.style.fontWeight = 700; td(tr, NG[x.grupo] + ' · ' + x.lado);
+      td(tr, nomeR[x.r5] + (x.reacao >= 1 ? ' (voltou ' + nf(x.reacao, 0) + ')' : '')).style.color = x.r5 === 'segurou' ? 'var(--color-ok)' : x.r5 === 'passou' ? 'var(--color-bad)' : ''; h.appendChild(tr); });
+    if (!r.hoje.length) { const tr = document.createElement('tr'); td(tr, 'Nenhum nível tocado ainda nesta sessão.').colSpan = 4; h.appendChild(tr); }
+    const t = $('.plc-tot tbody'); t.replaceChildren();
+    const txt = (v) => (v.n ? v.pct + '% (' + v.segurou + ' de ' + v.n + ')' : 'sem toques');
+    r.grupos.forEach((g) => { const tr = document.createElement('tr'); td(tr, NG[g.grupo]); td(tr, txt(g.r5), 'num'); td(tr, txt(g.r10), 'num'); t.appendChild(tr); });
+  }
+
+  function drawMapaOp(el, w, cs, alvo) {
+    el.replaceChildren(); let rows = w.barras || []; if (w.sem_dado || !rows.length) return;
+    // "perto do preço" (padrão): ±3% e mais alto, para dar para apontar cada nível; "tudo": o mapa inteiro
+    const perto = zoomMapa() === 'perto', alc = w.preco * 0.03, dentro = (v) => !perto || Math.abs(v - w.preco) <= alc;
+    const bt = d3.select(el).append('div').attr('class', 'mapa-zoom');
+    [['perto', 'Perto do preço'], ['tudo', 'Mapa inteiro']].forEach(([z, t]) => bt.append('button').attr('type', 'button').attr('aria-pressed', String(zoomMapa() === z)).text(t)
+      .on('click', (ev) => { ev.stopPropagation(); try { localStorage.setItem('zoomMapa', z); } catch (e) {} zoomMem = z; drawMapaOp(el, w, cs); }));
+    const todas = rows; rows = rows.filter((r) => dentro(r[0]));
+    const W = Math.max(260, el.clientWidth || 320), H = 600, m = { l: cs ? 52 : 46, r: 6, t: 22, b: 36 }, meio = (m.l + W - m.r) / 2;
     const marc = [['call', 'CALL WALL', 'var(--color-bad)'], ['call2', '2ª CALL', 'var(--color-bad)'], ['put', 'PUT WALL', 'var(--color-ok)'], ['put2', '2ª PUT', 'var(--color-ok)']].filter(([k]) => w[k]);
-    const g = w.gld && !w.gld.sem_dado ? w.gld : null, gb = (g && g.barras) || [], coin = (g && g.coincide) || {};
-    const soGld = g ? ['call', 'put', 'call2', 'put2'].filter((k) => g[k] && !Object.values(coin).includes(g[k].nivel)) : [];
-    const fora = [['call', 'var(--color-bad)'], ['put', 'var(--color-ok)']].flatMap(([l, cor]) => (w['fora_' + l] || []).map((v) => ({ ...v, l, cor })));
+    const g = w.gld && !w.gld.sem_dado ? w.gld : null, gbT = (g && g.barras) || [], gb = gbT.filter((r) => dentro(r[0])), coin = (g && g.coincide) || {};
+    const soGld = g ? ['call', 'put', 'call2', 'put2'].filter((k) => g[k] && !Object.values(coin).includes(g[k].nivel) && dentro(g[k].nivel)) : [];
+    const fora = [['call', 'var(--color-bad)'], ['put', 'var(--color-ok)']].flatMap(([l, cor]) => (w['fora_' + l] || []).map((v) => ({ ...v, l, cor }))).filter((v) => dentro(v.nivel));
+    for (let i = marc.length - 1; i >= 0; i--) if (!dentro(w[marc[i][0]].nivel)) marc.splice(i, 1);
     const ys = [...fora.map((v) => v.nivel), ...rows.map((r) => r[0]), ...gb.map((r) => r[0]), ...soGld.map((k) => g[k].nivel), w.preco, ...marc.map(([k]) => w[k].nivel)], lo = d3.min(ys), hi = d3.max(ys), folga = (hi - lo) * 0.03;
     const y = d3.scaleLinear([lo - folga, hi + folga], [H - m.b, m.t]), M = d3.max([...rows, ...gb], (r) => Math.max(r[1], r[2])) || 1, x = d3.scaleLinear([-M, M], [m.l, W - m.r]);
     const sv = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').style('display', 'block').style('font-size', '11px');
@@ -1024,7 +1046,40 @@
     sv.append('text').attr('x', m.l).attr('y', H - 20).attr('fill', '#3fa76a').attr('font-weight', 700).text('← puts em aberto');
     sv.append('text').attr('x', W - m.r).attr('y', H - 20).attr('text-anchor', 'end').attr('fill', '#d9645a').attr('font-weight', 700).text('calls em aberto →');
     sv.append('text').attr('x', meio).attr('y', H - 5).attr('text-anchor', 'middle').attr('fill', 'currentColor').attr('opacity', 0.7).text('maior barra: ' + nf(M, 0) + ' contratos' + (gb.length ? ' · fina roxa: GLD' : ''));
-    toqueMapa(el, sv, { w, cs, y, m, W, marc, fora, soGld, g, coin, rows, gb });
+    // número de contratos nas 3 maiores barras de cada lado do preço
+    [1, -1].forEach((lado) => rows.filter((r) => (r[0] - w.preco) * lado > 0).sort((a, b) => Math.max(b[1], b[2]) - Math.max(a[1], a[2])).slice(0, 3).forEach((r) => {
+      const call = r[1] >= r[2], q = call ? r[1] : r[2]; if (!q) return; const curta = Math.abs(x(call ? q : -q) - meio) < (W - m.l - m.r) / 2 - 44;
+      sv.append('text').attr('x', x(call ? q : -q) + (call ? 1 : -1) * (curta ? 4 : -4)).attr('y', y(r[0]) + 4).attr('text-anchor', call === curta ? 'start' : 'end')
+        .attr('fill', 'currentColor').attr('font-weight', 700).attr('stroke', 'var(--color-panel)').attr('stroke-width', 3).attr('paint-order', 'stroke').attr('class', 'n-barra').text(nf(q, 0)); }));
+    // rótulo das barras não pode cobrir o das paredes
+    const caixas = [...sv.node().querySelectorAll('text:not(.n-barra)')].map((t) => t.getBBox());
+    sv.node().querySelectorAll('text.n-barra').forEach((t) => { const a = t.getBBox(); if (caixas.some((b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height)) t.remove(); else caixas.push(a); });
+    const apontar = toqueMapa(el, sv, { w, cs, y, m, W, marc, fora, soGld, g, coin, rows, gb });
+    maiores(el, { w, cs, todas, gbT, dentro, apontar, redesenha: (v) => { try { localStorage.setItem('zoomMapa', 'tudo'); } catch (e) {} zoomMem = 'tudo'; drawMapaOp(el, w, cs, v); } });
+    if (alvo != null) { apontar(alvo); el.querySelector('svg').scrollIntoView({ block: 'nearest' }); }
+  }
+  let zoomMem = null;
+  function zoomMapa() { try { return zoomMem || localStorage.getItem('zoomMapa') || 'perto'; } catch (e) { return zoomMem || 'perto'; } }
+
+  // lista das maiores barreiras acima (teto) e abaixo (piso) do preço, CME e GLD juntos quando caem a até US$ 6 (iene: 0,04%)
+  function maiores(el, o) {
+    const { w, cs, todas, gbT, apontar } = o, junto = cs === 0 ? 6 : w.preco * 0.0004;
+    const caixa = d3.select(el).append('div').attr('class', 'maiores');
+    [[1, 'Maiores acima do preço (teto)', '#d9645a'], [-1, 'Maiores abaixo do preço (piso)', '#3fa76a']].forEach(([lado, titulo, cor]) => {
+      const niveis = [];
+      [['CME', todas], ['GLD', gbT]].forEach(([fonte, lst]) => lst.filter((r) => (r[0] - w.preco) * lado > 0).sort((a, b) => (b[1] + b[2]) - (a[1] + a[2])).slice(0, 5).forEach((r) => {
+        const j = niveis.find((n) => Math.abs(n.v - r[0]) <= junto && n[fonte] == null);
+        if (j) { j[fonte] = r[1] + r[2]; j['v' + fonte] = r[0]; } else niveis.push({ v: r[0], [fonte]: r[1] + r[2], ['v' + fonte]: r[0] }); }));
+      const top = niveis.map((n) => ({ ...n, tot: (n.CME || 0) + (n.GLD || 0) })).sort((a, b) => b.tot - a.tot).slice(0, 5), maior = top[0] && top[0].tot;
+      top.sort((a, b) => Math.abs(a.v - w.preco) - Math.abs(b.v - w.preco));
+      if (lado > 0) top.reverse();
+      const bloco = caixa.append('div'); bloco.append('h3').style('color', cor).text(titulo);
+      top.forEach((n) => { const b = bloco.append('button').attr('type', 'button').attr('class', 'mai' + (n.tot === maior ? ' mai-maior' : '')).style('border-left-color', cor);
+        b.append('span').attr('class', 'mai-n').text(nf(n.v, cs));
+        b.append('span').attr('class', 'mai-d').text(nf(Math.abs(n.v - w.preco), cs) + (lado > 0 ? ' acima' : ' abaixo'));
+        b.append('span').attr('class', 'mai-f').text([n.CME != null ? 'CME ' + nf(n.CME, 0) + (n.GLD != null ? ' em ' + nf(n.vCME, cs) : '') : null, n.GLD != null ? 'GLD ' + nf(n.GLD, 0) + (n.CME != null ? ' em ' + nf(n.vGLD, cs) : '') : null].filter(Boolean).join(' · ') + (n.tot === maior ? ' · a maior' : ''));
+        b.on('click', (ev) => { ev.stopPropagation(); if (!o.dentro(n.v)) { o.redesenha(n.v); return; } apontar(n.v); el.querySelector('svg').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }); });
+    });
   }
 
   // sem a leitura do resto do dia: diz o motivo certo pelo relógio de Nova York (a leitura vale das 9h às 17h de lá: 11h ou 10h de Brasília)
@@ -1053,19 +1108,28 @@
     const guia = sv.append('line').attr('class', 'guia').attr('x1', m.l).attr('x2', W - m.r).attr('stroke', 'currentColor').attr('stroke-width', 1).attr('stroke-dasharray', '3 3').style('display', 'none');
     const cx = tip(el); cx.style.whiteSpace = 'normal'; cx.style.maxWidth = '240px'; cx.style.width = 'max-content';
     const some = () => { cx.hidden = true; guia.style('display', 'none'); };
-    const mostraEm = (ev) => { const [, py] = d3.pointer(ev, sv.node());
-      const perto = (lst, max) => lst.map((i) => ({ i, d: Math.abs(y(i.v) - py) })).filter((a) => a.d <= max).sort((a, b) => a.d - b.d)[0];
-      const a = perto(itens, 14) || perto(barras, 9); if (!a) return some();
+    const todos = [...itens, ...barras];
+    // sempre o nível mais perto do ponteiro (as paredes não "puxam" mais); o que estiver a menos de 2 pontos aparece junto
+    const abre = (py, ev) => { const a = todos.map((i) => ({ i, d: Math.abs(y(i.v) - py) })).filter((c) => c.d <= 14).sort((p, q) => p.d - q.d)[0]; if (!a) return some();
+      const juntos = [a.i, ...todos.filter((i) => i !== a.i && Math.abs(y(i.v) - y(a.i.v)) < 2)];
+      juntos.sort((p, q) => itens.includes(q) - itens.includes(p));   // o nome da parede vem primeiro
+      const linhas = [...new Set(juntos.flatMap((i, n) => (n ? i.linhas.filter((t) => !t.startsWith('preço agora')) : i.linhas)))];
       guia.attr('y1', y(a.i.v)).attr('y2', y(a.i.v)).style('display', null);
-      show(el, cx, ev, a.i.linhas);
+      show(el, cx, ev, linhas);
       Object.assign(cx.firstChild.style, { color: 'inherit', fontWeight: 700, fontSize: '15px' });   // o preço do nível em destaque
-      const [px, qy] = d3.pointer(ev, el), alt = cx.offsetHeight, larg = cx.offsetWidth;
-      cx.style.left = Math.max(0, Math.min(px + 12 + larg > el.clientWidth ? px - larg - 12 : px + 12, el.clientWidth - larg)) + 'px';
-      cx.style.top = Math.max(0, qy + 14 + alt > el.clientHeight ? qy - alt - 14 : qy + 14) + 'px'; };
-    sv.style('cursor', 'crosshair').on('pointermove', (ev) => { if (ev.pointerType === 'mouse') mostraEm(ev); })
+      const [px, qy] = d3.pointer(ev, el), alt = cx.offsetHeight, larg = cx.offsetWidth, no = sv.node();
+      const yg = no.getBoundingClientRect().top - el.getBoundingClientRect().top + y(a.i.v) * no.getBoundingClientRect().height / no.viewBox.baseVal.height;
+      cx.style.left = Math.max(0, Math.min(px + 16 + larg > el.clientWidth ? px - larg - 16 : px + 16, el.clientWidth - larg)) + 'px';
+      // a caixa nunca cobre a linha apontada: abaixo dela, ou acima se não couber
+      cx.style.top = Math.max(0, yg + 18 + alt > el.clientHeight ? yg - alt - 18 : yg + 18) + 'px'; };
+    const mostraEm = (ev) => abre(d3.pointer(ev, sv.node())[1], ev);
+    const apontar = (v) => { const r = sv.node().getBoundingClientRect(), k = r.height / sv.node().viewBox.baseVal.height;
+      abre(y(v), { clientX: r.left + r.width / 2, clientY: r.top + y(v) * k, target: sv.node() }); };
+    sv.style('cursor', 'crosshair').style('touch-action', 'manipulation').on('pointermove', (ev) => { if (ev.pointerType === 'mouse') mostraEm(ev); })
       .on('pointerleave', (ev) => { if (ev.pointerType === 'mouse') some(); }).on('click', mostraEm);
     if (el.__fora) document.removeEventListener('click', el.__fora);
     el.__fora = (ev) => { if (!el.contains(ev.target)) some(); }; document.addEventListener('click', el.__fora);   // toque fora do mapa fecha
+    return apontar;
   }
 
   // ---------------------------------------------------------------- ajuda: "Como ler" e explicações ficam escondidos; botão "?" em cada card e um geral no topo
