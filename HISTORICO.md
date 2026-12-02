@@ -462,3 +462,6 @@ Checklist de Estratégias virou gravação automática (mi_toques.json): itens a
 
 ## 30/11/2026 15h10: preços no cone
 Mouse ou toque no cone mostra hora, faixas de 80% e 50% e o preço daquela meia hora (ou o cone desde o preço atual).
+
+## 02/12/2026 05h30: publicação dos dados com nova tentativa
+A coleta de 05:20 falhou por erro 500 do GitHub ao gravar a branch dados. O passo agora tenta até 4 vezes (espera 8, 16 e 24 s) antes de falhar.
