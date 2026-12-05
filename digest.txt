@@ -1,0 +1,95 @@
+Data 05/12/2026 12:30 BRT. F&G 40.0, VIX pctil 85.0, DXY 20d 3.299%
+
+EURUSD: preço 1.08131 (1d 0.0%, 5d -1.09%, 20d -3.01%)
+  [σ] fonte: opções de balcão (DTCC, 43 negócios nas últimas 24 h); vol. 6.95% (normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 03/12 20h] abertura 1.08202; ±1σ 1.07702–1.08704; ±2σ 1.07205–1.09209; dia normal (metade dos dias) ±0.54σ = 0.0027087; 9 em 10 dias dentro de ±1.4σ
+  [SEMANA, FIXA] abertura 1.09411; ±1σ 1.08425–1.10406; ±2σ 1.07447–1.11411
+  [AGORA] preço 1.08131 = -0.14σ da abertura; máx. do dia 1.08589 (+0.77σ), mín. 1.07956 (-0.49σ)
+  [LATERALIDADE] em 3751 dias: 24.2% estreitos, 15.1% largos. Ontem foi estreito (65% do normal): chance de hoje ser estreito 28.3% (média 24.2%). Dia da semana e semana do mês não mudam nada.
+  [RESTO DO DIA] Ásia+Londres andaram 1.4σ: muito (resto tende a ser grande).
+  regime 26 semanas: DXY corr -0.94; EUA 2a corr -0.33; EUA 10a corr -0.19; Juro real 10a corr -0.36
+  [OPÇÕES] o σ vem das opções de balcão (DTCC, negócios das últimas 24 h); sem paredes neste ativo.
+
+GBPUSD: preço 1.29658 (1d 0.0%, 5d -0.99%, 20d -2.97%)
+  [σ] fonte: opções de balcão (DTCC, 33 negócios nas últimas 24 h); vol. 7.63% (normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 03/12 20h] abertura 1.29737; ±1σ 1.29071–1.30406; ±2σ 1.28408–1.31079; dia normal (metade dos dias) ±0.57σ = 0.0038118; 9 em 10 dias dentro de ±1.5σ
+  [SEMANA, FIXA] abertura 1.30999; ±1σ 1.29783–1.32226; ±2σ 1.28579–1.33465
+  [AGORA] preço 1.29658 = -0.12σ da abertura; máx. do dia 1.30113 (+0.56σ), mín. 1.29192 (-0.82σ)
+  [LATERALIDADE] em 3745 dias: 27.0% estreitos, 16.9% largos. Ontem foi estreito (52% do normal): chance de hoje ser estreito 35.0% (média 27.0%). Dia da semana e semana do mês não mudam nada.
+  [RESTO DO DIA] Ásia+Londres andaram 1.44σ: muito (resto tende a ser grande).
+  [OPÇÕES] o σ vem das opções de balcão (DTCC, negócios das últimas 24 h); sem paredes neste ativo.
+
+USDJPY: preço 160.935 (1d 0.01%, 5d 0.87%, 20d 1.73%)
+  [σ] fonte: opções de balcão (DTCC, 31 negócios nas últimas 24 h); vol. 7.42% (abaixo do normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 03/12 20h] abertura 160.87; ±1σ 159.89–161.856; ±2σ 158.916–162.848; dia normal (metade dos dias) ±0.43σ = 0.42321; 9 em 10 dias dentro de ±1.2σ
+  [SEMANA, FIXA] abertura 159.49; ±1σ 158.246–160.744; ±2σ 157.011–162.008
+  [AGORA] preço 160.935 = +0.07σ da abertura; máx. do dia 161.166 (+0.30σ), mín. 160.367 (-0.51σ)
+  [LATERALIDADE] em 3746 dias: 30.2% estreitos, 17.1% largos. Ontem foi normal (128% do normal): chance de hoje ser estreito 30.2% (média 30.2%). Dia da semana e semana do mês não mudam nada.
+  [RESTO DO DIA] Ásia+Londres andaram 0.83σ: normal.
+  regime 26 semanas: DXY corr 0.75; EUA 2a corr 0.2; EUA 10a corr 0.02; Juro real 10a corr 0.14
+  [OPÇÕES] CME, boletim de 2026-12-03, fixas até o próximo boletim, referência sem teste: call wall 161.417; put wall 160.126. Call grande fora da faixa (entre 1σ e 2σ da semana, mais contratos que a call wall): 162.73 (2985 contratos). Put grande fora da faixa (entre 1σ e 2σ da semana, mais contratos que a put wall): 158.855 (10261 contratos), 159.488 (4114 contratos).
+
+USDCHF: preço 0.85286 (1d 0.0%, 5d 1.94%, 20d 4.09%)
+  [σ] fonte: opções de balcão (DTCC, 20 negócios nas últimas 24 h); vol. 9.6% (acima do normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 03/12 20h] abertura 0.8511; ±1σ 0.84597–0.85626; ±2σ 0.84087–0.86146; dia normal (metade dos dias) ±0.54σ = 0.0027837; 9 em 10 dias dentro de ±1.37σ
+  [SEMANA, FIXA] abertura 0.83592; ±1σ 0.82609–0.84587; ±2σ 0.81637–0.85594
+  [AGORA] preço 0.85286 = +0.34σ da abertura; máx. do dia 0.8545 (+0.66σ), mín. 0.849 (-0.41σ)
+  [LATERALIDADE] em 3751 dias: 23.9% estreitos, 15.0% largos. Ontem foi normal (98% do normal): chance de hoje ser estreito 23.9% (média 23.9%). Dia da semana e semana do mês não mudam nada.
+  [RESTO DO DIA] Ásia+Londres andaram 1.05σ: normal.
+  regime 26 semanas: DXY corr 0.77; EUA 2a corr 0.58; EUA 10a corr 0.41; Juro real 10a corr 0.56
+  [OPÇÕES] o σ vem das opções de balcão (DTCC, negócios das últimas 24 h); sem paredes neste ativo.
+
+XAUUSD: preço 3758.7 (1d 0.64%, 5d 3.95%, 20d -8.77%)
+  [σ] fonte: índice GVZ (Cboe); vol. 30.26% (bem acima do normal). 
+  [DIA, FIXO desde a abertura qui 03/12 20h] abertura 3734.66; faixa em que o preço NÃO SAI por nenhum dos dois lados: em 80% das sessões 3633.53–3838.6; em 95% 3575.15–3901.29; dia normal (50%) 3669.55–3800.93
+  [SEMANA, FIXA] abertura 3657.98; ±1σ 3497.84–3825.45; ±2σ 3344.71–4000.59
+  [AGORA] preço 3758.7 = +0.36σ da abertura; máx. do dia 3796.95 (+0.93σ), mín. 3630.14 (-1.59σ)
+  [LATERALIDADE] em 3641 dias: 31.0% estreitos, 19.2% largos. Ontem foi normal (105% do normal): chance de hoje ser estreito 31.0% (média 31.0%). Dia da semana e semana do mês não mudam nada.
+  [RESTO DO DIA] Ásia+Londres andaram 1.89σ: muito (resto tende a ser grande).
+  regime 26 semanas: DXY corr -0.35; EUA 2a corr 0.05; EUA 10a corr 0.05; Juro real 10a corr -0.03
+  [OPÇÕES] CME, boletim de 2026-12-03, fixas até o próximo boletim, referência sem teste: call wall 3775.1 (ROMPIDA; 2ª call wall 3875.1); put wall 3675.1 (ROMPIDA; 2ª put wall 3625.1). Call grande fora da faixa (entre 1σ e 2σ da semana, mais contratos que a call wall): 3975.1 (5136 contratos). Put grande fora da faixa (entre 1σ e 2σ da semana, mais contratos que a put wall): 3475.1 (4770 contratos). Complemento GLD (foto de 04/12 12:00): call wall só do GLD em 3820.8; put wall só do GLD em 3711.7.
+
+NAS100: preço 26895.4 (1d -2.59%, 5d 0.63%, 20d 1.0%)
+  [σ] fonte: índice VXN (Cboe); vol. 30.33% (bem acima do normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [FAIXA, a partir do preço de agora 26895.4 (sem abertura fixa)] dia ±1σ 26386.4–27414.2; ±2σ 25887.0–27943.0; semana ±1σ 25770.6–28069.3; ±2σ 24692.8–29294.5
+
+Radar institucional e juros: Liquidez líquida Fed 5792.168 (20d -0.383%, pctil 1a 47.0); VIX ÷ VIX 3 meses 0.961 (20d -0.142p.p., pctil 1a 85.0); MOVE (vol. de Treasuries) 90.43 (20d -3.675%, pctil 1a 77.0); Condições financeiras (NFCI) -0.407 (20d 0.049p.p., pctil 1a 100.0); US2Y 4.86 (20d 0.25p.p., pctil 1a 98.0); US10Y 5.08 (20d 0.13p.p., pctil 1a 90.0); Juro real 10a 2.95 (20d 0.3p.p., pctil 1a 100.0); Spread 2a EUA−Alemanha 1.76 (20d 0.19p.p., pctil 1a 99.0)
+Últimos dados oficiais dos EUA (período de referência): Non-Farm Employment Change 2026-11 = -6.0K; Unemployment Rate 2026-11 = 4.0%; Average Hourly Earnings m/m 2026-11 = 0.21%; CPI m/m 2026-10 = 0.35%; Core CPI m/m 2026-10 = 0.296%; CPI y/y 2026-10 = 3.913%; PPI m/m 2026-10 = 0.348%; Core PPI m/m 2026-10 = 0.326%; Unemployment Claims 2026-11-28 = 181.0K; Retail Sales m/m 2026-10 = 0.212%; Core Retail Sales m/m 2026-10 = 0.628%; Core PCE Price Index m/m 2026-10 = 0.293%; JOLTS Job Openings 2026-10 = 7.739M; Advance GDP q/q 2026-07 = 4.3%
+
+Red folder da semana (BRT):
+  2026-11-29 22:05 JPY BOJ Gov Ueda Speaks prev  ant 
+  2026-12-02 04:30 CHF CPI m/m prev -0.2% ant 0.2%
+  2026-12-04 10:30 USD Average Hourly Earnings m/m prev 0.3% ant 0.4%
+  2026-12-04 10:30 USD Non-Farm Employment Change prev 92K ant 165K
+  2026-12-04 10:30 USD Unemployment Rate prev 4.1% ant 4.1%
+Manchetes:
+  [Cryptonews.net] Stablecoin demand lowers U.S. Treasury yields and lifts the dollar: BIS paper
+  [Nasdaq] 3 Tips to Boost Your Retirement Savings in 2027
+  [FT] Bitcoin plunges below $42,000 on fears AI could crack its security
+  [Foreign Policy Journal] Palantir (NASDAQ: PLTR) Insiders Send Mixed Signals As CTO Sells And Co-Founder Buys Big
+  [Morningstar] ILLR SHAREHOLDER ACTION REMINDER: Faruqi & Faruqi, LLP Reminds Triller (NASDAQ: ILLR) Investors of Securities Class Action Lawsuit Deadline on December 14, 2026
+  [FOREX.com] Crypto Outlook: Are Security Risks Becoming a Relevant Concern?
+  [Yahoo Finance] META_TITLE_QUOTE
+  [Nasdaq] Warren Buffett's Best Advice for a Market Correction
+  [ChartMill] Meta Platforms (NASDAQ:META) Fits the GARP Growth-at-a-Reasonable-Price Profile
+  [Foreign Policy Journal] AST SpaceMobile (NASDAQ: ASTS) Faces $6 Billion Funding Gap As Analyst Backs Rocket Lab (NASDAQ: RKLB) Over Space Rival
+  [ChartMill] Repligen (NASDAQ:RGEN): Strong Growth Meets a High-Quality Technical Setup
+  [Seeking Alpha] Treasury Yields Snapshot: December 4, 2026
+  [Nasdaq] Here's What $10,000 in Energy Transfer Would Pay You in 2027
+  [Nasdaq] This Was the Best-Performing Asset Class in November
+  [Mining.com] Gold price drop draws some Indian buyers back, others wait for deeper fall
+  [Foreign Policy Journal] Rocket Lab (NASDAQ: RKLB) Stock Could Reach $80 By 2030 As Iridium Deal Reshapes Its Earnings Picture
+  [Nasdaq] NVIDIA Delays Quarterly Filing Following Internal Review
+  [Africanews] Outgoing ECB chief Lagarde named World Economic Forum chief
+  [FT] How Buffett’s outperformance peaked and faded
+  [Nasdaq] Is Nvidia Stock a Buy Below $140?
+  [Nasdaq] 4 Dividend Stocks With Higher Yields Than Coca-Cola
+  [FXEmpire] Nasdaq 100 Forecast: AI Selloff Raises Risk of a Drop to 23,500
+  [Morning Brew] 23-hour-per-day stock trading starts tomorrow
+  [Dealroom] Anthropic to join Nasdaq-100, triggering up to $12B in buying
+  [FT] How long can investors continue to buy the dip?
+  [FT] Airtel Money shows London still has emerging-market pull
+  [FT] Does the AI panic mean it’s time to stash cash under the mattress?
+  [FT] It’s time to abolish stamp duty — a 300-year-old drag on growth
+  [FT] Global pension plans shift away from US assets
+  [FT] Warren Buffett and the triumph of the casino
