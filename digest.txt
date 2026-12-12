@@ -1,0 +1,102 @@
+Data 12/12/2026 16:35 BRT. F&G 24.0, VIX pctil 86.0, DXY 20d 2.268%
+
+EURUSD: preço 1.07619 (1d -0.05%, 5d -0.54%, 20d -2.4%)
+  [σ] fonte: opções de balcão (DTCC, 169 negócios nas últimas 24 h); vol. 7.46% (acima do normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 10/12 20h] abertura 1.07654; ±1σ 1.07157–1.08154; ±2σ 1.06662–1.08656; dia normal (metade dos dias) ±0.54σ = 0.0026949; 9 em 10 dias dentro de ±1.4σ
+  [SEMANA, FIXA] abertura 1.08262; ±1σ 1.07139–1.09396; ±2σ 1.06028–1.10543
+  [AGORA] preço 1.07619 = -0.07σ da abertura; máx. do dia 1.08519 (+1.73σ), mín. 1.07631 (-0.05σ)
+  [LATERALIDADE] em 3751 dias: 24.2% estreitos, 15.1% largos. Ontem foi normal (135% do normal): chance de hoje ser estreito 24.2% (média 24.2%). Dia da semana e semana do mês não mudam nada.
+  [RESTO DO DIA] Ásia+Londres andaram 2.65σ: muito (resto tende a ser grande).
+  regime 26 semanas: DXY corr -0.94; EUA 2a corr -0.31; EUA 10a corr -0.17; Juro real 10a corr -0.35
+  [OPÇÕES] o σ vem das opções de balcão (DTCC, negócios das últimas 24 h); sem paredes neste ativo.
+
+GBPUSD: preço 1.29179 (1d 0.0%, 5d -0.61%, 20d -2.03%)
+  [σ] fonte: opções de balcão (DTCC, 24 negócios nas últimas 24 h); vol. 7.16% (normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 10/12 20h] abertura 1.29106; ±1σ 1.28525–1.2969; ±2σ 1.27947–1.30276; dia normal (metade dos dias) ±0.57σ = 0.0033232; 9 em 10 dias dentro de ±1.5σ
+  [SEMANA, FIXA] abertura 1.2986; ±1σ 1.28559–1.31174; ±2σ 1.27271–1.32502
+  [AGORA] preço 1.29179 = +0.13σ da abertura; máx. do dia 1.29734 (+1.08σ), mín. 1.28979 (-0.22σ)
+  [LATERALIDADE] em 3745 dias: 27.0% estreitos, 16.9% largos. Ontem foi normal (133% do normal): chance de hoje ser estreito 27.0% (média 27.0%). Dia da semana e semana do mês não mudam nada.
+  [RESTO DO DIA] Ásia+Londres andaram 1.35σ: muito (resto tende a ser grande).
+  [OPÇÕES] o σ vem das opções de balcão (DTCC, negócios das últimas 24 h); sem paredes neste ativo.
+
+USDJPY: preço 161.56 (1d 0.03%, 5d 0.49%, 20d 1.12%)
+  [σ] fonte: opções de balcão (DTCC, 80 negócios nas últimas 24 h); vol. 6.82% (bem abaixo do normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 10/12 20h] abertura 161.534; ±1σ 160.845–162.226; ±2σ 160.158–162.922; dia normal (metade dos dias) ±0.43σ = 0.29735; 9 em 10 dias dentro de ±1.2σ
+  [SEMANA, FIXA] abertura 160.696; ±1σ 158.837–162.577; ±2σ 157.0–164.479
+  [AGORA] preço 161.56 = +0.04σ da abertura; máx. do dia 161.709 (+0.25σ), mín. 160.956 (-0.84σ)
+  [LATERALIDADE] em 3746 dias: 30.2% estreitos, 17.1% largos. Ontem foi normal (118% do normal): chance de hoje ser estreito 30.2% (média 30.2%). Dia da semana e semana do mês não mudam nada.
+  [RESTO DO DIA] Ásia+Londres andaram 2.87σ: muito (resto tende a ser grande).
+  regime 26 semanas: DXY corr 0.76; EUA 2a corr 0.2; EUA 10a corr 0.02; Juro real 10a corr 0.14
+  [OPÇÕES] CME, boletim de 2026-12-10, fixas até o próximo boletim, referência sem teste: call wall 162.605; put wall 160.024. Nenhuma call grande fora da faixa. Put grande fora da faixa (entre 1σ e 2σ da semana, mais contratos que a put wall): 158.764 (12663 contratos).
+
+USDCHF: preço 0.8625 (1d 0.0%, 5d 1.22%, 20d 2.69%)
+  [σ] fonte: opções de balcão (DTCC, 14 negócios nas últimas 24 h); vol. 7.9% (normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura sex 11/12 20h] abertura 0.863; ±1σ 0.85872–0.86731; ±2σ 0.85445–0.87163; dia normal (metade dos dias) ±0.54σ = 0.0023225; 9 em 10 dias dentro de ±1.37σ
+  [SEMANA, FIXA] abertura 0.85264; ±1σ 0.84164–0.86379; ±2σ 0.83078–0.87508
+  [AGORA] preço 0.8625 = -0.12σ da abertura; máx. do dia 0.863 (+0.00σ), mín. 0.863 (+0.00σ)
+  [LATERALIDADE] em 3751 dias: 23.9% estreitos, 15.0% largos. Ontem foi largo (247% do normal): chance de hoje ser estreito 19.0% (média 23.9%). Dia da semana e semana do mês não mudam nada.
+  regime 26 semanas: DXY corr 0.75; EUA 2a corr 0.54; EUA 10a corr 0.39; Juro real 10a corr 0.55
+  [OPÇÕES] o σ vem das opções de balcão (DTCC, negócios das últimas 24 h); sem paredes neste ativo.
+
+XAUUSD: preço 3721.3 (1d 1.05%, 5d -1.05%, 20d -4.42%)
+  [σ] fonte: índice GVZ (Cboe); vol. 29.47% (acima do normal). 
+  [DIA, FIXO desde a abertura qui 10/12 20h] abertura 3682.73; faixa em que o preço NÃO SAI por nenhum dos dois lados: em 80% das sessões 3573.28–3795.53; em 95% 3514.85–3858.63; dia normal (50%) 3612.65–3754.17
+  [SEMANA, FIXA] abertura 3797.94; ±1σ 3639.46–3963.32; ±2σ 3487.59–4135.91
+  [AGORA] preço 3721.3 = +0.54σ da abertura; máx. do dia 3740.58 (+0.80σ), mín. 3640.39 (-0.59σ)
+  [LATERALIDADE] em 3641 dias: 31.0% estreitos, 19.2% largos. Ontem foi normal (122% do normal): chance de hoje ser estreito 31.0% (média 31.0%). Dia da semana e semana do mês não mudam nada.
+  [RESTO DO DIA] Ásia+Londres andaram 1.39σ: muito (resto tende a ser grande).
+  regime 26 semanas: DXY corr -0.24; EUA 2a corr 0.15; EUA 10a corr 0.1; Juro real 10a corr 0.06
+  [OPÇÕES] CME, boletim de 2026-12-10, fixas até o próximo boletim, referência sem teste: call wall 3777.3; put wall 3577.3. Call grande fora da faixa (entre 1σ e 2σ da semana, mais contratos que a call wall): 3977.3 (6051 contratos). Put grande fora da faixa (entre 1σ e 2σ da semana, mais contratos que a put wall): 3477.3 (5574 contratos). Complemento GLD (foto de 11/12 12:00): call wall só do GLD em 3821.5; put wall só do GLD em 3712.3 (rompida); 2ª put wall só do GLD em 3603.1.
+
+NAS100: preço 26312.8 (1d 1.28%, 5d -2.17%, 20d -6.99%)
+  [σ] fonte: índice VXN (Cboe); vol. 31.02% (bem acima do normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [FAIXA, a partir do preço de agora 26312.8 (sem abertura fixa)] dia ±1σ 25803.7–26832.1; ±2σ 25304.3–27361.6; semana ±1σ 25187.9–27488.1; ±2σ 24111.0–28715.8
+
+Radar institucional e juros: Liquidez líquida Fed 5917.437 (20d 1.581%, pctil 1a 89.0); VIX ÷ VIX 3 meses 0.96 (20d 0.028p.p., pctil 1a 83.0); MOVE (vol. de Treasuries) 87.59 (20d -11.013%, pctil 1a 75.0); Condições financeiras (NFCI) -0.422 (20d 0.019p.p., pctil 1a 100.0); US2Y 4.74 (20d -0.12p.p., pctil 1a 86.0); US10Y 4.88 (20d -0.22p.p., pctil 1a 76.0); Juro real 10a 2.79 (20d -0.07p.p., pctil 1a 88.0); Spread 2a EUA−Alemanha 1.77 (20d -0.01p.p., pctil 1a 98.0)
+Últimos dados oficiais dos EUA (período de referência): Non-Farm Employment Change 2026-11 = -6.0K; Unemployment Rate 2026-11 = 4.0%; Average Hourly Earnings m/m 2026-11 = 0.21%; CPI m/m 2026-11 = -0.083%; Core CPI m/m 2026-11 = 0.245%; CPI y/y 2026-11 = 3.677%; PPI m/m 2026-10 = 0.348%; Core PPI m/m 2026-10 = 0.326%; Unemployment Claims 2026-12-05 = 193.0K; Retail Sales m/m 2026-10 = 0.212%; Core Retail Sales m/m 2026-10 = 0.628%; Core PCE Price Index m/m 2026-10 = 0.293%; JOLTS Job Openings 2026-10 = 7.739M; Advance GDP q/q 2026-07 = 4.3%
+
+Red folder da semana (BRT):
+  2026-12-07 10:30 EUR ECB President-Designate Hernandez de Cos Speaks prev  ant 
+  2026-12-09 16:00 USD Federal Funds Rate prev 4.25% ant 4.00%
+  2026-12-09 16:00 USD FOMC Economic Projections prev  ant 
+  2026-12-09 16:00 USD FOMC Statement prev  ant 
+  2026-12-09 16:30 USD FOMC Press Conference prev  ant 
+  2026-12-10 05:30 CHF SNB Monetary Policy Assessment prev  ant 
+  2026-12-10 05:30 CHF SNB Policy Rate prev 0.00% ant 0.00%
+  2026-12-10 06:00 CHF SNB Press Conference prev  ant 
+  2026-12-10 10:30 USD Core CPI m/m prev 0.2% ant 0.3%
+  2026-12-10 10:30 USD Core CPI y/y prev 2.9% ant 2.6%
+  2026-12-10 10:30 USD CPI m/m prev -0.1% ant 0.4%
+  2026-12-10 10:30 USD CPI y/y prev 3.7% ant 3.7%
+  2026-12-11 04:00 GBP GDP m/m prev 0.1% ant 0.2%
+Manchetes:
+  [Crypto Briefing] Nasdaq and other US exchanges move to 23-hour trading with new overnight session
+  [Barchart.com] ANT Stock Faces a $35 Billion Test Before Joining the Nasdaq-100. Here’s Why December 15 Matters More Than December 21.
+  [FOREX.com] Weekly Equities Outlook: Oracle, Micron Technology & Nike
+  [Benzinga] Anthropic Stock in Focus as OpenAI Launches GPT-6.3 Astra and Nasdaq 100 Inclusion Nears
+  [Nasdaq] AppLovin Targets 2027 Ad Model Breakthrough After Early Results Lift Growth
+  [FOREX.com] EUR/USD weekly outlook: ECB hike in focus after eighth straight weekly loss
+  [TradingView] Technical Analysis of Leverage Shares 2X Long GRAB Daily ETF (NASDAQ:GRAG)
+  [Nasdaq] 3 Dividend Stocks to Buy Before 2026 Ends
+  [Nasdaq] Bear Market Worries Are Growing on Wall Street. Here's the 1 Portfolio Move History Says Is Key Right Now.
+  [Barron's] Anthropic Is Joining the Nasdaq 100—and CoreWeave Is Getting the Boot
+  [Nasdaq] Berkshire Hathaway Loves This Sector. Ordinary Investors Should Probably Avoid It.
+  [Beinsure] ECB targets 2029 digital euro launch with proposed €3,000 holding limit
+  [Nacionale] Why is CoreWeave leaving the Nasdaq-100? Its market value shrank below the cut, six months after it joined
+  [Clarin.com] Federal Reserve retirement savings data shows 7% of U.S. families have $1 million or more: How they did it
+  [Mugglehead Investment Magazine] Nasdaq-100 to add Anthropic and drop CoreWeave on Dec. 21
+  [Nasdaq] Not Alphabet. Not Microsoft. Here’s My Top Cloud Stock for 2027.
+  [Nasdaq] Butler National Q2 Earnings Call Highlights
+  [Nasdaq] Is Birkenstock’s Inventory Problem Overshadowing Its Long-Term Growth Potential?
+  [PrimeXBT] USDJPY Stalls Below ¥162 as BoJ, ECB and BoE Prepare to Hike in the Same Week
+  [The Globe and Mail] CoreWeave Stock Gets Kicked Out of the Nasdaq-100 Just Six Months After Joining
+  [Nasdaq] Social Security’s Maximum Benefit Will Increase in 2027. Here’s Who Qualifies
+  [Bloomberg] Watch Nasdaq CEO Pushes for Global Effort to Fight Fraud
+  [Nasdaq] Lakeland: 3 Key Takeaways for Long-Term Investors
+  [Nasdaq] This Unstoppable Cybersecurity ETF Has Obliterated the S&P 500 in 2026, but Is It Still a Buy Heading Into 2027?
+  [Nasdaq] Mitek: 3 Key Takeaways for Long-Term Investors
+  [Nasdaq] Mastercard's $16 Billion Buyback Signals Confidence as Interest Rates Rise
+  [Nasdaq] Methode Electronics: 3 Key Takeaways for Long-Term Investors
+  [FT] Iran expands attacks to throttle Gulf oil exports
+  [Nasdaq] Uranium Energy: 3 Key Takeaways for Long-Term Investors
+  [Nasdaq] Best 5 Tech ETFs to Buy for 2027
