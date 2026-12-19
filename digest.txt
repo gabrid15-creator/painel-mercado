@@ -1,0 +1,100 @@
+Data 19/12/2026 08:55 BRT. F&G 40.0, VIX pctil 49.0, DXY 20d 2.3%
+
+EURUSD: preço 1.06689 (1d 0.0%, 5d -0.69%, 20d -2.2%)
+  [σ] fonte: opções de balcão (DTCC, 53 negócios nas últimas 24 h); vol. 6.11% (normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 17/12 20h] abertura 1.07308; ±1σ 1.0663–1.0799; ±2σ 1.05957–1.08677; dia normal (metade dos dias) ±0.54σ = 0.0036783; 9 em 10 dias dentro de ±1.4σ
+  [SEMANA, FIXA] abertura 1.07905; ±1σ 1.06782–1.0904; ±2σ 1.0567–1.10187
+  [AGORA] preço 1.06689 = -0.91σ da abertura; máx. do dia 1.07481 (+0.25σ), mín. 1.06667 (-0.95σ)
+  [LATERALIDADE] em 3751 dias: 24.2% estreitos, 15.1% largos. Ontem foi largo (149% do normal): chance de hoje ser estreito 18.0% (média 24.2%). Dia da semana e semana do mês não mudam nada.
+  regime 26 semanas: DXY corr -0.95; EUA 2a corr -0.27; EUA 10a corr -0.13; Juro real 10a corr -0.32
+  [OPÇÕES] o σ vem das opções de balcão (DTCC, negócios das últimas 24 h); sem paredes neste ativo.
+
+GBPUSD: preço 1.2772 (1d 0.0%, 5d -0.6%, 20d -2.02%)
+  [σ] fonte: opções de balcão (DTCC, 19 negócios nas últimas 24 h); vol. 6.6% (normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 17/12 20h] abertura 1.27899; ±1σ 1.27175–1.28627; ±2σ 1.26455–1.29359; dia normal (metade dos dias) ±0.57σ = 0.0041446; 9 em 10 dias dentro de ±1.5σ
+  [SEMANA, FIXA] abertura 1.29206; ±1σ 1.28012–1.30411; ±2σ 1.26829–1.31627
+  [AGORA] preço 1.2772 = -0.25σ da abertura; máx. do dia 1.28174 (+0.38σ), mín. 1.27641 (-0.36σ)
+  [LATERALIDADE] em 3745 dias: 27.0% estreitos, 16.9% largos. Ontem foi normal (127% do normal): chance de hoje ser estreito 27.0% (média 27.0%). Dia da semana e semana do mês não mudam nada.
+  [OPÇÕES] o σ vem das opções de balcão (DTCC, negócios das últimas 24 h); sem paredes neste ativo.
+
+USDJPY: preço 161.496 (1d 0.01%, 5d 0.06%, 20d 1.61%)
+  [σ] fonte: opções de balcão (DTCC, 17 negócios nas últimas 24 h); vol. 4.89% (bem abaixo do normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 17/12 20h] abertura 161.494; ±1σ 160.665–162.327; ±2σ 159.84–163.165; dia normal (metade dos dias) ±0.43σ = 0.35782; 9 em 10 dias dentro de ±1.2σ
+  [SEMANA, FIXA] abertura 161.43; ±1σ 159.873–163.002; ±2σ 158.331–164.589
+  [AGORA] preço 161.496 = +0.00σ da abertura; máx. do dia 161.874 (+0.46σ), mín. 160.774 (-0.87σ)
+  [LATERALIDADE] em 3746 dias: 30.2% estreitos, 17.1% largos. Ontem foi estreito (69% do normal): chance de hoje ser estreito 41.1% (média 30.2%). Dia da semana e semana do mês não mudam nada.
+  regime 26 semanas: DXY corr 0.76; EUA 2a corr 0.18; EUA 10a corr -0.0; Juro real 10a corr 0.12
+  [OPÇÕES] CME, boletim de 2026-12-16, fixas até o próximo boletim, referência sem teste: call wall 162.485; put wall 161.185 (ROMPIDA; sem outra dentro de 1σ semanal). Nenhuma call grande fora da faixa. Put grande fora da faixa (entre 1σ e 2σ da semana, mais contratos que a put wall): 159.906 (8984 contratos).
+
+USDCHF: preço 0.86678 (1d -0.01%, 5d 0.49%, 20d 3.09%)
+  [σ] fonte: opções de balcão (DTCC, 13 negócios nas últimas 24 h); vol. 8.28% (normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 17/12 20h] abertura 0.86655; ±1σ 0.86158–0.87155; ±2σ 0.85664–0.87657; dia normal (metade dos dias) ±0.54σ = 0.0026953; 9 em 10 dias dentro de ±1.37σ
+  [SEMANA, FIXA] abertura 0.86266; ±1σ 0.85313–0.8723; ±2σ 0.8437–0.88205
+  [AGORA] preço 0.86678 = +0.05σ da abertura; máx. do dia 0.87027 (+0.74σ), mín. 0.86478 (-0.36σ)
+  [LATERALIDADE] em 3751 dias: 23.9% estreitos, 15.0% largos. Ontem foi normal (105% do normal): chance de hoje ser estreito 23.9% (média 23.9%). Dia da semana e semana do mês não mudam nada.
+  regime 26 semanas: DXY corr 0.75; EUA 2a corr 0.5; EUA 10a corr 0.32; Juro real 10a corr 0.48
+  [OPÇÕES] o σ vem das opções de balcão (DTCC, negócios das últimas 24 h); sem paredes neste ativo.
+
+XAUUSD: preço 3657.6 (1d -1.07%, 5d -1.76%, 20d -1.01%)
+  [σ] fonte: índice GVZ (Cboe); vol. 27.12% (acima do normal). 
+  [DIA, FIXO desde a abertura qui 17/12 20h] abertura 3696.98; faixa em que o preço NÃO SAI por nenhum dos dois lados: em 80% das sessões 3598.76–3797.88; em 95% 3545.81–3854.6; dia normal (50%) 3633.97–3761.09
+  [SEMANA, FIXA] abertura 3731.29; ±1σ 3579.57–3889.44; ±2σ 3434.02–4054.29
+  [AGORA] preço 3657.6 = -0.61σ da abertura; máx. do dia 3711.2 (+0.22σ), mín. 3624.09 (-1.14σ)
+  [LATERALIDADE] em 3641 dias: 31.0% estreitos, 19.2% largos. Ontem foi normal (81% do normal): chance de hoje ser estreito 31.0% (média 31.0%). Dia da semana e semana do mês não mudam nada.
+  regime 26 semanas: DXY corr -0.26; EUA 2a corr 0.13; EUA 10a corr 0.09; Juro real 10a corr 0.06
+  [OPÇÕES] CME, boletim de 2026-12-16, fixas até o próximo boletim, referência sem teste: call wall 3729.1; put wall 3479.1. Call grande fora da faixa (entre 1σ e 2σ da semana, mais contratos que a call wall): 3779.1 (7663 contratos), 3849.1 (5039 contratos), 3859.1 (4689 contratos), 3879.1 (5138 contratos). Nenhuma put grande fora da faixa. Complemento GLD (foto de 18/12 12:00): call wall só do GLD em 3711.7; put wall só do GLD em 3602.5.
+
+NAS100: preço 27826.8 (1d 1.53%, 5d 5.75%, 20d 4.94%)
+  [σ] fonte: índice VXN (Cboe); vol. 23.53% (normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [FAIXA, a partir do preço de agora 27826.8 (sem abertura fixa)] dia ±1σ 27417.3–28242.3; ±2σ 27013.9–28664.0; semana ±1σ 26919.6–28764.5; ±2σ 26042.0–29733.9
+
+Radar institucional e juros: Liquidez líquida Fed 5805.778 (20d -0.243%, pctil 1a 51.0); VIX ÷ VIX 3 meses 0.857 (20d -0.195p.p., pctil 1a 39.0); MOVE (vol. de Treasuries) 87.04 (20d -9.371%, pctil 1a 73.0); Condições financeiras (NFCI) -0.518 (20d -0.059p.p., pctil 1a 51.0); US2Y 4.81 (20d 0.05p.p., pctil 1a 94.0); US10Y 4.98 (20d -0.06p.p., pctil 1a 84.0); Juro real 10a 2.84 (20d -0.04p.p., pctil 1a 90.0); Spread 2a EUA−Alemanha 1.78 (20d 0.16p.p., pctil 1a 98.0)
+Últimos dados oficiais dos EUA (período de referência): Non-Farm Employment Change 2026-11 = -6.0K; Unemployment Rate 2026-11 = 4.0%; Average Hourly Earnings m/m 2026-11 = 0.21%; CPI m/m 2026-11 = -0.083%; Core CPI m/m 2026-11 = 0.245%; CPI y/y 2026-11 = 3.677%; PPI m/m 2026-11 = -0.125%; Core PPI m/m 2026-11 = 0.443%; Unemployment Claims 2026-12-12 = 181.0K; Retail Sales m/m 2026-11 = 0.006%; Core Retail Sales m/m 2026-11 = 0.012%; Core PCE Price Index m/m 2026-10 = 0.293%; JOLTS Job Openings 2026-10 = 7.739M; Advance GDP q/q 2026-07 = 4.3%
+
+Red folder da semana (BRT):
+  2026-12-15 04:00 GBP Unemployment Rate prev 4.6% ant 4.6%
+  2026-12-15 10:30 USD Core PPI m/m prev 0.2% ant 0.3%
+  2026-12-15 10:30 USD PPI m/m prev -0.1% ant 0.3%
+  2026-12-16 04:00 GBP CPI y/y prev 3.7% ant 3.6%
+  2026-12-16 10:30 USD Core Retail Sales m/m prev -0.1% ant 0.6%
+  2026-12-16 10:30 USD Retail Sales m/m prev 0.0% ant 0.2%
+  2026-12-17 09:00 GBP Monetary Policy Summary prev  ant 
+  2026-12-17 09:00 GBP MPC Official Bank Rate Votes prev 5-0-4 ant 9-0-0
+  2026-12-17 09:00 GBP Official Bank Rate prev 4.25% ant 4.00%
+  2026-12-17 10:15 EUR Main Refinancing Rate prev 2.90% ant 2.65%
+  2026-12-17 10:15 EUR Monetary Policy Statement prev  ant 
+  2026-12-17 10:45 EUR ECB Press Conference prev  ant 
+  2026-12-17 23:53 JPY BOJ Policy Rate prev <1.50% ant <1.25%
+  2026-12-17 23:53 JPY Monetary Policy Statement prev  ant 
+  2026-12-18 03:30 JPY BOJ Press Conference prev  ant 
+Manchetes:
+  [FT] Chart of the Week: Lacklustre market returns in a volatile year
+  [FT] Germany’s Diehl family enters race for TK Elevator business
+  [FT] Tidings from ‘A Christmas Carol’ for the IPO market
+  [FT] Car finance fiasco gives banks an unwanted Christmas gift
+  [FT] Anthropic analysts take many paths to non-enlightenment
+  [FT] The FT stock picking game reaches a thrilling conclusion
+  [FT] US soldier who bet on Maduro capture convicted in Polymarket trading case
+  [FT] US stocks extend gains after one-day surge
+  [FT] Citi duped by staff to take on client owned by sanctioned bank, US alleges
+  [FT] Robinhood users trading with Grok AI can opt out of human controls
+  [FT] It is back to basics for investors
+  [FT] Directors’ Deals: Metlen chair increases family stake
+  [FT] Germany’s MTU considers counter-offer for UK aerospace group Melrose
+  [FT] Today in market democratisation: uninhibited Grok day-trading
+  [BCE] Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)
+  [FT] Wealth managers fail to beat ‘simple portfolio’ despite high fees
+  [FT] Scott Bessent’s ‘stealth QE’ is going into overdrive
+  [FT] Aluminium market squeeze hits manufacturers despite global surplus
+  [FT] What the G20 actually had to say about climate and clean energy
+  [FT] When it comes to stocks, ‘growth’ and ‘value’ are just labels
+  [BCE] ECB wage tracker at 2.7% in 2027
+  [FT] Bank of Japan raises rates amid inflation pressure and yen weakness
+  [FT] Bank of Japan raises rates to 31-year high
+  [FT] India’s Motel 6 owner Oyo goes public on third attempt
+  [FT] Momentum vs volatility vs fundamentals
+  [FT] Italy’s stance on climate reforms may risk EU budget talks, Sweden warns
+  [FT] ‘Behaviour has to change’: Meg O’Neill’s culture shift inside BP
+  [Fed] Federal Reserve Board invites comment on proposal to update more than 20 fixed-dollar thresholds across its banking regulations to reflect changes in the economy
+  [Fed] Federal Reserve Board issues enforcement action with former employee of Heritage State Bank
+  [Fed] Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank
