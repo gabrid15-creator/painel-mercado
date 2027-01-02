@@ -1,0 +1,86 @@
+Data 02/01/2027 11:55 BRT. F&G 41.0, VIX pctil 52.0, DXY 20d 2.48%
+
+EURUSD: preço 1.05971 (1d 0.0%, 5d -0.72%, 20d -2.26%)
+  [σ] fonte: opções de balcão (DTCC, 77 negócios nas últimas 24 h); vol. 7.0% (normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 31/12 20h] abertura 1.05519; ±1σ 1.05066–1.05974; ±2σ 1.04615–1.06431; dia normal (metade dos dias) ±0.54σ = 0.0024541; 9 em 10 dias dentro de ±1.4σ
+  [SEMANA, FIXA] abertura 1.07043; ±1σ 1.05971–1.08126; ±2σ 1.0491–1.09219
+  [AGORA] preço 1.05971 = +0.99σ da abertura; máx. do dia 1.05519 (+0.00σ), mín. 1.05441 (-0.17σ)
+  [LATERALIDADE] em 3751 dias: 24.2% estreitos, 15.1% largos. Ontem foi estreito (57% do normal): chance de hoje ser estreito 28.3% (média 24.2%). Dia da semana e semana do mês não mudam nada.
+  regime 26 semanas: DXY corr -0.94; EUA 2a corr -0.29; EUA 10a corr -0.2
+  [OPÇÕES] o σ vem das opções de balcão (DTCC, negócios das últimas 24 h); sem paredes neste ativo.
+
+GBPUSD: preço 1.27008 (1d 0.0%, 5d -0.38%, 20d -2.42%)
+  [σ] fonte: opções de balcão (DTCC, 7 negócios nas últimas 24 h); vol. 6.88% (normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 31/12 20h] abertura 1.26669; ±1σ 1.26128–1.27212; ±2σ 1.2559–1.27757; dia normal (metade dos dias) ±0.57σ = 0.0030918; 9 em 10 dias dentro de ±1.5σ
+  [SEMANA, FIXA] abertura 1.27883; ±1σ 1.26818–1.28957; ±2σ 1.25762–1.3004
+  [AGORA] preço 1.27008 = +0.62σ da abertura; máx. do dia 1.2677 (+0.19σ), mín. 1.26669 (+0.00σ)
+  [LATERALIDADE] em 3745 dias: 27.0% estreitos, 16.9% largos. Ontem foi estreito (49% do normal): chance de hoje ser estreito 35.0% (média 27.0%). Dia da semana e semana do mês não mudam nada.
+  [OPÇÕES] o σ vem das opções de balcão (DTCC, negócios das últimas 24 h); sem paredes neste ativo.
+
+USDJPY: preço 162.427 (1d 0.01%, 5d 0.38%, 20d 1.1%)
+  [σ] fonte: opções de balcão (DTCC, 26 negócios nas últimas 24 h); vol. 5.85% (bem abaixo do normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 31/12 20h] abertura 162.864; ±1σ 162.273–163.457; ±2σ 161.684–164.052; dia normal (metade dos dias) ±0.43σ = 0.25476; 9 em 10 dias dentro de ±1.2σ
+  [SEMANA, FIXA] abertura 161.836; ±1σ 160.936–162.741; ±2σ 160.04–163.652
+  [AGORA] preço 162.427 = -0.74σ da abertura; máx. do dia 162.864 (+0.00σ), mín. 162.55 (-0.53σ)
+  [LATERALIDADE] em 3746 dias: 30.2% estreitos, 17.1% largos. Ontem foi normal (92% do normal): chance de hoje ser estreito 30.2% (média 30.2%). Dia da semana e semana do mês não mudam nada.
+  regime 26 semanas: DXY corr 0.75; EUA 2a corr 0.18; EUA 10a corr 0.02
+  [OPÇÕES] CME, boletim de 2026-12-16, fixas até o próximo boletim, referência sem teste: call wall 162.485 (ROMPIDA; 2ª call wall 163.806); put wall 161.185 (ROMPIDA; 2ª put wall 161.832). Nenhuma call grande fora da faixa. Put grande fora da faixa (entre 1σ e 2σ da semana, mais contratos que a put wall): 159.906 (8984 contratos).
+
+USDCHF: preço 0.8689 (1d -0.01%, 5d 0.41%, 20d 2.43%)
+  [σ] fonte: vol. realizada de 21 dias + prêmio típico (testada); vol. 7.33% (normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [DIA, FIXO desde a abertura qui 31/12 20h] abertura 0.87434; ±1σ 0.87034–0.87835; ±2σ 0.86637–0.88239; dia normal (metade dos dias) ±0.54σ = 0.0021651; 9 em 10 dias dentro de ±1.37σ
+  [SEMANA, FIXA] abertura 0.86251; ±1σ 0.8532–0.87192; ±2σ 0.84399–0.88143
+  [AGORA] preço 0.8689 = -1.36σ da abertura; máx. do dia 0.87434 (+0.00σ), mín. 0.87434 (+0.00σ)
+  [LATERALIDADE] em 3751 dias: 23.9% estreitos, 15.0% largos. Ontem foi estreito (45% do normal): chance de hoje ser estreito 29.6% (média 23.9%). Dia da semana e semana do mês não mudam nada.
+  regime 26 semanas: DXY corr 0.73; EUA 2a corr 0.49; EUA 10a corr 0.35
+  [OPÇÕES] o σ vem das opções de balcão (DTCC, negócios das últimas 24 h); sem paredes neste ativo.
+
+XAUUSD: preço 3580.6 (1d 1.65%, 5d -0.61%, 20d -2.25%)
+  [σ] fonte: índice GVZ (Cboe); vol. 28.37% (acima do normal). 
+  [DIA, FIXO desde a abertura qua 30/12 20h] abertura 3522.56; faixa em que o preço NÃO SAI por nenhum dos dois lados: em 80% das sessões 3430.54–3617.05; em 95% 3380.92–3670.14; dia normal (50%) 3463.59–3582.53
+  [SEMANA, FIXA] abertura 3643.32; ±1σ 3514.33–3777.04; ±2σ 3389.91–3915.67
+  [AGORA] preço 3580.6 = +0.95σ da abertura; máx. do dia 3589.86 (+1.11σ), mín. 3503.65 (-0.31σ)
+  [LATERALIDADE] em 3641 dias: 31.0% estreitos, 19.2% largos. Ontem foi normal (96% do normal): chance de hoje ser estreito 31.0% (média 31.0%). Dia da semana e semana do mês não mudam nada.
+  regime 26 semanas: DXY corr -0.28; EUA 2a corr 0.08; EUA 10a corr 0.05
+  [OPÇÕES] CME, boletim de 2026-12-16, fixas até o próximo boletim, referência sem teste: call wall 3729.1; put wall 3479.1. Call grande fora da faixa (entre 1σ e 2σ da semana, mais contratos que a call wall): 3779.1 (7663 contratos), 3849.1 (5039 contratos), 3859.1 (4689 contratos), 3879.1 (5138 contratos). Nenhuma put grande fora da faixa. GLD sem dado.
+
+NAS100: preço 27264.4 (1d -1.06%, 5d -2.16%, 20d -0.38%)
+  [σ] fonte: índice VXN (Cboe); vol. 23.6% (normal). Teste: o dia fecha dentro de ±1σ em ~77–83% das vezes e de ±2σ em ~96–99%.
+  [FAIXA, a partir do preço de agora 27264.4 (sem abertura fixa)] dia ±1σ 26862.0–27672.7; ±2σ 26465.6–28087.2; semana ±1σ 26372.9–28185.9; ±2σ 25510.6–29138.7
+
+Radar institucional e juros: Liquidez líquida Fed 5836.092 (20d 2.393%, pctil 1a 61.0); VIX ÷ VIX 3 meses 0.893 (20d -0.014p.p., pctil 1a 58.0); MOVE (vol. de Treasuries) 100.29 (20d 12.144%, pctil 1a 89.0); Condições financeiras (NFCI) -0.458 (20d -0.034p.p., pctil 1a 83.0); US2Y 4.98 (20d 0.12p.p., pctil 1a 100.0); US10Y 5.21 (20d 0.14p.p., pctil 1a 96.0); Juro real 10a 3.01 (20d 0.1p.p., pctil 1a 100.0); Spread 2a EUA−Alemanha 1.76 (20d 0.09p.p., pctil 1a 95.0)
+Últimos dados oficiais dos EUA (período de referência): Non-Farm Employment Change 2026-11 = -6.0K; Unemployment Rate 2026-11 = 4.0%; Average Hourly Earnings m/m 2026-11 = 0.21%; CPI m/m 2026-11 = -0.083%; Core CPI m/m 2026-11 = 0.245%; CPI y/y 2026-11 = 3.677%; PPI m/m 2026-11 = -0.125%; Core PPI m/m 2026-11 = 0.443%; Unemployment Claims 2026-12-26 = 188.0K; Retail Sales m/m 2026-11 = 0.006%; Core Retail Sales m/m 2026-11 = 0.012%; Core PCE Price Index m/m 2026-11 = 0.246%; JOLTS Job Openings 2026-10 = 7.739M; Advance GDP q/q 2026-07 = 4.3%
+
+Red folder da semana (BRT):
+  2026-12-30 16:00 USD FOMC Meeting Minutes prev  ant 
+Manchetes:
+  [Benzinga] Gold Price Recovery Stalls as Rising Treasury Yields and Oil Bite and GLD Loses $4.8 Billion
+  [Yahoo Finance] President Donald Trump Just Called the Federal Reserve "Our Country's Most Dangerous Enemy" -- but He's Completely Missed the Mark on Inflation
+  [PrimeXBT] Former officials warn Bank of England faces the toughest credibility test in the G7
+  [Seeking Alpha] Anthropic Is Standing Precariously Close To The Cliff (Rating Downgrade) (NASDAQ:ANT)
+  [ChartMill] Teradyne (NASDAQ:TER) Clears All Eight High-Growth Tests as Earnings and Cash Flow Surge
+  [Nasdaq] CoreWeave Is Down 70% From Its High. Is the Worst Over?
+  [ChartMill] Arcutis Biotherapeutics (NASDAQ:ARQT) Pairs Strong Growth With a High-Quality Technical Setup
+  [ChartMill] Leonardo DRS (NASDAQ:DRS) Pairs Strong Growth With a Bull Flag Technical Setup
+  [ECB Publishing, Inc.] Jefferson County’s history has made its mark
+  [The Guardian] Bank of England faces biggest credibility test among G7 central banks, former officials warn
+  [Nasdaq] Wealthy People Are Shopping Differently. These 3 Stocks Could Benefit.
+  [ChartMill] Hawkins (NASDAQ:HWKN) Clears Core Quality Investing Tests, but Rich Valuation Demands Scrutiny
+  [ChartMill] Lululemon Athletica (NASDAQ:LULU): A Quality Stock Candidate With Strong ROIC, No Debt, and a Revenue-Growth Caveat
+  [Forbes] Where To Invest When Treasury Yields Hover Around 5%
+  [ChartMill] NXP Semiconductors (NASDAQ:NXPI): Strong Growth Meets a Quality Technical Setup
+  [Nasdaq] Hogs Fading Lower to Round Out 2026 Trade
+  [Nasdaq] Apple Is The World’s Largest Company By a Long Shot. Will It Stay That Way in 2027?
+  [The Motley Fool] The Bond Market Did Something in 2026 It Hadn’t Done Since 1994. Here’s What It Could Mean for Stocks in 2027.
+  [Foreign Policy Journal] Nebius (NASDAQ: NBIS) Plunges 63% Since September, Leaving Situational Awareness Holding $333 Million In Call Options Deep Underwater
+  [Forex.com] The BOJ Hikes, but Traders Are Giving Up on the Yen
+  [Forex.com] Nasdaq Tries to String Together Recovery Even as NVDA Fears Grow
+  [Forex.com] S&P 500 forecast: Hawkish Fed, resilient equities
+  [Forex.com] EUR/USD weekly outlook: ECB hike in focus after eighth straight weekly loss
+  [Forex.com] Nasdaq 100 forecast: US tech stocks extend decline as AI concerns intensify
+  [Nasdaq] Japan Doubles Down on a New International Space Station
+  [Longbridge] Nasdaq 23-Hour Trading: What Time Can You Trade in Singapore?
+  [Nasdaq] Prediction: This Is When Amazon Stock Will Hit $500 a Share
+  [ChartMill] Progyny (NASDAQ:PGNY): Strong Growth Meets a High-Quality Technical Setup
+  [ChartMill] Steel Dynamics (NASDAQ:STLD): A GARP Investing Candidate With Reasonable Growth and Valuation
+  [ChartMill] Monolithic Power Systems (NASDAQ:MPWR) Combines Strong Growth With a Constructive Technical Setup
